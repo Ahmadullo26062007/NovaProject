@@ -40,6 +40,17 @@ make help            # barcha buyruqlar
 | 5. Money backend | ✅ |
 | 6. Planner backend | ✅ |
 | 7. Goals backend | ✅ |
-| 8. Flutter foundation | ⏳ keyingi |
+| 8. Flutter foundation | ✅ |
+| 9. Flutter authentication | ⏳ keyingi |
+
+### Mobil ilovani ishga tushirish
+
+```bash
+make backend-serve            # yoki: cd backend && php artisan serve --port=8000
+cd mobile && flutter run -d chrome          # Android emulyator: 10.0.2.2:8000 avtomatik
+# boshqa API: flutter run --dart-define=NOVA_API_URL=https://api.example.uz/api/v1
+```
+
+Demo: `demo@nova.local` / `password` (faqat local seed). Komponentlar katalogi: Sozlamalar → Komponentlar (faqat debug).
 
 To‘liq reja: [docs/DEVELOPMENT.md §6](docs/DEVELOPMENT.md#6-bosqichlar-rejasi).

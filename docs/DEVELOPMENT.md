@@ -157,6 +157,19 @@ mobile/lib/
         └── presentation/ # screens, widgets, controllers (Riverpod)
 ```
 
+### 4.1.1. Bosqich 8 da amalga oshirilgani
+
+- `core/theme` — `NovaTheme.light()/dark()`, `NovaColors` (ThemeExtension, `context.nova`), tokenlar, Inter/Manrope variable shriftlar (assets ichida, tarmoqsiz).
+- `core/l10n` — ARB (uz shablon, ru, en) → `lib/core/l10n/gen`; `context.l10n`. Til: saqlangan tanlov → qurilma tili → uz.
+- `core/money` — `Money` (Decimal, float yo‘q), `MoneyFormat`: uz `150 000 so‘m`, ru `150 000 сум`, en `UZS 150,000`.
+- `core/network` — `ApiClient` (Dio): Bearer, `Accept-Language`, GET bo‘lmagan har bir so‘rovga `Idempotency-Key` (UUID v7); ulanish xatosida 2 marta qayta urinish **o‘sha kalit bilan** (ikki marta yozilmaydi); xato konverti → `ApiException(kind, code, message, fields)`; 401 → avtomatik chiqish.
+- `core/storage` — `SecureTokenStorage` (token faqat shu yerda), `AppPreferences` (tema, til, device id, keshlangan profil — sirsiz).
+- `core/database` — Drift `AppDatabase` skeleti (`outbox_entries`, `sync_state`); to‘liq sync — bosqich 17. Web'da ishlatishdan oldin `web/` ga `sqlite3.wasm` va `drift_worker.js` qo‘shiladi.
+- `core/router` — go_router: splash → login → `StatefulShellRoute` (Asosiy/Pul/Reja/Maqsadlar + markaziy (+)); keng ekranda NavigationRail. Guard — sof funksiya `authRedirect` (unit-test).
+- `core/widgets` — NovaButton, NovaCard/NovaStatCard, NovaInput (summa va telefon maskasi), NovaAmountText, empty/error/skeleton, NovaLogo; `/gallery` (debug).
+- Ikonka: `assets/brand/app-icon-*.png` (SVG'dan headless Chrome bilan). Qayta generatsiya: `dart pub global activate flutter_launcher_icons && dart pub global run flutter_launcher_icons` (paket `flutter_svg` bilan versiya ziddiyati sabab dev-dependency emas).
+- Testlar: unit (Money, ApiClient, redirect, Drift), widget, golden (`test/widgets/goldens`, light/dark; yangilash: `flutter test --update-goldens`), login va navigatsiya oqimi (soxta backend adapter bilan).
+
 ### 4.2. Paketlar
 
 | Paket | Maqsad |

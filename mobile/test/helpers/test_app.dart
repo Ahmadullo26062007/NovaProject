@@ -1,0 +1,62 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:nova/core/l10n/l10n.dart';
+import 'package:nova/core/providers.dart';
+import 'package:nova/core/storage/token_storage.dart';
+import 'package:nova/core/theme/nova_theme.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Loads the bundled variable fonts so goldens show real glyphs instead of boxes.
+Future<void> loadNovaFonts() async {
+  for (final (family, file) in [('Inter', 'Inter-Variable.ttf'), ('Manrope', 'Manrope-Variable.ttf')]) {
+    final bytes = File('assets/fonts/$file').readAsBytesSync();
+    await (FontLoader(family)..addFont(Future.value(ByteData.view(bytes.buffer)))).load();
+  }
+  final icons = File('${_flutterRoot()}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (icons.existsSync()) {
+    await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.view(icons.readAsBytesSync().buffer)))).load();
+  }
+}
+
+String _flutterRoot() =>
+    Platform.environment['FLUTTER_ROOT'] ?? File(Platform.resolvedExecutable).parent.parent.parent.parent.parent.parent.path;
+
+Future<List<Override>> testOverrides({String? token, TokenStorage? tokens, Map<String, Object> prefs = const {}}) async {
+  SharedPreferences.setMockInitialValues(prefs);
+  final instance = await SharedPreferences.getInstance();
+  return [
+    sharedPreferencesProvider.overrideWithValue(instance),
+    tokenStorageProvider.overrideWithValue(tokens ?? InMemoryTokenStorage(token)),
+  ];
+}
+
+/// Wraps [child] in themed, localized MaterialApp + ProviderScope.
+Widget themed(
+  Widget child, {
+  List<Override> overrides = const [],
+  Brightness brightness = Brightness.light,
+  Locale locale = NovaLocales.uz,
+}) {
+  return ProviderScope(
+    overrides: overrides,
+    child: MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: brightness == Brightness.light ? NovaTheme.light() : NovaTheme.dark(),
+      locale: locale,
+      supportedLocales: NovaLocales.all,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      home: Scaffold(body: child),
+    ),
+  );
+}

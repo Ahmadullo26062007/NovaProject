@@ -1,0 +1,79 @@
+{
+  "@@locale": "uz",
+  "appName": "NOVA",
+  "appTagline": "Hayotingiz. Bir joyda.",
+  "navHome": "Asosiy",
+  "navMoney": "Pul",
+  "navPlanner": "Reja",
+  "navGoals": "Maqsadlar",
+  "quickAdd": "Tez qo‘shish",
+  "quickAddTransaction": "Kirim yoki chiqim",
+  "quickAddTask": "Vazifa",
+  "quickAddGoal": "Maqsad",
+  "comingSoon": "Tez orada",
+  "loginTitle": "Xush kelibsiz",
+  "loginSubtitle": "Hisobingizga kiring",
+  "identifierLabel": "Email yoki telefon",
+  "identifierHint": "siz@misol.uz yoki +998 90 123 45 67",
+  "passwordLabel": "Parol",
+  "showPassword": "Parolni ko‘rsatish",
+  "hidePassword": "Parolni yashirish",
+  "loginButton": "Kirish",
+  "logout": "Chiqish",
+  "fieldRequired": "Bu maydonni to‘ldiring",
+  "errorNetwork": "Internet aloqasi yo‘q. Ulanishni tekshirib, qayta urinib ko‘ring.",
+  "errorServer": "Serverda muammo yuz berdi. Birozdan keyin qayta urinib ko‘ring.",
+  "errorUnknown": "Kutilmagan xato yuz berdi.",
+  "errorSessionExpired": "Sessiya tugadi. Qaytadan kiring.",
+  "retry": "Qayta urinish",
+  "offlineBanner": "Offline · o‘zgarishlar saqlanmoqda",
+  "greetingMorning": "Xayrli tong, {name}",
+  "@greetingMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingAfternoon": "Xayrli kun, {name}",
+  "@greetingAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingEvening": "Xayrli kech, {name}",
+  "@greetingEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "totalBalance": "Umumiy balans",
+  "walletsCount": "{count, plural, =0{Hamyon yo‘q} other{{count} ta hamyon}}",
+  "@walletsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSoonTitle": "Dashboard tayyorlanmoqda",
+  "homeSoonBody": "Bu yerda bugungi vazifalar, oylik xarajatlar va maqsadlaringiz bo‘ladi.",
+  "moneyEmptyTitle": "Pul bo‘limi",
+  "moneyEmptyBody": "Hamyonlar, tranzaksiyalar va byudjetlar shu yerda bo‘ladi.",
+  "plannerEmptyTitle": "Reja",
+  "plannerEmptyBody": "Kunlik va haftalik reja, kalendar va eslatmalar shu yerda bo‘ladi.",
+  "goalsEmptyTitle": "Maqsadlar",
+  "goalsEmptyBody": "Maqsadlaringiz va ularning progressi shu yerda bo‘ladi.",
+  "settingsTitle": "Sozlamalar",
+  "themeLabel": "Mavzu",
+  "themeSystem": "Tizim",
+  "themeLight": "Yorug‘",
+  "themeDark": "Qorong‘i",
+  "languageLabel": "Til",
+  "galleryTitle": "Komponentlar",
+  "aiAssistant": "AI yordamchi"
+}
