@@ -6,9 +6,9 @@ namespace App\Modules\Money\Actions\Recurring;
 
 use App\Modules\Identity\Models\User;
 use App\Modules\Money\Models\RecurringTransaction;
-use App\Modules\Money\Support\RecurrenceCalculator;
 use App\Modules\Money\Support\TransactionData;
 use App\Modules\Money\Support\TransactionRules;
+use App\Support\Dates\RecurrenceCalculator;
 use Illuminate\Support\Carbon;
 
 final class SaveRecurringTransaction

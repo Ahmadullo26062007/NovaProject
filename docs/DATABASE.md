@@ -283,7 +283,7 @@ Ro‘yxatdan o‘tishda 17 ta default kategoriya (`DefaultCategories`) foydalanu
 | revision, created_at, updated_at, deleted_at | | |
 
 **IX:** `(user_id, scheduled_for)`, `(user_id, status, due_at)`, `(user_id, goal_id)`, `(user_id, revision)`.
-**U** `(recurrence_parent_id, scheduled_for)` — seriya nusxasi bir kunda takrorlanmaydi.
+**U** `(recurrence_parent_id, scheduled_for) WHERE deleted_at IS NULL AND recurrence_parent_id IS NOT NULL` — seriyaning bir kunida bitta tirik nusxa (seriya tahririda o‘chirilgan nusxa o‘rniga yangisi yaratilishi mumkin; bitta kunni o‘chirish esa `status = cancelled` — istisno sifatida qoladi).
 
 #### `reminders`
 | Ustun | Tur | Izoh |

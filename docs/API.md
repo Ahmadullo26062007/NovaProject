@@ -216,19 +216,34 @@ Qoidalar (barcha kanallar uchun bir xil — REST, AI, sync; `TransactionRules`):
 - Ro‘yxat: `?filter[wallet_id|category_id|goal_id|type|from|to|q]`, saralash `-occurred_at`, cursor pagination.
 - `DELETE` muvaffaqiyatli bo‘lsa — `200 {"success":true,"data":null}` (barcha endpointlarda shunday).
 
-### 2.6. Planner
+### 2.6. Planner ✅ (bosqich 6)
 
 | Metod | Yo‘l | | Izoh |
 |---|---|---|---|
 | GET/POST | `/tasks` | 🔒 | filter: `date, from, to, status, priority, goal_id` |
-| GET/PATCH/DELETE | `/tasks/{id}` | 🔒 | |
+| GET/PATCH/DELETE | `/tasks/{id}` | 🔒 | `?scope=single\|series` (takrorlanuvchilar uchun), `base_revision` |
 | POST | `/tasks/{id}/complete` | 🔒 | |
 | POST | `/tasks/{id}/reopen` | 🔒 | |
-| GET | `/planner/day?date=` | 🔒 | kunlik ko‘rinish |
-| GET | `/planner/week?start=` | 🔒 | haftalik |
-| GET | `/calendar?month=2026-12` | 🔒 | kunlar bo‘yicha vazifa/to‘lov soni (nuqtalar uchun) |
-| GET/POST | `/reminders` | 🔒 | |
+| GET | `/planner/day?date=` | 🔒 | `{date, tasks[], overdue[] (faqat bugun), payments[], summary:{total, completed}}` |
+| GET | `/planner/week?start=` | 🔒 | `start` haftaning istalgan kuni — `week_starts_on` sozlamasi bo‘yicha hafta boshiga keltiriladi; `days[7]{date, tasks[], payments[]}` |
+| GET | `/calendar?month=2026-12` | 🔒 | faqat bo‘sh bo‘lmagan kunlar: `days[]{date, tasks, completed, payments}` |
+| GET/POST | `/reminders` | 🔒 | `{title, body?, remind_at, remindable_type?: task, remindable_id?}`; `?filter[status\|task_id]`; o‘tgan vaqt → 422 |
 | PATCH/DELETE | `/reminders/{id}` | 🔒 | |
+
+**Vazifa qoidalari:**
+- Holatlar: `pending, in_progress, completed, cancelled`; `completed_at` holat bilan avtomatik boshqariladi. Yaratishda `status` berilmaydi.
+- Vazifaning "kuni" — `scheduled_for`, bo‘lmasa `due_at` ning foydalanuvchi vaqt zonasidagi sanasi. Bekor qilinganlar ko‘rinishlarda chiqmaydi.
+- Ro‘yxat filtrlari: `?filter[date|from|to|status|priority|goal_id]`.
+- Vazifa bajarilsa/bekor qilinsa/o‘chirilsa — uning rejalashtirilgan eslatmalari `cancelled` bo‘ladi.
+- `payments[]` elementi: `{kind: recurring|debt, id, type: income|expense, title, amount, currency}`.
+
+**Takrorlanuvchi vazifalar** (`recurrence_rule`, RRULE subset): `FREQ=DAILY|WEEKLY|MONTHLY`, `INTERVAL`, `BYDAY` (faqat WEEKLY),
+`BYMONTHDAY` (faqat MONTHLY), `UNTIL=YYYYMMDD` yoki `COUNT`. Server qoidani kanonik ko‘rinishda saqlaydi (`freq=weekly;byday=we,mo` → `FREQ=WEEKLY;BYDAY=MO,WE`).
+- Seriyaning o‘z vazifasi — birinchi nusxa (`scheduled_for` majburiy). Keyingi nusxalar 60 kun oldinga oddiy vazifa sifatida yaratiladi
+  (`recurrence_parent_id`, `source = recurring`), `nova:tasks:materialize` har kuni oynani uzaytiradi. O‘tgan kunlar to‘ldirilmaydi.
+- `DELETE ?scope=single` — faqat shu kun bekor qilinadi (`cancelled`, qayta yaratilmaydi); `scope=series` — seriya va bajarilmagan nusxalari o‘chadi, bajarilganlari tarix sifatida qoladi.
+- `PATCH ?scope=series` — umumiy maydonlar (title, description, priority, goal_id, all_day, due_at vaqti) kelajakdagi bajarilmagan nusxalarga o‘tadi;
+  qoida yoki boshlanish sanasi o‘zgarsa kelajakdagi bajarilmagan nusxalar yangi jadval bilan almashtiriladi. Nusxada `recurrence_rule` o‘zgartirib bo‘lmaydi (422).
 
 ### 2.7. Goals
 

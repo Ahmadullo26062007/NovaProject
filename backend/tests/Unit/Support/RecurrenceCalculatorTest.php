@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Money;
+namespace Tests\Unit\Support;
 
-use App\Modules\Money\Support\RecurrenceCalculator as R;
+use App\Support\Dates\RecurrenceCalculator as R;
 use Illuminate\Support\Carbon;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -21,6 +21,9 @@ final class RecurrenceCalculatorTest extends TestCase
         yield 'weekly plain' => ['weekly', 2, '2026-12-21', null, null, '2027-01-04'];
         yield 'weekly mon+fri from mon' => ['weekly', 1, '2026-12-21', null, [1, 5], '2026-12-25'];
         yield 'weekly mon+fri from fri' => ['weekly', 1, '2026-12-25', null, [1, 5], '2026-12-28'];
+        yield 'every 2 weeks mon+thu, mid-week' => ['weekly', 2, '2026-12-21', null, [1, 4], '2026-12-24'];
+        yield 'every 2 weeks mon+thu, wraps two weeks' => ['weekly', 2, '2026-12-24', null, [4, 1], '2027-01-04'];
+        yield 'weekly sunday only' => ['weekly', 1, '2026-12-27', null, [7], '2027-01-03'];
         yield 'monthly 31 → feb clamps' => ['monthly', 1, '2027-01-31', 31, null, '2027-02-28'];
         yield 'monthly 31 → back to 31' => ['monthly', 1, '2027-02-28', 31, null, '2027-03-31'];
         yield 'monthly leap year' => ['monthly', 1, '2028-01-31', 31, null, '2028-02-29'];

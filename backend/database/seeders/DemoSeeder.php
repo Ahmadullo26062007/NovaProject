@@ -12,6 +12,7 @@ use App\Modules\Money\Actions\Transactions\CreateTransaction;
 use App\Modules\Money\Models\Category;
 use App\Modules\Money\Models\Wallet;
 use App\Modules\Money\Support\TransactionData;
+use App\Modules\Planner\Actions\SaveTask;
 use App\Modules\Planner\Models\Task;
 use App\Support\Audit\AuditLogger;
 use Illuminate\Database\Seeder;
@@ -49,6 +50,13 @@ class DemoSeeder extends Seeder
         Task::factory()->for($user)->create(['title' => 'Noutbuk narxlarini solishtirish', 'goal_id' => $laptop->id]);
         Task::factory()->for($user)->completed()->create(['title' => 'Oylik byudjetni ko‘rib chiqish']);
         Task::factory()->for($user)->count(5)->create();
+
+        app(SaveTask::class)->create($user, [
+            'title' => 'Sport zali',
+            'scheduled_for' => now($user->timezone)->toDateString(),
+            'recurrence_rule' => 'FREQ=WEEKLY;BYDAY=MO,WE,FR',
+            'priority' => 'medium',
+        ]);
     }
 
     /**

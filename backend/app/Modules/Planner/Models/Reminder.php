@@ -13,6 +13,10 @@ use Illuminate\Support\Carbon;
  * @property string $title
  * @property Carbon $remind_at
  * @property string $status scheduled|sent|cancelled|failed
+ * @property Carbon|null $sent_at
+ * @property string|null $body
+ * @property string|null $remindable_type
+ * @property string|null $remindable_id
  */
 class Reminder extends SyncableModel
 {

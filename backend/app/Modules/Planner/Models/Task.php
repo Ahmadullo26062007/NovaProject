@@ -16,6 +16,13 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $scheduled_for
  * @property Carbon|null $due_at
  * @property string|null $goal_id
+ * @property Carbon|null $completed_at
+ * @property string|null $description
+ * @property bool $all_day
+ * @property string|null $recurrence_rule
+ * @property string|null $recurrence_parent_id
+ * @property int $sort_order
+ * @property string $source manual|ai|recurring
  */
 class Task extends SyncableModel
 {

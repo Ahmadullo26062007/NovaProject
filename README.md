@@ -38,6 +38,7 @@ make help            # barcha buyruqlar
 | 3. Authentication | ✅ |
 | 4. Database va user settings | ✅ |
 | 5. Money backend | ✅ |
-| 6. Planner backend | ⏳ keyingi |
+| 6. Planner backend | ✅ |
+| 7. Goals backend | ⏳ keyingi |
 
 To‘liq reja: [docs/DEVELOPMENT.md §6](docs/DEVELOPMENT.md#6-bosqichlar-rejasi).

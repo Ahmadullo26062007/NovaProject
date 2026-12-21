@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Money\Support;
+namespace App\Support\Dates;
 
 use Illuminate\Support\Carbon;
 
 /**
- * Next occurrence dates of a recurring rule. Pure date arithmetic, no time zones.
+ * Next occurrence dates of a recurring rule (money rules and recurring tasks). Pure date arithmetic, no time zones.
  * Monthly rules on day 29–31 are clamped to the month's last day (31 Jan → 28/29 Feb → 31 Mar).
  */
 final class RecurrenceCalculator
@@ -38,11 +38,31 @@ final class RecurrenceCalculator
 
         return match ($frequency) {
             'daily' => $current->addDays($interval),
-            'weekly' => $weekdays ? self::nextWeekday($current->copy()->addDay(), $weekdays, inclusive: true) : $current->addWeeks($interval),
+            'weekly' => $weekdays ? self::nextWeeklyByDay($current, $interval, $weekdays) : $current->addWeeks($interval),
             'monthly' => self::clampDay($current->startOfMonth()->addMonthsNoOverflow($interval), $dayOfMonth ?? 1),
             'yearly' => $current->addYearsNoOverflow($interval),
             default => throw new \InvalidArgumentException("Unknown frequency {$frequency}."),
         };
+    }
+
+    /**
+     * Next listed weekday in the same ISO week, otherwise the first listed weekday $interval weeks later
+     * ("every 2 weeks on Mon and Thu").
+     *
+     * @param  list<int>  $weekdays
+     */
+    private static function nextWeeklyByDay(Carbon $current, int $interval, array $weekdays): Carbon
+    {
+        sort($weekdays);
+        $today = $current->isoWeekday();
+
+        foreach ($weekdays as $day) {
+            if ($day > $today) {
+                return $current->copy()->addDays($day - $today);
+            }
+        }
+
+        return $current->copy()->startOfWeek(Carbon::MONDAY)->addWeeks($interval)->addDays($weekdays[0] - 1);
     }
 
     /**
