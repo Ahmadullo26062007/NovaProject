@@ -159,6 +159,7 @@ Standart Sanctum jadvali; `tokenable` → `uuidMorphs`. Har bir qurilmaga alohid
 | revision, created_at, updated_at, deleted_at | | |
 
 **U** `(user_id, type, lower(name)) WHERE deleted_at IS NULL`; **U** `(user_id, system_key) WHERE system_key IS NOT NULL`.
+Ro‘yxatdan o‘tishda 17 ta default kategoriya (`DefaultCategories`) foydalanuvchi tilida nusxalanadi.
 
 #### `transactions`
 | Ustun | Tur | Izoh |
@@ -176,6 +177,7 @@ Standart Sanctum jadvali; `tokenable` → `uuidMorphs`. Har bir qurilmaga alohid
 | note | varchar(500) NULL | |
 | goal_id | uuid NULL FK→goals SET NULL | maqsadga hissa |
 | recurring_transaction_id | uuid NULL FK SET NULL | |
+| recurring_occurrence | date NULL | takroriy qoidaning qaysi sanasi uchun yaratilgan |
 | source | varchar(10) | CK: `manual, ai, recurring, debt, import` |
 | revision, created_at, updated_at, deleted_at | | |
 
@@ -246,7 +248,7 @@ Standart Sanctum jadvali; `tokenable` → `uuidMorphs`. Har bir qurilmaga alohid
 | frequency | varchar(10) | CK: `daily, weekly, monthly, yearly` |
 | interval | smallint default 1 | har N davrda |
 | day_of_month | smallint NULL | 1–31 (oy oxiriga clamp) |
-| weekdays | smallint[] NULL | weekly uchun (1–7) |
+| weekdays | jsonb NULL | weekly uchun `[1,3,5]` (1 = dushanba) |
 | starts_on | date | |
 | ends_on | date NULL | |
 | next_run_on | date **IX** `(is_active, next_run_on)` | scheduler shu bo‘yicha oladi |
@@ -255,7 +257,7 @@ Standart Sanctum jadvali; `tokenable` → `uuidMorphs`. Har bir qurilmaga alohid
 | is_active | boolean | |
 | revision, created_at, updated_at, deleted_at | | |
 
-> Idempotency: `transactions` da **U** `(recurring_transaction_id, occurred_on_date)` funksional indeks — bir kun uchun ikki marta yaratilmaydi.
+> Idempotency: `transactions` da **U** `(recurring_transaction_id, recurring_occurrence)` — bitta qoida bitta sana uchun ikki marta tranzaksiya yarata olmaydi.
 
 ### 3.3. Planner
 
@@ -338,7 +340,7 @@ Standart Sanctum jadvali; `tokenable` → `uuidMorphs`. Har bir qurilmaga alohid
 ### 3.5. Habits (bosqich 18)
 
 #### `habits`
-`id, user_id, name, description, icon, color, frequency (daily|weekly), weekdays smallint[],
+`id, user_id, name, description, icon, color, frequency (daily|weekly), weekdays jsonb,
 target_per_day smallint, reminder_time time NULL, current_streak int, longest_streak int,
 is_archived, revision, created_at, updated_at, deleted_at`
 
@@ -350,7 +352,7 @@ is_archived, revision, created_at, updated_at, deleted_at`
 
 #### `notes`
 `id, user_id, type (text|voice|document|link), title, content text (**encrypted at rest**, Laravel
-`encrypted` cast), url, file_path, mime_type, size_bytes, tags text[] (GIN), is_pinned,
+`encrypted` cast), url, file_path, mime_type, size_bytes, tags jsonb (GIN), is_pinned,
 revision, timestamps, deleted_at`. Keyin: `embedding vector(1024)` (pgvector, HNSW).
 
 ### 3.7. AI
@@ -488,3 +490,13 @@ COMMIT;
 - Har bir o‘zgarish — yangi migration; ishlab chiqarishdagi migrationlar **tahrirlanmaydi**.
 - Katta jadvallarda indeks — `CREATE INDEX CONCURRENTLY` (`withinTransaction = false`).
 - Ustun o‘chirish — 2 bosqichda (kod ishlatmay qo‘yadi → keyingi relizda drop).
+
+## 6. Amalga oshirish holati (bosqich 4)
+
+- Barcha jadvallar migratsiya qilingan (33 ta jadval, 14 ta sinxronlanadigan jadvalda `revision` trigger).
+- Sinxronlanadigan modellar `App\Support\Models\SyncableModel` dan meros oladi: UUID v7, soft delete,
+  `user_id`/`revision` mass-assignment'dan himoyalangan, saqlangandan so‘ng `revision` DB'dan qayta o‘qiladi.
+- Ro‘yxatdan o‘tishda `UserRegistered` hodisasi: `user_settings`, default kategoriyalar, Free obuna (bitta DB transaction ichida).
+- `plans` — ma'lumotnoma, migratsiya orqali yoziladi (Free / Plus 49 000 / Pro 99 000 so‘m).
+- Shifrlangan ustunlar: `notes.content`, `debts.counterparty_phone` (Laravel `encrypted` cast, `APP_KEY`).
+- Demo: `php artisan migrate:fresh --seed` → `demo@nova.local` / `password`.

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Modules\Identity\Http\Controllers;
 
+use App\Modules\Billing\Http\Resources\SubscriptionResource;
+use App\Modules\Billing\Support\PlanResolver;
 use App\Modules\Identity\Actions\LoginUser;
 use App\Modules\Identity\Actions\RegisterUser;
 use App\Modules\Identity\Actions\RequestPasswordReset;
@@ -16,9 +18,11 @@ use App\Modules\Identity\Http\Requests\RegisterRequest;
 use App\Modules\Identity\Http\Requests\ResetPasswordRequest;
 use App\Modules\Identity\Http\Requests\SendOtpRequest;
 use App\Modules\Identity\Http\Requests\VerifyOtpRequest;
+use App\Modules\Identity\Http\Resources\SettingsResource;
 use App\Modules\Identity\Http\Resources\TokenResource;
 use App\Modules\Identity\Http\Resources\UserResource;
 use App\Modules\Identity\Models\User;
+use App\Modules\Identity\Models\UserSettings;
 use App\Modules\Identity\Support\OtpService;
 use App\Modules\Identity\Support\OtpTicket;
 use App\Support\Audit\AuditLogger;
@@ -91,9 +95,23 @@ final class AuthController
         return ApiResponse::success(['message' => __('identity.password.reset_done')]);
     }
 
-    public function me(Request $request): JsonResponse
+    /**
+     * Everything the client needs at start-up: profile, settings and the plan with its limits.
+     */
+    public function me(Request $request, PlanResolver $plans): JsonResponse
     {
-        return ApiResponse::success(new UserResource($request->user()));
+        /** @var User $user */
+        $user = $request->user();
+        $subscription = $plans->subscription($user);
+
+        return ApiResponse::success([
+            'user' => (new UserResource($user))->resolve($request),
+            'settings' => (new SettingsResource(UserSettings::for($user)))->resolve($request),
+            'subscription' => (new SubscriptionResource([
+                'plan' => $subscription->plan ?? $plans->planFor($user),
+                'subscription' => $subscription,
+            ]))->resolve($request),
+        ]);
     }
 
     public function logout(Request $request, AuditLogger $audit): JsonResponse

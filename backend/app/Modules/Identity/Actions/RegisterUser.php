@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Identity\Actions;
 
 use App\Modules\Identity\Enums\OtpPurpose;
+use App\Modules\Identity\Events\UserRegistered;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Support\Identifier;
 use App\Modules\Identity\Support\OtpService;
@@ -46,6 +47,11 @@ final class RegisterUser
                 'password' => $password,
                 'locale' => $locale,
             ])->save();
+
+            if ($existing === null) {
+                // Settings, default categories, free plan … (listeners in each module, same transaction).
+                UserRegistered::dispatch($user);
+            }
 
             $this->audit->record('auth.registered', userId: $user->id, subject: $user);
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -35,6 +36,11 @@ class AppServiceProvider extends ServiceProvider
             : Password::min(8)->letters()->numbers());
 
         $this->configureRateLimiting();
+
+        // App\Modules\Money\Models\Wallet → Database\Factories\WalletFactory
+        Factory::guessFactoryNamesUsing(
+            static fn (string $model) => 'Database\\Factories\\'.class_basename($model).'Factory',
+        );
     }
 
     private function configureRateLimiting(): void

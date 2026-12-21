@@ -10,6 +10,7 @@ return [
         'resend_wait' => 'You can request a new code in :seconds seconds.',
     ],
     'password' => [
+        'changed' => 'Password changed. Other devices have been signed out.',
         'reset_requested' => 'If an account with these details exists, a verification code has been sent.',
         'reset_done' => 'Password updated. You have been signed out on all devices.',
     ],

@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Identity\Models\OtpCode;
 use App\Support\Exceptions\ApiException;
 use App\Support\Exceptions\ApiExceptionRenderer;
 use App\Support\Http\Middleware\AssignRequestId;
@@ -47,6 +48,8 @@ return Application::configure(basePath: dirname(__DIR__))
         );
     })
     ->withSchedule(function (Schedule $schedule): void {
-        $schedule->command('model:prune', ['--model' => [IdempotencyKey::class]])->hourly();
+        $schedule->command('model:prune', ['--model' => [IdempotencyKey::class, OtpCode::class]])->hourly();
+        $schedule->command('nova:exports:prune')->hourly();
+        $schedule->command('nova:accounts:purge')->dailyAt('03:00')->onOneServer();
     })
     ->create();

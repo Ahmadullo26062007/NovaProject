@@ -42,7 +42,7 @@ final class LoginTest extends TestCase
 
         $this->getJson('/api/v1/auth/me', ['Authorization' => "Bearer {$token}"])
             ->assertOk()
-            ->assertJsonPath('data.id', $user->id);
+            ->assertJsonPath('data.user.id', $user->id);
         $this->assertNotNull($user->fresh()->last_login_at);
         $this->assertDatabaseHas('audit_logs', ['user_id' => $user->id, 'action' => 'auth.login']);
     }

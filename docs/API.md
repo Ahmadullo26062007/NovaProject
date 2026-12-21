@@ -133,23 +133,23 @@ Belgilar: 🔓 public · 🔒 auth · ⭐ tarif bilan cheklangan
 | POST | `/auth/password/reset` | 🔓 | `{identifier, code, password, password_confirmation}` → barcha tokenlar bekor qilinadi |
 | POST | `/auth/logout` | 🔒 | joriy token |
 | POST | `/auth/logout-all` | 🔒 | barcha tokenlar |
-| GET | `/auth/me` | 🔒 | `UserResource` (settings/subscription bosqich 4 va Billing'da qo‘shiladi) |
+| GET | `/auth/me` | 🔒 | `{user, settings, subscription:{plan:{code, price, limits, features}, status, …}}` — ilova ishga tushganda bitta so‘rov |
 
 OTP: 6 raqam, 5 daqiqa, 5 urinish, yangi kod eskisini bekor qiladi; 30 daqiqada maks. 5 ta. Kod va identifikator DB'da faqat HMAC sifatida saqlanadi; yetkazish — shifrlangan queue job.
 Token: `<id>|nova_<40 belgi>`, 90 kun amal qiladi.
 
-### 2.3. Profil va sozlamalar
+### 2.3. Profil va sozlamalar ✅ (bosqich 4)
 
 | Metod | Yo‘l | | Izoh |
 |---|---|---|---|
 | GET/PATCH | `/profile` | 🔒 | name, avatar, locale, timezone, base_currency |
 | POST | `/profile/avatar` | 🔒 | multipart, maks. 2MB, jpg/png/webp |
 | PUT | `/profile/password` | 🔒 | `{current_password, password, password_confirmation}` → boshqa tokenlar bekor |
-| GET/PATCH | `/settings` | 🔒 | theme, notifications, quiet hours, dashboard_widgets |
+| GET/PATCH | `/settings` | 🔒 | `theme`, `week_starts_on` (1\|7), `notifications_enabled`, `quiet_hours_start/end` (`HH:MM`, juft), `dashboard_widgets[] {key, visible, order}` (kalitlar: balance, month_summary, today_tasks, upcoming_payments, goals, habits, insights), `ai_preferences {tone, reply_language}` (qisman yangilanadi), `biometric_lock` |
 | GET | `/sessions` | 🔒 | faol qurilmalar/tokenlar |
 | DELETE | `/sessions/{id}` | 🔒 | bitta qurilmani chiqarish |
 | POST | `/account/export` | 🔒 | ZIP eksport (queue) → `data_exports` |
-| GET | `/account/exports/{id}` | 🔒 | holat + vaqtinchalik (signed) yuklab olish URL |
+| GET | `/account/exports/{id}` | 🔒 | holat + `download_url` (imzolangan, 15 daqiqa; ZIP: har bir jadval JSON + `transactions.csv`; arxiv 24 soat saqlanadi) |
 | DELETE | `/account` | 🔒 | `{password}` → `pending_deletion`, 30 kundan keyin o‘chiriladi |
 | POST | `/account/restore` | 🔒 | grace period ichida bekor qilish |
 
@@ -285,7 +285,7 @@ Konflikt qoidalari: `DEVELOPMENT.md` §8.
 |---|---|---|---|
 | GET | `/plans` | 🔓 | tariflar va limitlar |
 | GET | `/subscription` | 🔒 | joriy tarif + foydalanish |
-| POST | `/subscription/checkout` | 🔒 | **Hozircha 501** — to‘lov provayderi ulanmagan (soxta to‘lov yo‘q) |
+| POST | `/subscription/checkout` | 🔒 | **501 `NOT_IMPLEMENTED`** — to‘lov provayderi ulanmagan (soxta to‘lov yo‘q) |
 
 ---
 

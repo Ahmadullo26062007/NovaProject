@@ -30,6 +30,8 @@ use Laravel\Sanctum\HasApiTokens;
  * @property Carbon|null $phone_verified_at
  * @property Carbon|null $last_login_at
  * @property string $password
+ * @property string|null $avatar_path
+ * @property Carbon|null $deletion_requested_at
  */
 #[UseFactory(UserFactory::class)]
 class User extends Authenticatable

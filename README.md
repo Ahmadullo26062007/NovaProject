@@ -36,6 +36,7 @@ make help            # barcha buyruqlar
 | 1. Project setup va arxitektura | ✅ |
 | 2. Laravel backend foundation | ✅ |
 | 3. Authentication | ✅ |
-| 4. Database va user settings | ⏳ keyingi |
+| 4. Database va user settings | ✅ |
+| 5. Money backend | ⏳ keyingi |
 
 To‘liq reja: [docs/DEVELOPMENT.md §6](docs/DEVELOPMENT.md#6-bosqichlar-rejasi).

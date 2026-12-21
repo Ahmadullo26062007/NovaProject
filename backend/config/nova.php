@@ -21,6 +21,18 @@ return [
     'default_timezone' => 'Asia/Tashkent',
 
     /*
+    | Currencies a user may pick as base/wallet currency (UZS first). ISO 4217.
+    */
+    'currencies' => ['UZS', 'USD', 'EUR', 'RUB'],
+
+    'account' => [
+        'deletion_grace_days' => 30,
+        'avatar_disk' => env('NOVA_AVATAR_DISK', 'public'),
+        'export_disk' => env('NOVA_EXPORT_DISK', 'local'),
+        'export_ttl_hours' => 24,
+    ],
+
+    /*
     | Idempotency-Key handling (see docs/API.md §1.1).
     */
     'idempotency' => [

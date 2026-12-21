@@ -10,6 +10,7 @@ return [
         'resend_wait' => 'Yangi kodni :seconds soniyadan so‘ng so‘rashingiz mumkin.',
     ],
     'password' => [
+        'changed' => 'Parol o‘zgartirildi. Boshqa qurilmalardan chiqildi.',
         'reset_requested' => 'Agar bu ma’lumot bilan hisob mavjud bo‘lsa, tasdiqlash kodi yuborildi.',
         'reset_done' => 'Parol yangilandi. Barcha qurilmalardan chiqildi.',
     ],

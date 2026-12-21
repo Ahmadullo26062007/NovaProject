@@ -95,7 +95,7 @@ final class RegistrationTest extends TestCase
 
         $this->getJson('/api/v1/auth/me', ['Authorization' => "Bearer {$token}"])
             ->assertOk()
-            ->assertJsonPath('data.email', 'aziz@nova.uz');
+            ->assertJsonPath('data.user.email', 'aziz@nova.uz');
 
         $this->assertDatabaseHas('devices', ['id' => $device['id'], 'platform' => 'android']);
         $this->assertNotNull(Device::query()->sole()->token_id);
