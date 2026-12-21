@@ -18,6 +18,9 @@ use Illuminate\Support\Carbon;
  * @property list<int>|null $weekdays
  * @property Carbon $next_run_on
  * @property bool $is_active
+ * @property Carbon $starts_on
+ * @property Carbon|null $ends_on
+ * @property Carbon|null $last_run_on
  */
 class RecurringTransaction extends SyncableModel
 {
@@ -44,7 +47,7 @@ class RecurringTransaction extends SyncableModel
      */
     public function wallet(): BelongsTo
     {
-        return $this->belongsTo(Wallet::class);
+        return $this->belongsTo(Wallet::class)->withTrashed();
     }
 
     /**
@@ -52,7 +55,7 @@ class RecurringTransaction extends SyncableModel
      */
     public function category(): BelongsTo
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(Category::class)->withTrashed();
     }
 
     /**

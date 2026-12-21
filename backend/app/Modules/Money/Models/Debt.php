@@ -7,6 +7,7 @@ namespace App\Modules\Money\Models;
 use App\Support\Models\SyncableModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 /**
  * @property string $direction lent|borrowed
@@ -16,6 +17,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $paid_minor
  * @property string $currency
  * @property string $status open|paid|cancelled
+ * @property Carbon $issued_at
+ * @property Carbon|null $due_date
+ * @property string|null $initial_transaction_id
+ * @property string|null $wallet_id
  */
 class Debt extends SyncableModel
 {
@@ -37,7 +42,7 @@ class Debt extends SyncableModel
      */
     public function payments(): HasMany
     {
-        return $this->hasMany(DebtPayment::class);
+        return $this->hasMany(DebtPayment::class)->chaperone();
     }
 
     /**

@@ -20,6 +20,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $occurred_at
  * @property string|null $goal_id
  * @property string $source
+ * @property Carbon|null $recurring_occurrence
  */
 class Transaction extends SyncableModel
 {
@@ -40,7 +41,7 @@ class Transaction extends SyncableModel
      */
     public function wallet(): BelongsTo
     {
-        return $this->belongsTo(Wallet::class);
+        return $this->belongsTo(Wallet::class)->withTrashed();
     }
 
     /**
@@ -48,7 +49,7 @@ class Transaction extends SyncableModel
      */
     public function transferWallet(): BelongsTo
     {
-        return $this->belongsTo(Wallet::class, 'transfer_wallet_id');
+        return $this->belongsTo(Wallet::class, 'transfer_wallet_id')->withTrashed();
     }
 
     /**
@@ -56,7 +57,7 @@ class Transaction extends SyncableModel
      */
     public function category(): BelongsTo
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(Category::class)->withTrashed();
     }
 
     /**

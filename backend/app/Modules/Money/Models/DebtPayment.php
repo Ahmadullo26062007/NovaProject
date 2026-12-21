@@ -31,7 +31,7 @@ class DebtPayment extends SyncableModel
      */
     public function debt(): BelongsTo
     {
-        return $this->belongsTo(Debt::class);
+        return $this->belongsTo(Debt::class)->withTrashed();
     }
 
     /**
@@ -39,7 +39,7 @@ class DebtPayment extends SyncableModel
      */
     public function wallet(): BelongsTo
     {
-        return $this->belongsTo(Wallet::class);
+        return $this->belongsTo(Wallet::class)->withTrashed();
     }
 
     /**

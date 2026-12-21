@@ -171,27 +171,27 @@ Token: `<id>|nova_<40 belgi>`, 90 kun amal qiladi.
 }
 ```
 
-### 2.5. Money
+### 2.5. Money ✅ (bosqich 5)
 
 | Metod | Yo‘l | | Izoh |
 |---|---|---|---|
-| GET/POST | `/wallets` | 🔒 | |
-| GET/PATCH/DELETE | `/wallets/{id}` | 🔒 | tranzaksiyasi bor hamyon — faqat arxivlanadi |
+| GET/POST | `/wallets` | 🔒 | `meta.totals[]` — valyuta bo‘yicha jami (faqat `include_in_total`, arxivlanmagan); `?include_archived=1`. Balans yozib bo‘lmaydi — faqat `initial_balance` |
+| GET/PATCH/DELETE | `/wallets/{id}` | 🔒 | tranzaksiyasi bor hamyon — faqat arxivlanadi (409, `details.suggestion = archive`); amallari bor hamyon valyutasi o‘zgarmaydi |
 | GET/POST | `/categories` | 🔒 | `?filter[type]=expense` |
 | PATCH/DELETE | `/categories/{id}` | 🔒 | o‘chirilsa tranzaksiyalar `category_id = NULL` emas, **qayta tayinlash** majburiy: `?reassign_to=` |
 | GET/POST | `/transactions` | 🔒 | filter: `wallet_id, category_id, type, from, to, goal_id, q` |
-| GET/PATCH/DELETE | `/transactions/{id}` | 🔒 | PATCH/DELETE'da `base_revision` (ixtiyoriy, offline uchun) |
+| GET/PATCH/DELETE | `/transactions/{id}` | 🔒 | PATCH body / DELETE query'da `base_revision` (ixtiyoriy): eskirgan bo‘lsa 409 + `details.server_record`. `source = debt` bo‘lganlari — 409 (qarz orqali o‘zgaradi) |
 | GET/POST | `/budgets` | 🔒 | javobda `spent`, `remaining`, `percent` |
 | PATCH/DELETE | `/budgets/{id}` | 🔒 | |
 | GET/POST | `/debts` | 🔒 | `?filter[status]=open&filter[direction]=lent` |
 | GET/PATCH/DELETE | `/debts/{id}` | 🔒 | |
-| GET/POST | `/debts/{id}/payments` | 🔒 | to‘lov qarzni yopishi mumkin (`status=paid`) |
+| GET/POST | `/debts/{id}/payments` | 🔒 | `{amount, paid_at?, wallet_id?}`; qoldiqdan oshsa 422; to‘lov qarzni yopadi (`status=paid`); `wallet_id` berilsa kirim/chiqim yaratiladi |
 | DELETE | `/debts/{id}/payments/{paymentId}` | 🔒 | |
 | GET/POST | `/recurring-transactions` | 🔒 | |
 | PATCH/DELETE | `/recurring-transactions/{id}` | 🔒 | |
 | GET | `/analytics/summary` | 🔒 | `?from&to` → income, expense, net, avg daily |
 | GET | `/analytics/by-category` | 🔒 | `?type=expense&from&to` |
-| GET | `/analytics/trend` | 🔒⭐ | `?months=6` (Free: 3 oy, Plus+: 24 oy) |
+| GET | `/analytics/trend` | 🔒⭐ | `?months=` (default 6, tarif limitigacha qisqaradi; Free: 3, Plus+: 24; oshsa 426 `UPGRADE_REQUIRED`) |
 
 **POST `/transactions`** misoli:
 ```json
@@ -206,6 +206,15 @@ Token: `<id>|nova_<40 belgi>`, 90 kun amal qiladi.
 }
 ```
 `id` ixtiyoriy — klient bergan bo‘lsa va shu ID allaqachon shu foydalanuvchida mavjud bo‘lsa, **yangi yozuv yaratilmaydi**, mavjud qaytariladi (200).
+ID boshqa foydalanuvchiga tegishli bo‘lsa — 409 `CONFLICT` (ma'lumot oshkor qilinmaydi).
+
+Qoidalar (barcha kanallar uchun bir xil — REST, AI, sync; `TransactionRules`):
+- `amount` — faqat string (`"150000"`, `"150000.5"`); JSON son, manfiy, `0`, valyutadan ko‘p kasr → 422.
+- Summa hamyon valyutasida; `transfer_amount` — qabul qiluvchi hamyon valyutasida (valyutalar farq qilsa majburiy, bir xil bo‘lsa `amount` ga teng).
+- `category_id` turi tranzaksiya turiga mos bo‘lishi kerak; transferda kategoriya bo‘lmaydi.
+- Arxivlangan hamyonga yangi amal qo‘shilmaydi; begona hamyon/kategoriya/maqsad → 422.
+- Ro‘yxat: `?filter[wallet_id|category_id|goal_id|type|from|to|q]`, saralash `-occurred_at`, cursor pagination.
+- `DELETE` muvaffaqiyatli bo‘lsa — `200 {"success":true,"data":null}` (barcha endpointlarda shunday).
 
 ### 2.6. Planner
 

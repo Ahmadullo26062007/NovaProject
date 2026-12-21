@@ -50,6 +50,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withSchedule(function (Schedule $schedule): void {
         $schedule->command('model:prune', ['--model' => [IdempotencyKey::class, OtpCode::class]])->hourly();
         $schedule->command('nova:exports:prune')->hourly();
+        $schedule->command('nova:recurring:run')->everyFifteenMinutes()->withoutOverlapping()->onOneServer();
+        $schedule->command('nova:wallets:reconcile')->dailyAt('04:00')->onOneServer();
         $schedule->command('nova:accounts:purge')->dailyAt('03:00')->onOneServer();
     })
     ->create();

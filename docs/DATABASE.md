@@ -214,6 +214,7 @@ Ro‘yxatdan o‘tishda 17 ta default kategoriya (`DefaultCategories`) foydalanu
 | paid_minor | bigint default 0 | kesh; CK `paid_minor <= amount_minor` |
 | currency | char(3) | |
 | wallet_id | uuid NULL FK SET NULL | boshlang‘ich pul harakati |
+| initial_transaction_id | uuid NULL UNIQUE FK→transactions SET NULL | qarz berilganda/olinganda yaratilgan tranzaksiya (`source = debt`); summa o‘zgarsa shu tranzaksiya ham o‘zgaradi |
 | issued_at | date | |
 | due_date | date NULL | eslatma uchun |
 | status | varchar(10) | CK: `open, paid, cancelled` |
@@ -482,8 +483,19 @@ COMMIT;
 ```
 
 - Balans hech qachon klientdan qabul qilinmaydi — har doim serverda hisoblanadi.
-- `nova:money:reconcile` (kunlik scheduler) — invariantlarni tekshiradi.
-- Testlar: create/update(summa, hamyon, tur o‘zgarishi)/delete/restore × income/expense/transfer matritsasi.
+- `nova:wallets:reconcile` (kunlik 04:00) — invariantni tekshiradi; `--fix` farqni tuzatadi va log'ga yozadi.
+- Testlar: create/update(summa, hamyon, tur o‘zgarishi)/delete × income/expense/transfer matritsasi, har testdan keyin invariant tekshiriladi.
+
+**Amalga oshirish (bosqich 5):**
+- `App\Modules\Money\Support\WalletLedger` — balansni o‘zgartiradigan yagona joy. Hamyonlar `ORDER BY id FOR UPDATE` bilan
+  qulflanadi, delta SQL'da atomik qo‘shiladi (`balance_minor + :delta`). DB transaction'dan tashqarida chaqirilsa — `LogicException`.
+- Qarz tranzaksiyalari (`source = debt`) faqat qarz orqali o‘zgaradi/o‘chadi (to‘g‘ridan-to‘g‘ri PATCH/DELETE → 409).
+- Maqsadga bog‘langan tranzaksiyalar (`goal_id`) o‘zgarganda `TransactionsChanged` hodisasi `goals.current_amount_minor` ni
+  noldan qayta hisoblaydi (kirim/transfer +, chiqim −).
+- Takroriy qoidalar `nova:recurring:run` (har 15 daqiqa) bilan yaratiladi; o‘tkazib yuborilgan kunlar to‘ldiriladi (maks. 62),
+  `(recurring_transaction_id, recurring_occurrence)` unique — ikki marta yaratilmaydi. Hamyon arxivlansa qoida pauza qilinadi.
+- Unique buzilishi kutiladigan yozuvlar savepoint (`DB::transaction` ichida) bilan yoziladi — PostgreSQL'da tashqi tranzaksiya buzilmaydi.
+- Jonli tekshiruv: 30 parallel ulanishda 60 ta chiqim → balans aniq, lost update yo‘q.
 
 ## 5. Migratsiya qoidalari
 
