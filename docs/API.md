@@ -1,0 +1,290 @@
+# NOVA — REST API spetsifikatsiyasi
+
+> Base URL: `https://api.nova.uz/api/v1` (local: `http://localhost:8000/api/v1`) · Versiya 0.1
+
+---
+
+## 1. Umumiy qoidalar
+
+### 1.1. Headerlar
+
+| Header | Majburiy | Izoh |
+|---|---|---|
+| `Authorization: Bearer <token>` | himoyalangan endpointlar | Sanctum personal access token |
+| `Accept: application/json` | ha | |
+| `Accept-Language: uz \| ru \| en` | yo‘q | Xato xabarlari tili (default: foydalanuvchi `locale`i, keyin `uz`) |
+| `Idempotency-Key: <uuid>` | POST'da **tavsiya**, offline sync'da **majburiy** | Bir xil kalit + bir xil body → saqlangan javob qaytadi (24 soat) |
+| `X-Device-Id: <uuid>` | mobil | Qurilma identifikatori |
+| `X-Client-Version: 1.0.0+12` | mobil | Majburiy yangilanish tekshiruvi |
+| `X-Request-Id` | yo‘q | Bo‘lmasa server yaratadi, javobda qaytaradi |
+
+### 1.2. Javob formati (yagona)
+
+**Muvaffaqiyatli:**
+```json
+{
+  "success": true,
+  "data": { "id": "0193f…", "name": "Naqd" },
+  "meta": { "request_id": "8f2c…" }
+}
+```
+
+**Ro‘yxat (cursor pagination):**
+```json
+{
+  "success": true,
+  "data": [ … ],
+  "meta": {
+    "request_id": "8f2c…",
+    "pagination": { "next_cursor": "eyJ…", "prev_cursor": null, "per_page": 30, "has_more": true }
+  }
+}
+```
+
+**Xato:**
+```json
+{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "Kiritilgan ma'lumotlar noto‘g‘ri.",
+    "fields": { "amount": ["Summa 0 dan katta bo‘lishi kerak."] }
+  },
+  "meta": { "request_id": "8f2c…" }
+}
+```
+
+### 1.3. Xato kodlari
+
+| HTTP | `error.code` | Qachon |
+|---|---|---|
+| 400 | `BAD_REQUEST` | Noto‘g‘ri so‘rov tuzilishi |
+| 401 | `UNAUTHENTICATED` | Token yo‘q/eskirgan |
+| 403 | `FORBIDDEN` | Ruxsat yo‘q (policy) |
+| 403 | `PLAN_LIMIT_REACHED` | Tarif limiti (`error.details.limit`, `error.details.upgrade_to`) |
+| 404 | `NOT_FOUND` | Topilmadi **yoki boshqa foydalanuvchiniki** (mavjudligi oshkor qilinmaydi) |
+| 409 | `CONFLICT` | Revision mos emas (`error.details.server_record`) |
+| 409 | `IDEMPOTENCY_KEY_REUSED` | Kalit boshqa body bilan qayta ishlatildi |
+| 410 | `ACTION_EXPIRED` | AI pending action muddati o‘tgan |
+| 422 | `VALIDATION_FAILED` | Validatsiya |
+| 426 | `UPGRADE_REQUIRED` | Klient versiyasi juda eski |
+| 429 | `TOO_MANY_REQUESTS` | Rate limit (`Retry-After` header) |
+| 500 | `SERVER_ERROR` | Ichki xato (tafsilot faqat log'da) |
+| 503 | `SERVICE_UNAVAILABLE` | Texnik ishlar / AI provider ishlamayapti |
+
+### 1.4. Ma'lumot turlari
+
+| Tur | Format | Misol |
+|---|---|---|
+| ID | UUID v7 (string) | `"0193f6c2-7d1a-7c3e-9b1e-5b2f8a1c4d10"` |
+| Pul | **decimal string** + valyuta | `{"amount": "150000.00", "currency": "UZS"}` |
+| Vaqt | ISO-8601 UTC | `"2026-12-21T09:30:00Z"` |
+| Sana | `YYYY-MM-DD` | `"2026-12-21"` |
+| Revision | integer | `48213` |
+
+> Pul **hech qachon** JSON number sifatida yuborilmaydi (float yaxlitlash xatolari). Server `"150000"`, `"150000.5"`, `"150000.50"` ni qabul qiladi; valyuta minor unit'idan ortiq kasr — 422.
+
+### 1.5. Rate limitlar
+
+| Guruh | Limit |
+|---|---|
+| `auth` (login, register, otp) | 5/daqiqa IP+identifikator bo‘yicha, OTP yuborish 3/10 daqiqa |
+| `api` (umumiy) | 120/daqiqa foydalanuvchi bo‘yicha |
+| `ai` | 20/daqiqa + tarif bo‘yicha kunlik limit |
+| `sync` | 30/daqiqa |
+| `export` | 3/kun |
+
+### 1.6. Umumiy query parametrlar
+
+`?cursor=` · `?per_page=` (1–100, default 30) · `?sort=-occurred_at` · `?filter[field]=value` · `?include=category,wallet`
+
+---
+
+## 2. Endpointlar
+
+Belgilar: 🔓 public · 🔒 auth · ⭐ tarif bilan cheklangan
+
+### 2.1. Health
+
+| Metod | Yo‘l | | Izoh |
+|---|---|---|---|
+| GET | `/health` | 🔓 | `{status, version, checks:{db,redis,queue}}` — monitoring uchun |
+
+### 2.2. Auth
+
+| Metod | Yo‘l | | Izoh |
+|---|---|---|---|
+| POST | `/auth/register` | 🔓 | `{name, email?, phone?, password, password_confirmation, locale?}` → OTP yuboriladi |
+| POST | `/auth/otp/send` | 🔓 | `{identifier, purpose}` |
+| POST | `/auth/otp/verify` | 🔓 | `{identifier, code, purpose, device:{id,name,platform}}` → `{token, user}` |
+| POST | `/auth/login` | 🔓 | `{identifier, password, device:{…}}` → `{token, user}` |
+| POST | `/auth/password/forgot` | 🔓 | `{identifier}` → OTP (javob har doim bir xil — mavjudlik oshkor qilinmaydi) |
+| POST | `/auth/password/reset` | 🔓 | `{identifier, code, password, password_confirmation}` |
+| POST | `/auth/logout` | 🔒 | joriy token o‘chiriladi |
+| POST | `/auth/logout-all` | 🔒 | barcha tokenlar |
+| GET | `/auth/me` | 🔒 | user + settings + subscription + limits |
+
+### 2.3. Profil va sozlamalar
+
+| Metod | Yo‘l | | Izoh |
+|---|---|---|---|
+| GET/PATCH | `/profile` | 🔒 | name, avatar, locale, timezone, base_currency |
+| POST | `/profile/avatar` | 🔒 | multipart, maks. 2MB, jpg/png/webp |
+| PUT | `/profile/password` | 🔒 | `{current_password, password, password_confirmation}` → boshqa tokenlar bekor |
+| GET/PATCH | `/settings` | 🔒 | theme, notifications, quiet hours, dashboard_widgets |
+| GET | `/sessions` | 🔒 | faol qurilmalar/tokenlar |
+| DELETE | `/sessions/{id}` | 🔒 | bitta qurilmani chiqarish |
+| POST | `/account/export` | 🔒 | ZIP eksport (queue) → `data_exports` |
+| GET | `/account/exports/{id}` | 🔒 | holat + vaqtinchalik (signed) yuklab olish URL |
+| DELETE | `/account` | 🔒 | `{password}` → `pending_deletion`, 30 kundan keyin o‘chiriladi |
+| POST | `/account/restore` | 🔒 | grace period ichida bekor qilish |
+
+### 2.4. Dashboard
+
+| Metod | Yo‘l | | Izoh |
+|---|---|---|---|
+| GET | `/dashboard` | 🔒 | Barcha widgetlar bitta javobda (faqat yoqilgan widgetlar hisoblanadi) |
+
+```json
+{
+  "greeting": {"part_of_day": "morning", "name": "Aziz"},
+  "date": "2026-12-21",
+  "balance": {"total": "12450000.00", "currency": "UZS"},
+  "month": {"income": "9000000.00", "expense": "4320000.00", "expense_change_pct": -12.4},
+  "today_tasks": [ … ], "upcoming_payments": [ … ], "goals": [ … ],
+  "habits": null, "insights": [ {"type":"budget_warning","text":"…"} ],
+  "widgets": [ {"key":"balance","visible":true,"order":1} ]
+}
+```
+
+### 2.5. Money
+
+| Metod | Yo‘l | | Izoh |
+|---|---|---|---|
+| GET/POST | `/wallets` | 🔒 | |
+| GET/PATCH/DELETE | `/wallets/{id}` | 🔒 | tranzaksiyasi bor hamyon — faqat arxivlanadi |
+| GET/POST | `/categories` | 🔒 | `?filter[type]=expense` |
+| PATCH/DELETE | `/categories/{id}` | 🔒 | o‘chirilsa tranzaksiyalar `category_id = NULL` emas, **qayta tayinlash** majburiy: `?reassign_to=` |
+| GET/POST | `/transactions` | 🔒 | filter: `wallet_id, category_id, type, from, to, goal_id, q` |
+| GET/PATCH/DELETE | `/transactions/{id}` | 🔒 | PATCH/DELETE'da `base_revision` (ixtiyoriy, offline uchun) |
+| GET/POST | `/budgets` | 🔒 | javobda `spent`, `remaining`, `percent` |
+| PATCH/DELETE | `/budgets/{id}` | 🔒 | |
+| GET/POST | `/debts` | 🔒 | `?filter[status]=open&filter[direction]=lent` |
+| GET/PATCH/DELETE | `/debts/{id}` | 🔒 | |
+| GET/POST | `/debts/{id}/payments` | 🔒 | to‘lov qarzni yopishi mumkin (`status=paid`) |
+| DELETE | `/debts/{id}/payments/{paymentId}` | 🔒 | |
+| GET/POST | `/recurring-transactions` | 🔒 | |
+| PATCH/DELETE | `/recurring-transactions/{id}` | 🔒 | |
+| GET | `/analytics/summary` | 🔒 | `?from&to` → income, expense, net, avg daily |
+| GET | `/analytics/by-category` | 🔒 | `?type=expense&from&to` |
+| GET | `/analytics/trend` | 🔒⭐ | `?months=6` (Free: 3 oy, Plus+: 24 oy) |
+
+**POST `/transactions`** misoli:
+```json
+{
+  "id": "0193f6c2-7d1a-7c3e-9b1e-5b2f8a1c4d10",
+  "type": "expense",
+  "wallet_id": "…",
+  "category_id": "…",
+  "amount": "150000",
+  "occurred_at": "2026-12-21T12:30:00+05:00",
+  "note": "Tushlik"
+}
+```
+`id` ixtiyoriy — klient bergan bo‘lsa va shu ID allaqachon shu foydalanuvchida mavjud bo‘lsa, **yangi yozuv yaratilmaydi**, mavjud qaytariladi (200).
+
+### 2.6. Planner
+
+| Metod | Yo‘l | | Izoh |
+|---|---|---|---|
+| GET/POST | `/tasks` | 🔒 | filter: `date, from, to, status, priority, goal_id` |
+| GET/PATCH/DELETE | `/tasks/{id}` | 🔒 | |
+| POST | `/tasks/{id}/complete` | 🔒 | |
+| POST | `/tasks/{id}/reopen` | 🔒 | |
+| GET | `/planner/day?date=` | 🔒 | kunlik ko‘rinish |
+| GET | `/planner/week?start=` | 🔒 | haftalik |
+| GET | `/calendar?month=2026-12` | 🔒 | kunlar bo‘yicha vazifa/to‘lov soni (nuqtalar uchun) |
+| GET/POST | `/reminders` | 🔒 | |
+| PATCH/DELETE | `/reminders/{id}` | 🔒 | |
+
+### 2.7. Goals
+
+| Metod | Yo‘l | | Izoh |
+|---|---|---|---|
+| GET/POST | `/goals` | 🔒⭐ | Free: maks. 3 faol |
+| GET/PATCH/DELETE | `/goals/{id}` | 🔒 | |
+| GET | `/goals/{id}/progress` | 🔒 | `{percent, current, target, pace:{required_per_month, on_track}}` |
+| POST | `/goals/{id}/contribute` | 🔒 | jamg‘armaga pul qo‘shish (transfer tranzaksiya yaratadi) |
+| GET/POST | `/goals/{id}/milestones` | 🔒 | |
+| PATCH/DELETE | `/goals/{id}/milestones/{mid}` | 🔒 | |
+| PUT | `/goals/{id}/milestones/reorder` | 🔒 | `{ids:[…]}` |
+
+### 2.8. AI
+
+| Metod | Yo‘l | | Izoh |
+|---|---|---|---|
+| GET/POST | `/ai/conversations` | 🔒 | |
+| GET/PATCH/DELETE | `/ai/conversations/{id}` | 🔒 | |
+| GET | `/ai/conversations/{id}/messages` | 🔒 | cursor |
+| POST | `/ai/conversations/{id}/messages` | 🔒⭐ | `{content}` → assistant javobi + `pending_actions[]` (SSE streaming — keyinroq) |
+| GET | `/ai/pending-actions` | 🔒 | `?filter[status]=pending` |
+| POST | `/ai/pending-actions/{id}/confirm` | 🔒 | `{payload_overrides?}` → bajariladi, `result` qaytadi |
+| POST | `/ai/pending-actions/{id}/reject` | 🔒 | |
+| GET | `/ai/usage` | 🔒 | bugungi foydalanish / limit |
+
+**POST `/ai/conversations/{id}/messages`** javobi:
+```json
+{
+  "message": {"id":"…","role":"assistant","content":"150 000 so‘mlik oziq-ovqat xarajatini tayyorladim. Tasdiqlaysizmi?"},
+  "pending_actions": [{
+    "id": "…", "tool_name": "create_transaction", "status": "pending",
+    "summary": "Xarajat: 150 000 UZS · Oziq-ovqat · Naqd · Bugun",
+    "payload": {"type":"expense","amount":"150000","currency":"UZS","category_id":"…","wallet_id":"…","occurred_at":"…"},
+    "expires_at": "2026-12-22T09:30:00Z"
+  }],
+  "usage": {"used": 3, "limit": 5}
+}
+```
+
+### 2.9. Notifications va qurilmalar
+
+| Metod | Yo‘l | | Izoh |
+|---|---|---|---|
+| POST | `/devices` | 🔒 | `{id, platform, fcm_token, name, app_version}` (upsert) |
+| DELETE | `/devices/{id}` | 🔒 | |
+| GET | `/notifications` | 🔒 | cursor, `?filter[unread]=1` |
+| POST | `/notifications/{id}/read` | 🔒 | |
+| POST | `/notifications/read-all` | 🔒 | |
+
+### 2.10. Sync (offline)
+
+| Metod | Yo‘l | | Izoh |
+|---|---|---|---|
+| GET | `/sync/changes?since=<revision>&limit=500` | 🔒 | `{changes:{wallets:[…],transactions:[…],…}, deleted:{…}, next_since, has_more}` |
+| POST | `/sync/push` | 🔒 | `{mutations:[{id(idempotency), entity, op:create\|update\|delete, record_id, base_revision, data}]}` → har biri uchun `applied \| duplicate \| conflict \| rejected` |
+
+Konflikt qoidalari: `DEVELOPMENT.md` §8.
+
+### 2.11. Subscription
+
+| Metod | Yo‘l | | Izoh |
+|---|---|---|---|
+| GET | `/plans` | 🔓 | tariflar va limitlar |
+| GET | `/subscription` | 🔒 | joriy tarif + foydalanish |
+| POST | `/subscription/checkout` | 🔒 | **Hozircha 501** — to‘lov provayderi ulanmagan (soxta to‘lov yo‘q) |
+
+---
+
+## 3. Avtorizatsiya modeli
+
+1. `auth:sanctum` — barcha 🔒 endpointlar.
+2. **Route model binding** foydalanuvchi bo‘yicha cheklangan: `{wallet}` faqat `auth()->user()->wallets()` ichidan qidiriladi → begona ID → **404**.
+3. Policy'lar (`WalletPolicy`, `TransactionPolicy` …) — ikkinchi himoya qatlami.
+4. FormRequest'larda bog‘langan ID'lar (`wallet_id`, `category_id`, `goal_id`) **foydalanuvchiga tegishliligi** tekshiriladi (`Rule::exists(...)->where('user_id', …)`).
+5. Tarif limitlari — `EnsurePlanAllows` middleware / `PlanLimiter` servisi.
+
+## 4. Versiyalash
+
+- `/api/v1` — breaking change bo‘lmaydi; yangi maydonlar qo‘shilishi mumkin (klient noma'lum maydonlarni e'tiborsiz qoldiradi).
+- Breaking change → `/api/v2`, v1 kamida 6 oy qo‘llab-quvvatlanadi.
+- OpenAPI 3.1 sxemasi: `backend/docs/openapi.yaml` (bosqich 2 dan boshlab kod bilan birga yangilanadi).

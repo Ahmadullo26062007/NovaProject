@@ -1,0 +1,331 @@
+# NOVA — Development Guide
+
+> Arxitektura, muhit, konvensiyalar va bosqichma-bosqich ish rejasi · Sana: 2026-12-21
+
+---
+
+## 1. Ishlab chiqish muhiti (2026-12-21 holatiga tekshirilgan)
+
+| Vosita | Versiya | Holat |
+|---|---|---|
+| PHP | 8.4.28 | ✅ (CLI) |
+| Composer | 2.9.5 | ✅ |
+| Laravel | 13.48 | ✅ `backend/` |
+| Flutter / Dart | 3.47.7 / 3.13.5 | ✅ |
+| Android SDK / Java | 36 / OpenJDK 21 | ✅ |
+| Docker / Compose | 29.1 / 2.40 | ✅ |
+| PostgreSQL | 17 (Docker, port **5433**) | ✅ `nova-postgres` |
+| Redis | 7.4 (Docker, port **6380**) | ✅ `nova-redis` |
+| PHP `pdo_pgsql` | — | ⚠️ **o‘rnatish kerak**: `sudo apt install php8.4-pgsql` |
+| PHP `redis` (phpredis) | — | ixtiyoriy; hozircha `predis` (sof PHP) ishlatiladi |
+| Xcode (iOS) | — | Linux'da mavjud emas → iOS build macOS/CI'da |
+
+> 5432 va 6379 portlari boshqa lokal loyihalar bilan band — NOVA ataylab 5433/6380 da ishlaydi.
+
+### 1.1. Birinchi marta ishga tushirish
+
+```bash
+make up              # Postgres + Redis (docker compose)
+make backend-setup   # composer install, .env, key, migrate --seed
+make backend-serve   # http://localhost:8000
+make backend-test    # PHPUnit (nova_test bazasida)
+make mobile-setup    # flutter pub get + codegen
+make mobile-run      # emulyator/qurilmada
+```
+
+---
+
+## 2. Repository strukturasi (monorepo)
+
+```
+NovaProject/
+├── backend/                 # Laravel 13 API (modular monolith)
+├── mobile/                  # Flutter ilova (Android, iOS; keyin Web)
+├── design/                  # Logo, app icon, brend assetlari (SVG manba)
+├── docs/
+│   ├── PRD.md               # Mahsulot talablari
+│   ├── DATABASE.md          # Schema
+│   ├── API.md               # REST API
+│   ├── DEVELOPMENT.md       # Shu fayl
+│   ├── DESIGN_SYSTEM.md     # Ranglar, tipografiya, komponentlar
+│   └── adr/                 # Architecture Decision Records
+├── infra/docker/            # Lokal infratuzilma konfiguratsiyasi
+├── .github/workflows/       # CI (backend + mobile)
+├── docker-compose.yml
+├── Makefile                 # Umumiy buyruqlar
+└── README.md
+```
+
+**Nega monorepo?** API va mobil klient bir vaqtda o‘zgaradi (API kontrakt + klient bitta PR'da),
+hujjatlar bitta joyda, CI oddiy. Web klient keyinchalik `web/` papkasi sifatida qo‘shiladi.
+
+---
+
+## 3. Backend arxitekturasi
+
+### 3.1. Modular monolith
+
+```
+backend/app/
+├── Modules/
+│   ├── Identity/        # users, auth, OTP, settings, devices, sessions, account
+│   ├── Money/           # wallets, categories, transactions, budgets, debts, recurring, analytics
+│   ├── Planner/         # tasks, reminders, calendar
+│   ├── Goals/           # goals, milestones, progress
+│   ├── Habits/          # (bosqich 18)
+│   ├── Memory/          # (bosqich 19)
+│   ├── Assistant/       # Central AI: providers, tools, conversations, pending actions
+│   ├── Notifications/   # FCM, notification history
+│   ├── Billing/         # plans, subscriptions, limits, payment gateway abstraction
+│   ├── Sync/            # offline change feed, push, idempotency
+│   └── Dashboard/       # read-only agregatsiya
+└── Support/             # Modul-agnostik: ApiResponse, Money VO, BaseModel, middleware, exceptions
+```
+
+Har bir modul ichida:
+
+```
+Modules/Money/
+├── Actions/             # Biznes amallar (CreateTransaction, DeleteTransaction …) — YAGONA haqiqat manbai
+├── Enums/
+├── Events/  Listeners/
+├── Http/
+│   ├── Controllers/     # Yupqa: request → Action → Resource
+│   ├── Requests/        # Validatsiya + egalik tekshiruvi
+│   └── Resources/       # API Resource (javob shakli)
+├── Jobs/
+├── Models/
+├── Policies/
+├── Services/            # WalletLedger, BudgetCalculator …
+├── routes.php           # /api/v1 ostida yuklanadi
+└── MoneyServiceProvider.php
+```
+
+**Qoidalar:**
+1. **Controller'da biznes logika yo‘q.** REST controller, AI tool va sync push — barchasi **bir xil Action**'ni chaqiradi.
+   Shu tufayli AI orqali yaratilgan xarajat REST orqali yaratilgandek validatsiya, balans va audit'dan o‘tadi.
+2. Modullar bir-birining **Model**'ini o‘qishi mumkin, lekin boshqa modul ma'lumotini **yozish** faqat o‘sha modulning Action'i orqali.
+3. Modullararo reaksiyalar — Event'lar orqali (`TransactionCreated` → Goals progress, Budget alert).
+4. Har bir model `BelongsToUser` trait'iga ega: `scopeOwnedBy()`, `user()` relation.
+
+### 3.2. So‘rov hayot sikli
+
+```
+Request → ForceJson → RequestId → SetLocale → auth:sanctum → throttle → Idempotency
+        → FormRequest (validatsiya + egalik) → Controller → Action (DB::transaction) → Resource → ApiResponse
+Exception → Handler → yagona xato formati (API.md §1.2)
+```
+
+### 3.3. Asosiy paketlar
+
+| Paket | Maqsad |
+|---|---|
+| `laravel/sanctum` | Token auth |
+| `brick/money`, `brick/math` | Aniq pul arifmetikasi |
+| `predis/predis` | Redis klient (extension'siz) |
+| `kreait/laravel-firebase` | FCM HTTP v1 (bosqich 16) |
+| `laravel/pint` | Kod formati (PSR-12 + Laravel preset) |
+| `larastan/larastan` | Statik tahlil (level 6+) |
+
+AI uchun: provider abstraction `App\Modules\Assistant\Contracts\LlmProvider` (bosqich 14),
+driverlar: `anthropic` (default), `openai`, `fake` (testlar).
+
+---
+
+## 4. Flutter arxitekturasi
+
+### 4.1. Feature-first + Clean Architecture
+
+```
+mobile/lib/
+├── main.dart  app.dart  bootstrap.dart
+├── core/
+│   ├── config/          # env (dev/staging/prod), flavor
+│   ├── network/         # Dio, interceptors (auth, locale, idempotency, retry), ApiResult
+│   ├── storage/         # flutter_secure_storage (token), shared prefs
+│   ├── database/        # Drift (SQLite) — offline kesh + outbox
+│   ├── sync/            # SyncEngine, outbox, conflict resolver, connectivity
+│   ├── router/          # go_router, auth guard, shell (bottom nav)
+│   ├── theme/           # NOVA design tokens → ThemeData (light/dark)
+│   ├── l10n/            # ARB fayllar (uz, ru, en) → gen-l10n
+│   ├── money/           # Money VO (Decimal), formatter (UZS)
+│   └── widgets/         # Design system: NovaButton, NovaCard, NovaInput, NovaEmptyState …
+└── features/
+    └── money/
+        ├── data/        # DTO, remote/local datasource, repository impl
+        ├── domain/      # entity, repository interface, use-case
+        └── presentation/ # screens, widgets, controllers (Riverpod)
+```
+
+### 4.2. Paketlar
+
+| Paket | Maqsad |
+|---|---|
+| `flutter_riverpod` (+ generator) | State management, DI |
+| `go_router` | Navigatsiya, deep link |
+| `dio` | HTTP |
+| `drift` + `sqlite3_flutter_libs` | Offline DB |
+| `flutter_secure_storage` | Token (Keychain / Keystore) |
+| `freezed`, `json_serializable` | Immutable modellar |
+| `intl`, `flutter_localizations` | i18n |
+| `decimal` | Pul |
+| `fl_chart` | Grafiklar |
+| `firebase_messaging` | Push (bosqich 16) |
+| `connectivity_plus` | Tarmoq holati |
+| `uuid` | UUID v7 (offline ID) |
+
+---
+
+## 5. Konvensiyalar
+
+### 5.1. Kod
+- **PHP:** `declare(strict_types=1)`, final class'lar (Action/Service), typed properties, backed enum'lar. Pint + Larastan CI'da majburiy.
+- **Dart:** `very_good_analysis` yoki `flutter_lints` strict; `dart format`; `const` widgetlar.
+- **Matnlar:** hardcode taqiqlanadi. Backend — `lang/{uz,ru,en}/*.php`; Flutter — `lib/core/l10n/app_{uz,ru,en}.arb`.
+- **Pul:** PHP'da `int` (minor) yoki `Brick\Money`; Dart'da `Decimal`. `float`/`double` — **taqiqlangan** (lint/review).
+
+### 5.2. Git
+- Branch: `main` (doim ishlaydigan) ← `feat/<modul>-<qisqa>`, `fix/…`, `docs/…`, `chore/…`.
+- Commit: [Conventional Commits](https://www.conventionalcommits.org/) — `feat(money): add wallet transfer`.
+- Har bir bosqich oxirida tag: `stage-01`, `stage-02` …
+- `.env`, kalitlar, `google-services.json`, keystore — **hech qachon** commit qilinmaydi.
+
+### 5.3. Testlar
+| Qatlam | Vosita | Talab |
+|---|---|---|
+| Backend unit | PHPUnit | Money VO, ledger, recurrence hisoblash |
+| Backend feature | PHPUnit + Postgres (`nova_test`) | Har bir endpoint: happy path, validatsiya, **boshqa foydalanuvchi ma'lumotiga kirish → 404** |
+| Flutter unit | `flutter_test` | Repository, sync, formatter |
+| Flutter widget | `flutter_test` | Ekran holatlari: loading / empty / error / data |
+| Flutter integration | `integration_test` | Kritik oqimlar (login → xarajat qo‘shish) |
+
+Testlar haqiqiy **PostgreSQL**'da ishlaydi (SQLite emas) — CHECK, partial unique, `FOR UPDATE` xatti-harakati bir xil bo‘lishi uchun.
+
+---
+
+## 6. Bosqichlar rejasi
+
+Har bir bosqich: **kod → testlar yashil → hujjat yangilangan → commit + tag**. Testlar qizil bo‘lsa keyingi bosqichga o‘tilmaydi.
+
+| # | Bosqich | Asosiy natija | Qabul mezoni |
+|---|---|---|---|
+| 1 | **Project setup va arxitektura** | Monorepo, hujjatlar, Docker (PG+Redis), Laravel va Flutter skeleton, Makefile, CI skeleton, git | `make up` ishlaydi; Laravel PG'ga ulanadi; skeleton testlari va `flutter analyze` yashil |
+| 2 | **Laravel backend foundation** | Modul tuzilmasi, `ApiResponse`, exception handler, RequestId/Locale/ForceJson middleware, UUIDv7 BaseModel, revision trigger, health endpoint, Pint/Larastan | `/api/v1/health` yashil; xato formati testlari |
+| 3 | **Authentication** | Sanctum, register/login/OTP/forgot/reset/logout, SMS/Email abstraction (log driver), rate limit | Auth feature testlari, brute-force testlari |
+| 4 | **Database va user settings** | Barcha jadvallar migratsiyasi, model + factory + seeder, settings/profile/sessions endpointlari | `migrate:fresh --seed` toza; constraint testlari |
+| 5 | **Money backend** | Wallets, categories, transactions (ledger), budgets, debts, recurring, analytics | Balans matritsa testlari, isolation testlari, reconcile buyrug‘i |
+| 6 | **Planner backend** | Tasks, statuslar, recurrence, reminders, calendar | Recurrence unit testlari |
+| 7 | **Goals backend** | Goals, milestones, progress, task/transaction bog‘lash, plan limiti | Progress hisoblash testlari |
+| 8 | **Flutter foundation** | Design system, tema, l10n, router, Dio, secure storage, Drift skeleton, logo/icon | Widget testlari, golden testlar (asosiy komponentlar) |
+| 9 | **Flutter authentication** | Splash, onboarding, login, register, OTP, forgot password | Integration test: register → OTP → home |
+| 10 | **Flutter Dashboard** | Widgetlar, sozlash | Holat testlari |
+| 11 | **Flutter Money** | Barcha Money ekranlari | Add transaction oqimi testi |
+| 12 | **Flutter Planner** | Kunlik/haftalik/kalendar, task CRUD, reminders | |
+| 13 | **Flutter Goals** | Ro‘yxat, detail, milestone, progress | |
+| 14 | **Central AI backend** | LlmProvider abstraction, tool registry, pending actions, limitlar | Fake provider bilan tool/confirm testlari, prompt-injection testlari |
+| 15 | **AI Flutter interface** | Chat, tarix, tasdiqlash kartalari | |
+| 16 | **Notifications** | FCM, scheduler (reminders, recurring, budget), tarix | Queue/scheduler testlari |
+| 17 | **Offline sync** | Drift kesh, outbox, `/sync/*`, konflikt UI | Offline→online e2e, takroriy push testlari |
+| 18 | **Habits** | Backend + Flutter | Streak testlari |
+| 19 | **Memory** | Backend + Flutter, pgvector | |
+| 20 | **Testing va security audit** | OWASP API Top 10 tekshiruvi, yuklama testi (k6), dependency audit | Audit hisobot, kritik topilmalar 0 |
+| 21 | **Beta release** | Staging/prod infra, Play Console internal testing, TestFlight, monitoring (Sentry) | Beta build tarqatildi |
+
+### 6.1. Bosqich 2–8 batafsil rejasi (backend va Flutter foundation)
+
+**Bosqich 2 — Backend foundation**
+1. Paketlar: `laravel/sanctum` (`install:api`), `brick/money`, `predis/predis`, `larastan/larastan`.
+2. `app/Support/`: `Http/ApiResponse`, `Exceptions/ApiExceptionRenderer` (bootstrap/app.php `withExceptions`), `Models/BaseModel` (`HasUuids` v7), `Concerns/BelongsToUser`, `Concerns/HasRevision`.
+3. Middleware: `ForceJsonResponse`, `AssignRequestId`, `SetLocaleFromHeader`, `IdempotencyMiddleware` (Redis + DB).
+4. `ModuleServiceProvider` — har bir modulning `routes.php`ini `/api/v1` prefiksi bilan yuklaydi.
+5. Migration: `nova_revision_seq` + `nova_set_revision()` trigger funksiyasi.
+6. `GET /api/v1/health` (db, redis, queue tekshiruvi).
+7. Testlar: javob formati, 404/422/401/500 formatlari, request id, locale, idempotency.
+
+**Bosqich 3 — Auth**: OTP servisi (hash, TTL, urinishlar), `SmsSender`/`OtpChannel` contract + `log` driver, Sanctum token (qurilma bo‘yicha, `expires_at` 90 kun), `throttle:auth` limitlar, audit log (`auth.login`, `auth.failed`).
+
+**Bosqich 4 — DB va settings**: DATABASE.md dagi barcha jadvallar, factory'lar, `DemoSeeder` (demo foydalanuvchi: 3 hamyon, 150 tranzaksiya, 10 vazifa, 2 maqsad), `CategorySeeder` (default kategoriyalar ro‘yxatdan o‘tishda nusxalanadi).
+
+**Bosqich 8 — Flutter foundation**: `flutter create --org uz.nova --platforms android,ios,web`, paketlar, `NovaTheme` (DESIGN_SYSTEM.md tokenlari), `AppLocalizations` (uz/ru/en), `go_router` shell + 5 tab, Dio + interceptors, `SecureTokenStorage`, design system komponentlari va gallery ekrani (debug).
+
+---
+
+## 7. AI xavfsizlik arxitekturasi (bosqich 14 uchun asos)
+
+```
+User message → LlmProvider (system prompt + tool schemas + kontekst)
+             ← tool_call(name, args)
+ToolRegistry: tool mavjudmi? → args JSON-schema validatsiya → FormRequest qoidalari bilan qayta validatsiya
+   ├─ READ tool  → Query (WHERE user_id = auth user) → natija LLM'ga
+   └─ WRITE tool → ai_pending_actions(status=pending)  ✋ BAJARILMAYDI
+User → POST /ai/pending-actions/{id}/confirm → Action (REST bilan bir xil) → audit(actor=ai)
+```
+
+- LLM hech qachon `user_id`ni tanlamaydi — u tool argumentlarida **yo‘q**, server sessiyadan oladi.
+- Tool natijalari LLM'ga minimal shaklda (keraksiz PII yo‘q).
+- Foydalanuvchi ma'lumoti ichidagi matn (masalan tranzaksiya izohi) **ma'lumot** sifatida belgilanadi — prompt injection himoyasi.
+- Provider API kaliti faqat serverda (`.env`), klientga hech qachon berilmaydi.
+
+---
+
+## 8. Offline sinxronlash va konflikt qoidalari
+
+### 8.1. Mexanizm
+1. Klient yangi yozuv ID'sini o‘zi yaratadi (UUID v7) → server shu ID bilan saqlaydi.
+2. Har bir o‘zgarish lokal **outbox**'ga yoziladi: `{mutation_id, entity, op, record_id, base_revision, data, created_at}`.
+3. Internet qaytganda outbox **tartib bilan** `POST /sync/push` ga yuboriladi (batch ≤ 100); `mutation_id` = `Idempotency-Key`.
+4. So‘ng `GET /sync/changes?since=<oxirgi revision>` → lokal kesh yangilanadi.
+
+### 8.2. Idempotency
+- `create` — `record_id` allaqachon mavjud va shu foydalanuvchiniki → `duplicate` (yangi yozuv yaratilmaydi, balans ikki marta o‘zgarmaydi).
+- `record_id` boshqa foydalanuvchiniki → `rejected` (ID to‘qnashuvi, ma'lumot oshkor qilinmaydi).
+- `mutation_id` qayta kelsa → saqlangan natija qaytariladi.
+
+### 8.3. Konflikt qoidalari
+| Holat | Qoida |
+|---|---|
+| `update`, server `revision == base_revision` | Qo‘llanadi |
+| `update`, server o‘zgargan, **turli maydonlar** | Maydon darajasida birlashtiriladi (field-level merge) |
+| `update`, server o‘zgargan, **bir xil maydon** | **Moliya** (`transactions, debts, debt_payments, wallets`): server g‘olib, klient versiyasi `conflict` sifatida qaytadi va foydalanuvchiga ko‘rsatiladi (hal qilmaguncha lokal nusxa saqlanadi). **Planner/Goals**: last-write-wins (`client updated_at`), lekin `status=completed` hech qachon eskiroq o‘zgarish bilan qaytarilmaydi |
+| `update` o‘chirilgan yozuvga | `conflict` — foydalanuvchiga "qayta tiklash yoki bekor qilish" taklif qilinadi |
+| `delete` o‘zgargan yozuvga | O‘chirish qo‘llanadi (soft delete — 30 kun ichida qaytarish mumkin) |
+| Balans | **Hech qachon sinxronlanmaydi** — har doim serverda tranzaksiyalardan hisoblanadi |
+
+**Asosiy tamoyil: ma'lumot hech qachon jim yo‘qolmaydi.** Rad etilgan/konfliktli mutatsiyalar lokal "conflicts" jadvalida qoladi.
+
+---
+
+## 9. Xavfsizlik
+
+| Talab | Amalga oshirish |
+|---|---|
+| Password hashing | `argon2id` (Laravel `Hash`), min 8 belgi, `Password::defaults()->uncompromised()` (prod) |
+| Authentication | Sanctum token, qurilma bo‘yicha, `expires_at`, parol o‘zgarganda boshqa tokenlar bekor |
+| Rate limiting | `RateLimiter::for('auth'|'api'|'ai'|'sync')` — Redis |
+| Authorization | Scoped route binding + Policy + FormRequest egalik tekshiruvi; **har bir endpointda isolation testi** |
+| Token saqlash (klient) | `flutter_secure_storage` (iOS Keychain, Android EncryptedSharedPreferences/Keystore) |
+| SQL injection | Faqat Eloquent/Query Builder binding; raw SQL faqat parametrli; AI SQL bajarmaydi |
+| Input validation | FormRequest har bir endpointda; pul — string regex + minor unit konvertatsiya |
+| HTTPS | Prod'da majburiy (HSTS, TLS 1.2+); mobil — cleartext taqiqlangan (dev'dan tashqari) |
+| Secrets | `.env` (git'da yo‘q), prod'da secret manager; `APP_KEY` rotatsiya rejasi |
+| Audit logs | `audit_logs` — auth, moliya, AI tasdiqlari, hisob o‘chirish |
+| Log gigienasi | `password, token, code, otp, fcm_token, authorization` maydonlari log va audit'dan **maskalanadi** |
+| Data isolation | `user_id` har bir jadvalda; testlar: A foydalanuvchi B'ning resursiga → 404 |
+| Hisobni o‘chirish | 30 kun grace → job barcha ma'lumotni hard delete qiladi (cascade) + fayllar |
+| Data export | ZIP (JSON+CSV), signed URL, 24 soat amal qiladi |
+| Maxfiy maydonlar | `notes.content` — `encrypted` cast; qarz kontragent telefoni — encrypted |
+| Headerlar | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, CORS faqat ruxsat etilgan originlar |
+| Dependency | `composer audit`, `flutter pub outdated`, Dependabot |
+
+---
+
+## 10. Arxitektura qarorlari (ADR)
+
+| # | Qaror | Fayl |
+|---|---|---|
+| 001 | Monorepo (backend + mobile + docs) | `adr/001-monorepo.md` |
+| 002 | Pul — BIGINT minor units + `brick/money` | `adr/002-money-representation.md` |
+| 003 | UUID v7 primary key va klient tomonidan yaratilgan ID | `adr/003-uuid-v7.md` |
+| 004 | Global revision ketma-ketligi (sync + optimistic concurrency) | `adr/004-revision-sync.md` |
+| 005 | AI faqat tool'lar orqali, write → pending action | `adr/005-ai-tools-pending-actions.md` |
+| 006 | Lokal infra Docker'da (5433/6380), testlar haqiqiy PostgreSQL'da | `adr/006-local-infra.md` |

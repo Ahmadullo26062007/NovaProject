@@ -1,0 +1,45 @@
+# NOVA — local development infrastructure.
+# Ports are shifted (5433, 6380) so NOVA never collides with other local projects.
+name: nova
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: nova-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${NOVA_DB_DATABASE:-nova}
+      POSTGRES_USER: ${NOVA_DB_USERNAME:-nova}
+      POSTGRES_PASSWORD: ${NOVA_DB_PASSWORD:-nova_local_secret}
+      TZ: UTC
+    ports:
+      - "127.0.0.1:${NOVA_DB_PORT:-5433}:5432"
+    volumes:
+      - nova_pgdata:/var/lib/postgresql/data
+      - ./infra/docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: nova-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${NOVA_REDIS_PASSWORD:-nova_redis_secret}"]
+    ports:
+      - "127.0.0.1:${NOVA_REDIS_PORT:-6380}:6379"
+    volumes:
+      - nova_redisdata:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $${NOVA_REDIS_PASSWORD:-nova_redis_secret} --no-auth-warning ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    environment:
+      NOVA_REDIS_PASSWORD: ${NOVA_REDIS_PASSWORD:-nova_redis_secret}
+
+volumes:
+  nova_pgdata:
+  nova_redisdata:
