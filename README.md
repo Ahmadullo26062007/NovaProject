@@ -39,6 +39,7 @@ make help            # barcha buyruqlar
 | 4. Database va user settings | ✅ |
 | 5. Money backend | ✅ |
 | 6. Planner backend | ✅ |
-| 7. Goals backend | ⏳ keyingi |
+| 7. Goals backend | ✅ |
+| 8. Flutter foundation | ⏳ keyingi |
 
 To‘liq reja: [docs/DEVELOPMENT.md §6](docs/DEVELOPMENT.md#6-bosqichlar-rejasi).

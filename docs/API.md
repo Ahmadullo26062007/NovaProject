@@ -245,17 +245,23 @@ Qoidalar (barcha kanallar uchun bir xil — REST, AI, sync; `TransactionRules`):
 - `PATCH ?scope=series` — umumiy maydonlar (title, description, priority, goal_id, all_day, due_at vaqti) kelajakdagi bajarilmagan nusxalarga o‘tadi;
   qoida yoki boshlanish sanasi o‘zgarsa kelajakdagi bajarilmagan nusxalar yangi jadval bilan almashtiriladi. Nusxada `recurrence_rule` o‘zgartirib bo‘lmaydi (422).
 
-### 2.7. Goals
+### 2.7. Goals ✅ (bosqich 7)
 
 | Metod | Yo‘l | | Izoh |
 |---|---|---|---|
-| GET/POST | `/goals` | 🔒⭐ | Free: maks. 3 faol |
-| GET/PATCH/DELETE | `/goals/{id}` | 🔒 | |
-| GET | `/goals/{id}/progress` | 🔒 | `{percent, current, target, pace:{required_per_month, on_track}}` |
-| POST | `/goals/{id}/contribute` | 🔒 | jamg‘armaga pul qo‘shish (transfer tranzaksiya yaratadi) |
+| GET/POST | `/goals` | 🔒⭐ | Free: maks. 3 faol (oshsa 403 `PLAN_LIMIT_REACHED`, `details:{limit:"active_goals", allowed:3}`); `?filter[status\|type]` |
+| GET/PATCH/DELETE | `/goals/{id}` | 🔒 | qayta faollashtirish (`status: active`) ham limitga tekshiriladi; o‘chirilsa vazifa/tranzaksiyalar faqat ajratiladi |
+| GET | `/goals/{id}/progress` | 🔒 | `{percent, mode, current, target, currency, target_reached, milestones:{total, completed}, tasks:{total, completed}, pace:{days_left, overdue, on_track, required_per_month}\|null}` |
+| POST | `/goals/{id}/contribute` | 🔒 | `{from_wallet_id, amount, note?, id?}` → maqsad hamyoniga `transfer` (`goal_id` bilan, ledger orqali); javob `{goal, transaction}`. Faqat faol `amount` maqsad, `wallet_id` majburiy, valyutalar bir xil |
 | GET/POST | `/goals/{id}/milestones` | 🔒 | |
 | PATCH/DELETE | `/goals/{id}/milestones/{mid}` | 🔒 | |
 | PUT | `/goals/{id}/milestones/reorder` | 🔒 | `{ids:[…]}` |
+
+**Maqsad qoidalari:**
+- `progress_mode`: `amount` (`target_amount` majburiy; `type=financial` uchun default), `milestones`, `manual` (`manual_progress` 0–100).
+- `current_amount` = maqsadga bog‘langan tranzaksiyalar (kirim/transfer +, chiqim −, maqsad valyutasida), har o‘zgarishda noldan qayta hisoblanadi.
+- `percent` va sur'at butun sonlarda: `on_track` ⇔ bajarilgan ulush ≥ o‘tgan vaqt ulushi; `required_per_month` = qolgan summa / qolgan oylar (30 kun, yuqoriga yaxlitlanadi).
+- `status=completed` → `percent=100`, `pace=null`. Bog‘langan amallari bor maqsad valyutasi o‘zgarmaydi.
 
 ### 2.8. AI
 

@@ -8,6 +8,7 @@ use App\Modules\Goals\Listeners\RecalculateGoalAmounts;
 use App\Modules\Goals\Models\Goal;
 use App\Modules\Goals\Models\GoalMilestone;
 use App\Modules\Money\Events\TransactionsChanged;
+use App\Support\Http\Routing\OwnedBinding;
 use App\Support\Modules\ModuleServiceProvider;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Event;
@@ -32,5 +33,8 @@ final class GoalsServiceProvider extends ModuleServiceProvider
         ]);
 
         Event::listen(TransactionsChanged::class, RecalculateGoalAmounts::class);
+
+        OwnedBinding::register('goal', Goal::class);
+        OwnedBinding::register('milestone', GoalMilestone::class);
     }
 }
