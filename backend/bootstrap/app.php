@@ -54,5 +54,6 @@ return Application::configure(basePath: dirname(__DIR__))
         $schedule->command('nova:tasks:materialize')->dailyAt('00:30')->onOneServer();
         $schedule->command('nova:wallets:reconcile')->dailyAt('04:00')->onOneServer();
         $schedule->command('nova:accounts:purge')->dailyAt('03:00')->onOneServer();
+        $schedule->command('nova:ai:expire-actions')->hourly()->onOneServer();
     })
     ->create();

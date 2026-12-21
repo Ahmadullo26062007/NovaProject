@@ -369,11 +369,12 @@ revision, timestamps, deleted_at`. Keyin: `embedding vector(1024)` (pgvector, HN
 | user_id | uuid FK | |
 | role | varchar(10) | CK: `user, assistant, tool` |
 | content | text NULL | |
-| tool_calls | jsonb NULL | assistant'ning tool chaqiruvlari |
+| tool_calls | jsonb NULL | assistant'ning tool chaqiruvlari `[{id,name,input}]` |
+| provider_content | jsonb NULL | provayderning xom bloklari (Anthropic: thinking + tool_use) — keyingi so‘rovda **o‘zgarishsiz** qayta yuboriladi (prompt cache, preserved thinking) |
 | tool_call_id, tool_name | varchar NULL | `tool` rolidagi natija uchun |
 | provider, model | varchar NULL | |
 | input_tokens, output_tokens | int NULL | xarajatni kuzatish |
-| created_at | timestamptz | |
+| created_at | timestamptz | mikrosekund aniqlikda — bitta turn ichidagi tartib deterministik |
 
 #### `ai_pending_actions`
 | Ustun | Tur | Izoh |

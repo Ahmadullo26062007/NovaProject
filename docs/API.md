@@ -282,28 +282,43 @@ Qoidalar (barcha kanallar uchun bir xil — REST, AI, sync; `TransactionRules`):
 
 | Metod | Yo‘l | | Izoh |
 |---|---|---|---|
-| GET/POST | `/ai/conversations` | 🔒 | |
-| GET/PATCH/DELETE | `/ai/conversations/{id}` | 🔒 | |
-| GET | `/ai/conversations/{id}/messages` | 🔒 | cursor |
-| POST | `/ai/conversations/{id}/messages` | 🔒⭐ | `{content}` → assistant javobi + `pending_actions[]` (SSE streaming — keyinroq) |
-| GET | `/ai/pending-actions` | 🔒 | `?filter[status]=pending` |
-| POST | `/ai/pending-actions/{id}/confirm` | 🔒 | `{payload_overrides?}` → bajariladi, `result` qaytadi |
-| POST | `/ai/pending-actions/{id}/reject` | 🔒 | |
-| GET | `/ai/usage` | 🔒 | bugungi foydalanish / limit |
+| GET/POST | `/ai/conversations` | 🔒 | ro‘yxat `last_message_at DESC` (cursor); POST `{title?}` |
+| GET/PATCH/DELETE | `/ai/conversations/{id}` | 🔒 | PATCH `{title}`; DELETE — soft delete |
+| GET | `/ai/conversations/{id}/messages` | 🔒 | cursor, **yangisi birinchi**; faqat `user`/`assistant` (tool trafigi ko‘rinmaydi); har xabarda `pending_actions[]` |
+| POST | `/ai/conversations/{id}/messages` | 🔒⭐ | `{content}` (≤ 4000 belgi) → assistant javobi + `pending_actions[]`; `throttle:ai` (20/daq) (SSE streaming — keyinroq) |
+| GET | `/ai/pending-actions` | 🔒 | `?filter[status]=pending`, `?conversation_id=` |
+| GET | `/ai/pending-actions/{id}` | 🔒 | |
+| POST | `/ai/pending-actions/{id}/confirm` | 🔒 | `{payload_overrides?}` → qayta validatsiya → bajariladi, `status=executed`, `result:{type,id}` |
+| POST | `/ai/pending-actions/{id}/reject` | 🔒 | `status=rejected` |
+| GET | `/ai/usage` | 🔒 | `{date, used, limit, remaining}` (`limit=null` — cheksiz) |
 
-**POST `/ai/conversations/{id}/messages`** javobi:
+**POST `/ai/conversations/{id}/messages`** javobi (`201`):
 ```json
 {
-  "message": {"id":"…","role":"assistant","content":"150 000 so‘mlik oziq-ovqat xarajatini tayyorladim. Tasdiqlaysizmi?"},
+  "message": {"id":"…","conversation_id":"…","role":"assistant","content":"150 000 so‘mlik oziq-ovqat xarajatini tayyorladim. Tasdiqlaysizmi?","created_at":"…"},
   "pending_actions": [{
-    "id": "…", "tool_name": "create_transaction", "status": "pending",
-    "summary": "Xarajat: 150 000 UZS · Oziq-ovqat · Naqd · Bugun",
-    "payload": {"type":"expense","amount":"150000","currency":"UZS","category_id":"…","wallet_id":"…","occurred_at":"…"},
-    "expires_at": "2026-12-22T09:30:00Z"
+    "id": "…", "conversation_id": "…", "message_id": "…", "tool_name": "create_transaction", "status": "pending",
+    "summary": "Xarajat: 150 000 UZS · Oziq-ovqat · Naqd · 21.12.2026 15:00",
+    "payload": {"type":"expense","amount":"150000.00","wallet_id":"…","category_id":"…","occurred_at":"2026-12-21T15:00:00+05:00"},
+    "result": null, "expires_at": "2026-12-22T10:00:00Z", "decided_at": null, "executed_at": null, "created_at": "…"
   }],
   "usage": {"used": 3, "limit": 5}
 }
 ```
+
+**Pending action `payload`** — tool argumentlarining normallashgan shakli (`payload_overrides` ham faqat shu kalitlarni qabul qiladi):
+
+| `tool_name` | payload |
+|---|---|
+| `create_transaction` | `type (income\|expense), amount, wallet_id, category_id?, occurred_at?, note?` (summa hamyon valyutasida) |
+| `create_task` | `title, description?, scheduled_for?, due_at?, priority?, goal_id?, remind_at?` |
+| `complete_task` | `task_id` |
+| `contribute_to_goal` | `goal_id, from_wallet_id, amount, note?` |
+
+**Xatolar:** limit tugagan — `403 PLAN_LIMIT_REACHED` (`details: {limit:"ai_messages_per_day", allowed, resets_at}`);
+qaror qabul qilingan — `409 CONFLICT` (`details.status`); muddati o‘tgan (24 soat) — `410 ACTION_EXPIRED`;
+qayta validatsiya — `422` (taklif `pending` qoladi); provayder javob bermadi — `503 SERVICE_UNAVAILABLE`
+(yoki `429`), xabar limitdan qaytariladi. Begona suhbat/taklif — `404`.
 
 ### 2.9. Notifications va qurilmalar
 

@@ -127,8 +127,9 @@ Exception → Handler → yagona xato formati (API.md §1.2)
 | `laravel/pint` | Kod formati (PSR-12 + Laravel preset) |
 | `larastan/larastan` | Statik tahlil (level 6+) |
 
-AI uchun: provider abstraction `App\Modules\Assistant\Contracts\LlmProvider` (bosqich 14),
-driverlar: `anthropic` (default), `openai`, `fake` (testlar).
+AI uchun: `anthropic-ai/sdk` (rasmiy Anthropic PHP SDK) — provider abstraction `App\Modules\Assistant\Llm\LlmProvider`
+(bosqich 14), driverlar: `anthropic` (default, `claude-opus-5-5`), `fake` (testlar va kalitsiz lokal demo).
+`openai` drayveri kalit paydo bo‘lganda shu interfeys orqali qo‘shiladi.
 
 ---
 
@@ -327,6 +328,38 @@ User → POST /ai/pending-actions/{id}/confirm → Action (REST bilan bir xil) �
 - Tool natijalari LLM'ga minimal shaklda (keraksiz PII yo‘q).
 - Foydalanuvchi ma'lumoti ichidagi matn (masalan tranzaksiya izohi) **ma'lumot** sifatida belgilanadi — prompt injection himoyasi.
 - Provider API kaliti faqat serverda (`.env`), klientga hech qachon berilmaydi.
+
+### 7.1. Amalga oshirish (bosqich 14)
+
+`backend/app/Modules/Assistant/`:
+
+| Qism | Fayl | Vazifa |
+|---|---|---|
+| Provider | `Llm/LlmProvider.php`, `Llm/Providers/AnthropicProvider.php`, `FakeProvider.php`, `UnconfiguredProvider.php` | Neytral `LlmRequest/LlmResponse`; Anthropic — rasmiy SDK, beta Messages API |
+| Tool'lar | `Tools/Read/*` (6), `Tools/Write/*` (4), `Tools/ToolRegistry.php`, `ToolArguments.php` | `rules()` — argumentlar **allowlist**i; noma'lum kalit (`user_id` ham) → xato |
+| Oqim | `Actions/RunAssistantTurn.php`, `Support/ToolExecutor.php` | Tool loop serverda (≤ 6 raund, turn'da ≤ 5 pending) |
+| Tasdiq | `Actions/DecidePendingAction.php` | `FOR UPDATE` lock → payload qayta validatsiya → Action (`actor=ai`) → audit `ai_action.confirmed` |
+| Limit | `Support/AiUsage.php` | `plans.limits.ai_messages_per_day`, foydalanuvchi mahalliy kuni bo‘yicha; atomar `UPDATE … WHERE messages < limit` |
+| Prompt | `Prompts/system.md`, `Support/AssistantContext.php` | Statik prompt (hamma uchun bir xil → keshlanadi) + kichik kontekst (sana, TZ, valyuta, til) |
+
+**Tool'lar.** Read: `get_balances`, `get_spending_summary`, `list_transactions`, `list_categories`, `list_tasks`,
+`list_goals`. Write (faqat pending): `create_transaction` (income/expense — transfer yo‘q), `create_task`
+(+ ixtiyoriy `remind_at`), `complete_task`, `contribute_to_goal`.
+
+**Anthropic sozlamalari** (`config/nova.php` → `ai.anthropic`, `.env`):
+- `NOVA_AI_MODEL=claude-opus-5-5`, `NOVA_AI_EFFORT=medium` (Opus 5.5 da thinking doim adaptiv; chuqurlik effort bilan).
+- Prompt caching: statik system blokida breakpoint + so‘nggi xabarda avtomatik breakpoint. Tarix append-only
+  (200 xabargacha), `provider_content` o‘zgarishsiz qayta yuboriladi — prefiks bir xil qoladi.
+- Refusal: server-side fallback (`fallbacks: "default"`, beta `server-side-fallback-2026-07-01`; o‘chirish —
+  `NOVA_AI_FALLBACKS=false`). `stop_reason=refusal` → lokallashtirilgan rad javobi.
+- Xatolar: SDK o‘zi 2 marta qayta urinadi; 429/529 → `429 TOO_MANY_REQUESTS`, boshqasi → `503 SERVICE_UNAVAILABLE`.
+  Ishlatilmagan xabar limitdan qaytariladi. Log'ga faqat xato turi yoziladi (kontent va kalit yo‘q).
+- Kalit: `ANTHROPIC_API_KEY` faqat server `.env` da. Kalit yo‘q bo‘lsa — `UnconfiguredProvider` (toza 503).
+  Lokal demo uchun `NOVA_AI_PROVIDER=fake`.
+
+**Testlar** (`tests/Feature/Assistant`, `tests/Unit/Assistant`): fake provider bilan read/write oqimi, tasdiq/rad/muddat,
+ikki marta tasdiqlash (409), limitlar, provider xatosi; izolyatsiya (har endpoint → 404), prompt injection
+(yashirin buyruqli izoh, `user_id`/begona ID'lar, `run_sql`), Anthropic so‘rov shakli mock HTTP orqali.
 
 ---
 

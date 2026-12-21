@@ -21,6 +21,11 @@ use Illuminate\Support\Carbon;
  * @property string $status pending|confirmed|rejected|expired|executed|failed
  * @property array<string, mixed>|null $result
  * @property Carbon $expires_at
+ * @property string|null $message_id
+ * @property string|null $error
+ * @property Carbon|null $decided_at
+ * @property Carbon|null $executed_at
+ * @property Carbon $created_at
  */
 class AiPendingAction extends Model
 {
@@ -45,5 +50,16 @@ class AiPendingAction extends Model
     public function conversation(): BelongsTo
     {
         return $this->belongsTo(AiConversation::class, 'conversation_id');
+    }
+
+    public function isExpired(): bool
+    {
+        return $this->status === 'pending' && $this->expires_at->isPast();
+    }
+
+    /** Status as the client should see it (an overdue pending action is expired even before the sweep). */
+    public function effectiveStatus(): string
+    {
+        return $this->isExpired() ? 'expired' : $this->status;
     }
 }

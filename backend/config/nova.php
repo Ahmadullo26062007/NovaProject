@@ -77,6 +77,32 @@ return [
     ],
 
     /*
+    | Central AI assistant (docs/DEVELOPMENT.md §7, ADR-005).
+    | Providers: "anthropic" (default), "fake" (tests / local demo without a key).
+    */
+    'ai' => [
+        'provider' => env('NOVA_AI_PROVIDER', 'anthropic'),
+        'max_input_chars' => 4000,
+        'history_messages' => 200, // large and append-only: sliding the window would change the cached prefix
+        'max_tool_rounds' => 6,
+        'max_pending_per_turn' => 5,
+        'pending_ttl_hours' => 24,
+        'rate_per_minute' => (int) env('NOVA_AI_RATE_PER_MINUTE', 20),
+
+        'anthropic' => [
+            'api_key' => env('ANTHROPIC_API_KEY'),
+            'model' => env('NOVA_AI_MODEL', 'claude-opus-5-5'),
+            // Opus 5.5 defaults to "medium"; set explicitly so a model change does not shift it silently.
+            'effort' => env('NOVA_AI_EFFORT', 'medium'),
+            'max_tokens' => 16000,
+            'timeout' => 120,
+            'max_retries' => 2,
+            // Server-side refusal fallback (beta server-side-fallback-2026-07-01).
+            'fallbacks' => (bool) env('NOVA_AI_FALLBACKS', true),
+        ],
+    ],
+
+    /*
     | Keys whose values are masked in logs and audit records.
     | Matching is case-insensitive and also applies to nested arrays.
     */

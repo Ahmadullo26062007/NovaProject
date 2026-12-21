@@ -46,7 +46,8 @@ make help            # barcha buyruqlar
 | 11. Flutter Money | ✅ |
 | 12. Flutter Planner | ✅ |
 | 13. Flutter Goals | ✅ |
-| 14. AI backend | ⏳ keyingi |
+| 14. AI backend | ✅ |
+| 15. Flutter AI chat | ⏳ keyingi |
 
 ### Mobil ilovani ishga tushirish
 

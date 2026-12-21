@@ -7,7 +7,7 @@
 2. Tool'lar ikki toifa: **read** (darhol bajariladi, faqat joriy foydalanuvchi doirasida) va **write** (`ai_pending_actions` yozuvi yaratiladi, bajarilmaydi).
 3. Foydalanuvchi `confirm` qilganda payload qayta validatsiya qilinadi va REST bilan **bir xil Action** chaqiriladi; audit `actor=ai`.
 4. `user_id` hech qachon tool argumenti emas — server autentifikatsiyadan oladi.
-5. Provider `LlmProvider` interfeysi ortida (`anthropic` default, `openai`, `fake`); almashtirish — `.env` dagi `NOVA_AI_PROVIDER`.
+5. Provider `LlmProvider` interfeysi ortida (`anthropic` default, `fake`; `openai` — kalit paydo bo‘lganda qo‘shiladi); almashtirish — `.env` dagi `NOVA_AI_PROVIDER`.
 
 ## Oqibatlar
 + AI xato yoki prompt injection bo'lsa ham foydalanuvchi ruxsatisiz ma'lumot o'zgarmaydi.
