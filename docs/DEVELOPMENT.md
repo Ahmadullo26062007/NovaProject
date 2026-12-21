@@ -188,6 +188,17 @@ mobile/lib/
 - Foizlar butun sonda keladi (`expense_change_bp`) va `PercentFormat.fromBp` bilan ko‘rsatiladi — float yo‘q.
 - Riverpod'ning avtomatik provider retry'i o‘chirilgan (`noProviderRetry`): transport qayta urinishlarini ApiClient bajaradi, ekranlar esa "Qayta urinish" tugmasini ko‘rsatadi.
 
+### 4.1.4. Bosqich 11 — Flutter Money
+
+- `features/money`: `data/` (modellar, `MoneyRepository`, provider'lar), `presentation/` (tablar va formalar), `widgets/money_visuals.dart`.
+- Ekran: Amallar | Hamyonlar | Byudjet | Qarzlar. "Qo‘shish" tugmasi ochiq tabga mos formani ochadi; "+" menyusidagi "Kirim yoki chiqim" ham shu formaga ulangan.
+- Amallar: kunlar bo‘yicha guruhlangan cheksiz ro‘yxat (`cursor` sahifalash), tur filtri va izoh bo‘yicha qidiruv (server tomonda, 350 ms debounce), pull-to-refresh.
+- Yangi amalning `id` si (UUID v7) forma ochilganda bir marta yaratiladi — xatodan keyin qayta saqlash ikki marta yozmaydi. Tahrirlash/o‘chirish `base_revision` yuboradi; `409` + `server_record` bo‘lsa ma'lumot qayta yuklanadi, ustidan yozilmaydi. `source=debt` amallar faqat o‘qish uchun.
+- O‘tkazma: bir xil hamyon taqiqlangan; valyutalar farq qilsa "tushadigan summa" (`transfer_amount`) so‘raladi.
+- Hamyon tarixi bo‘lsa o‘chirish `409 suggestion=archive` qaytaradi → ilova arxivlashni taklif qiladi.
+- Pul hamma joyda `Decimal`/decimal string; qarz foizi butun sonli bo‘lish bilan hisoblanadi.
+- Har yozuvdan keyin `invalidateMoney(ref)` — hamyonlar, amallar, byudjet, qarzlar, oy xulosasi va dashboard yangilanadi.
+
 ### 4.2. Paketlar
 
 | Paket | Maqsad |

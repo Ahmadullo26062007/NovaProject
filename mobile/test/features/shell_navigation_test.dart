@@ -13,6 +13,7 @@ import 'package:nova/features/goals/goals_screen.dart';
 import 'package:nova/features/money/money_screen.dart';
 
 import '../helpers/dashboard_fixture.dart';
+import '../helpers/money_fixture.dart';
 import '../helpers/test_app.dart';
 
 class _SignedInBackend implements HttpClientAdapter {
@@ -25,7 +26,7 @@ class _SignedInBackend implements HttpClientAdapter {
         'data': {'user': user},
       },
       '/dashboard' => {'success': true, 'data': dashboardJson()},
-      _ => {'success': true, 'data': null},
+      final path => emptyMoneyRoute(path),
     };
     return ResponseBody.fromString(
       jsonEncode(body),

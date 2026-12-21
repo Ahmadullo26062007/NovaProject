@@ -408,4 +408,266 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taskUpdateFailed => 'Couldn\'t update the task';
+
+  @override
+  String get tabTransactions => 'Transactions';
+
+  @override
+  String get tabWallets => 'Wallets';
+
+  @override
+  String get tabBudgets => 'Budgets';
+
+  @override
+  String get tabDebts => 'Debts';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get confirmDeleteTitle => 'Delete?';
+
+  @override
+  String get confirmDeleteTransaction => 'The transaction will be deleted and the wallet balance recalculated.';
+
+  @override
+  String get deleted => 'Deleted';
+
+  @override
+  String get typeExpense => 'Expense';
+
+  @override
+  String get typeIncome => 'Income';
+
+  @override
+  String get typeTransfer => 'Transfer';
+
+  @override
+  String get allTypes => 'All';
+
+  @override
+  String get searchNotes => 'Search notes';
+
+  @override
+  String get amountLabel => 'Amount';
+
+  @override
+  String get amountInvalid => 'Enter a valid amount';
+
+  @override
+  String get walletLabel => 'Wallet';
+
+  @override
+  String get fromWalletLabel => 'From wallet';
+
+  @override
+  String get toWalletLabel => 'To wallet';
+
+  @override
+  String get sameWalletError => 'Choose a different wallet';
+
+  @override
+  String receivedAmountLabel(String currency) {
+    return 'Amount received ($currency)';
+  }
+
+  @override
+  String get categoryLabel => 'Category';
+
+  @override
+  String get noCategory => 'No category';
+
+  @override
+  String get newCategory => 'New category';
+
+  @override
+  String get categoryNameLabel => 'Category name';
+
+  @override
+  String get dateLabel => 'Date';
+
+  @override
+  String get noteLabel => 'Note';
+
+  @override
+  String get newTransaction => 'New transaction';
+
+  @override
+  String get editTransaction => 'Edit transaction';
+
+  @override
+  String get managedByDebtNote => 'This was created by a debt — change it under Debts.';
+
+  @override
+  String get conflictReloaded => 'This was changed on another device. The latest version has been loaded.';
+
+  @override
+  String get noTransactionsTitle => 'No transactions yet';
+
+  @override
+  String get noTransactionsBody => 'Add your first income or expense.';
+
+  @override
+  String get noResults => 'Nothing found';
+
+  @override
+  String get loadMoreFailed => 'Couldn\'t load. Try again';
+
+  @override
+  String transferTo(String name) {
+    return '→ $name';
+  }
+
+  @override
+  String get walletTypeCash => 'Cash';
+
+  @override
+  String get walletTypeCard => 'Card';
+
+  @override
+  String get walletTypeBank => 'Bank account';
+
+  @override
+  String get walletTypeSavings => 'Savings';
+
+  @override
+  String get walletTypeOther => 'Other';
+
+  @override
+  String get newWallet => 'New wallet';
+
+  @override
+  String get editWallet => 'Edit wallet';
+
+  @override
+  String get walletNameLabel => 'Name';
+
+  @override
+  String get walletTypeLabel => 'Type';
+
+  @override
+  String get currencyLabel => 'Currency';
+
+  @override
+  String get initialBalanceLabel => 'Starting balance';
+
+  @override
+  String get includeInTotalLabel => 'Include in total balance';
+
+  @override
+  String get archivedLabel => 'Archived';
+
+  @override
+  String get archive => 'Archive';
+
+  @override
+  String get walletHasTransactions => 'This wallet has transactions and can\'t be deleted. Archive it instead? History is kept.';
+
+  @override
+  String get noWalletsTitle => 'No wallets';
+
+  @override
+  String get noWalletsBody => 'Create a wallet for cash, a card or savings.';
+
+  @override
+  String get needWalletFirst => 'Create a wallet first';
+
+  @override
+  String get budgetAllSpending => 'All spending';
+
+  @override
+  String get newBudget => 'New budget';
+
+  @override
+  String get editBudget => 'Edit budget';
+
+  @override
+  String get monthlyLimitLabel => 'Monthly limit';
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent of $limit';
+  }
+
+  @override
+  String budgetRemaining(String amount) {
+    return 'Left: $amount';
+  }
+
+  @override
+  String budgetOverspent(String amount) {
+    return 'Over by $amount';
+  }
+
+  @override
+  String get noBudgetsTitle => 'No budgets';
+
+  @override
+  String get noBudgetsBody => 'Set a monthly limit for a category or for all spending.';
+
+  @override
+  String get debtLent => 'I lent';
+
+  @override
+  String get debtBorrowed => 'I borrowed';
+
+  @override
+  String get debtOpen => 'Open';
+
+  @override
+  String get debtPaid => 'Paid';
+
+  @override
+  String get newDebt => 'New debt';
+
+  @override
+  String get counterpartyLabel => 'Person';
+
+  @override
+  String get dueDateLabel => 'Due date';
+
+  @override
+  String get optional => 'optional';
+
+  @override
+  String get debtWalletHint => 'Pick a wallet to also record the money movement';
+
+  @override
+  String get noWallet => 'No wallet';
+
+  @override
+  String debtRemaining(String amount) {
+    return 'Remaining: $amount';
+  }
+
+  @override
+  String debtDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get recordPayment => 'Record payment';
+
+  @override
+  String paymentAmountHint(String amount) {
+    return 'Up to $amount';
+  }
+
+  @override
+  String get noDebtsTitle => 'No debts';
+
+  @override
+  String get noDebtsBody => 'Keep track of money you lent or borrowed.';
+
+  @override
+  String get chooseCategory => 'Choose a category';
 }

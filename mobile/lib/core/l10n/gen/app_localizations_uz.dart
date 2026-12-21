@@ -408,4 +408,266 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get taskUpdateFailed => 'Vazifani yangilab bo‘lmadi';
+
+  @override
+  String get tabTransactions => 'Amallar';
+
+  @override
+  String get tabWallets => 'Hamyonlar';
+
+  @override
+  String get tabBudgets => 'Byudjet';
+
+  @override
+  String get tabDebts => 'Qarzlar';
+
+  @override
+  String get add => 'Qo‘shish';
+
+  @override
+  String get edit => 'Tahrirlash';
+
+  @override
+  String get delete => 'O‘chirish';
+
+  @override
+  String get cancel => 'Bekor qilish';
+
+  @override
+  String get confirmDeleteTitle => 'O‘chirilsinmi?';
+
+  @override
+  String get confirmDeleteTransaction => 'Bu amal o‘chiriladi va hamyon balansi qayta hisoblanadi.';
+
+  @override
+  String get deleted => 'O‘chirildi';
+
+  @override
+  String get typeExpense => 'Chiqim';
+
+  @override
+  String get typeIncome => 'Kirim';
+
+  @override
+  String get typeTransfer => 'O‘tkazma';
+
+  @override
+  String get allTypes => 'Hammasi';
+
+  @override
+  String get searchNotes => 'Izoh bo‘yicha qidirish';
+
+  @override
+  String get amountLabel => 'Summa';
+
+  @override
+  String get amountInvalid => 'Summani to‘g‘ri kiriting';
+
+  @override
+  String get walletLabel => 'Hamyon';
+
+  @override
+  String get fromWalletLabel => 'Qaysi hamyondan';
+
+  @override
+  String get toWalletLabel => 'Qaysi hamyonga';
+
+  @override
+  String get sameWalletError => 'Boshqa hamyonni tanlang';
+
+  @override
+  String receivedAmountLabel(String currency) {
+    return 'Tushadigan summa ($currency)';
+  }
+
+  @override
+  String get categoryLabel => 'Kategoriya';
+
+  @override
+  String get noCategory => 'Kategoriyasiz';
+
+  @override
+  String get newCategory => 'Yangi kategoriya';
+
+  @override
+  String get categoryNameLabel => 'Kategoriya nomi';
+
+  @override
+  String get dateLabel => 'Sana';
+
+  @override
+  String get noteLabel => 'Izoh';
+
+  @override
+  String get newTransaction => 'Yangi amal';
+
+  @override
+  String get editTransaction => 'Amalni tahrirlash';
+
+  @override
+  String get managedByDebtNote => 'Bu amal qarz orqali yaratilgan — uni «Qarzlar» bo‘limida o‘zgartiring.';
+
+  @override
+  String get conflictReloaded => 'Ma\'lumot boshqa qurilmada o‘zgargan. Yangilangan holat yuklandi.';
+
+  @override
+  String get noTransactionsTitle => 'Hali amal yo‘q';
+
+  @override
+  String get noTransactionsBody => 'Birinchi kirim yoki chiqimingizni qo‘shing.';
+
+  @override
+  String get noResults => 'Hech narsa topilmadi';
+
+  @override
+  String get loadMoreFailed => 'Yuklab bo‘lmadi. Qayta urinish';
+
+  @override
+  String transferTo(String name) {
+    return '→ $name';
+  }
+
+  @override
+  String get walletTypeCash => 'Naqd';
+
+  @override
+  String get walletTypeCard => 'Karta';
+
+  @override
+  String get walletTypeBank => 'Bank hisobi';
+
+  @override
+  String get walletTypeSavings => 'Jamg‘arma';
+
+  @override
+  String get walletTypeOther => 'Boshqa';
+
+  @override
+  String get newWallet => 'Yangi hamyon';
+
+  @override
+  String get editWallet => 'Hamyonni tahrirlash';
+
+  @override
+  String get walletNameLabel => 'Nomi';
+
+  @override
+  String get walletTypeLabel => 'Turi';
+
+  @override
+  String get currencyLabel => 'Valyuta';
+
+  @override
+  String get initialBalanceLabel => 'Boshlang‘ich balans';
+
+  @override
+  String get includeInTotalLabel => 'Umumiy balansga qo‘shish';
+
+  @override
+  String get archivedLabel => 'Arxivlangan';
+
+  @override
+  String get archive => 'Arxivlash';
+
+  @override
+  String get walletHasTransactions => 'Bu hamyonda amallar bor, uni o‘chirib bo‘lmaydi. Arxivlansinmi? Tarix saqlanib qoladi.';
+
+  @override
+  String get noWalletsTitle => 'Hamyon yo‘q';
+
+  @override
+  String get noWalletsBody => 'Naqd pul, karta yoki jamg‘arma uchun hamyon yarating.';
+
+  @override
+  String get needWalletFirst => 'Avval hamyon yarating';
+
+  @override
+  String get budgetAllSpending => 'Barcha xarajatlar';
+
+  @override
+  String get newBudget => 'Yangi byudjet';
+
+  @override
+  String get editBudget => 'Byudjetni tahrirlash';
+
+  @override
+  String get monthlyLimitLabel => 'Oylik limit';
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent / $limit';
+  }
+
+  @override
+  String budgetRemaining(String amount) {
+    return 'Qoldi: $amount';
+  }
+
+  @override
+  String budgetOverspent(String amount) {
+    return 'Oshib ketdi: $amount';
+  }
+
+  @override
+  String get noBudgetsTitle => 'Byudjet yo‘q';
+
+  @override
+  String get noBudgetsBody => 'Kategoriya yoki umumiy xarajatlar uchun oylik limit qo‘ying.';
+
+  @override
+  String get debtLent => 'Men qarz berdim';
+
+  @override
+  String get debtBorrowed => 'Men qarz oldim';
+
+  @override
+  String get debtOpen => 'Ochiq';
+
+  @override
+  String get debtPaid => 'Yopilgan';
+
+  @override
+  String get newDebt => 'Yangi qarz';
+
+  @override
+  String get counterpartyLabel => 'Kim bilan';
+
+  @override
+  String get dueDateLabel => 'Qaytarish muddati';
+
+  @override
+  String get optional => 'ixtiyoriy';
+
+  @override
+  String get debtWalletHint => 'Hamyon tanlansa, pul harakati ham yoziladi';
+
+  @override
+  String get noWallet => 'Hamyonsiz';
+
+  @override
+  String debtRemaining(String amount) {
+    return 'Qoldiq: $amount';
+  }
+
+  @override
+  String debtDue(String date) {
+    return 'Muddat: $date';
+  }
+
+  @override
+  String get recordPayment => 'To‘lov qo‘shish';
+
+  @override
+  String paymentAmountHint(String amount) {
+    return 'Ko‘pi bilan $amount';
+  }
+
+  @override
+  String get noDebtsTitle => 'Qarz yo‘q';
+
+  @override
+  String get noDebtsBody => 'Kimga qarz berganingiz yoki kimdan olganingizni yozib boring.';
+
+  @override
+  String get chooseCategory => 'Kategoriyani tanlang';
 }

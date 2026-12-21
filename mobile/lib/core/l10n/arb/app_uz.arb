@@ -217,5 +217,146 @@
   "widgetHabits": "Odatlar",
   "widgetInsights": "Maslahatlar",
   "nothingToShow": "Barcha bloklar o‘chirilgan. Ularni sozlamalardan yoqing.",
-  "taskUpdateFailed": "Vazifani yangilab bo‘lmadi"
+  "taskUpdateFailed": "Vazifani yangilab bo‘lmadi",
+  "tabTransactions": "Amallar",
+  "tabWallets": "Hamyonlar",
+  "tabBudgets": "Byudjet",
+  "tabDebts": "Qarzlar",
+  "add": "Qo‘shish",
+  "edit": "Tahrirlash",
+  "delete": "O‘chirish",
+  "cancel": "Bekor qilish",
+  "confirmDeleteTitle": "O‘chirilsinmi?",
+  "confirmDeleteTransaction": "Bu amal o‘chiriladi va hamyon balansi qayta hisoblanadi.",
+  "deleted": "O‘chirildi",
+  "typeExpense": "Chiqim",
+  "typeIncome": "Kirim",
+  "typeTransfer": "O‘tkazma",
+  "allTypes": "Hammasi",
+  "searchNotes": "Izoh bo‘yicha qidirish",
+  "amountLabel": "Summa",
+  "amountInvalid": "Summani to‘g‘ri kiriting",
+  "walletLabel": "Hamyon",
+  "fromWalletLabel": "Qaysi hamyondan",
+  "toWalletLabel": "Qaysi hamyonga",
+  "sameWalletError": "Boshqa hamyonni tanlang",
+  "receivedAmountLabel": "Tushadigan summa ({currency})",
+  "@receivedAmountLabel": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryLabel": "Kategoriya",
+  "noCategory": "Kategoriyasiz",
+  "newCategory": "Yangi kategoriya",
+  "categoryNameLabel": "Kategoriya nomi",
+  "dateLabel": "Sana",
+  "noteLabel": "Izoh",
+  "newTransaction": "Yangi amal",
+  "editTransaction": "Amalni tahrirlash",
+  "managedByDebtNote": "Bu amal qarz orqali yaratilgan — uni «Qarzlar» bo‘limida o‘zgartiring.",
+  "conflictReloaded": "Ma'lumot boshqa qurilmada o‘zgargan. Yangilangan holat yuklandi.",
+  "noTransactionsTitle": "Hali amal yo‘q",
+  "noTransactionsBody": "Birinchi kirim yoki chiqimingizni qo‘shing.",
+  "noResults": "Hech narsa topilmadi",
+  "loadMoreFailed": "Yuklab bo‘lmadi. Qayta urinish",
+  "transferTo": "→ {name}",
+  "@transferTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "walletTypeCash": "Naqd",
+  "walletTypeCard": "Karta",
+  "walletTypeBank": "Bank hisobi",
+  "walletTypeSavings": "Jamg‘arma",
+  "walletTypeOther": "Boshqa",
+  "newWallet": "Yangi hamyon",
+  "editWallet": "Hamyonni tahrirlash",
+  "walletNameLabel": "Nomi",
+  "walletTypeLabel": "Turi",
+  "currencyLabel": "Valyuta",
+  "initialBalanceLabel": "Boshlang‘ich balans",
+  "includeInTotalLabel": "Umumiy balansga qo‘shish",
+  "archivedLabel": "Arxivlangan",
+  "archive": "Arxivlash",
+  "walletHasTransactions": "Bu hamyonda amallar bor, uni o‘chirib bo‘lmaydi. Arxivlansinmi? Tarix saqlanib qoladi.",
+  "noWalletsTitle": "Hamyon yo‘q",
+  "noWalletsBody": "Naqd pul, karta yoki jamg‘arma uchun hamyon yarating.",
+  "needWalletFirst": "Avval hamyon yarating",
+  "budgetAllSpending": "Barcha xarajatlar",
+  "newBudget": "Yangi byudjet",
+  "editBudget": "Byudjetni tahrirlash",
+  "monthlyLimitLabel": "Oylik limit",
+  "budgetSpentOf": "{spent} / {limit}",
+  "@budgetSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetRemaining": "Qoldi: {amount}",
+  "@budgetRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOverspent": "Oshib ketdi: {amount}",
+  "@budgetOverspent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noBudgetsTitle": "Byudjet yo‘q",
+  "noBudgetsBody": "Kategoriya yoki umumiy xarajatlar uchun oylik limit qo‘ying.",
+  "debtLent": "Men qarz berdim",
+  "debtBorrowed": "Men qarz oldim",
+  "debtOpen": "Ochiq",
+  "debtPaid": "Yopilgan",
+  "newDebt": "Yangi qarz",
+  "counterpartyLabel": "Kim bilan",
+  "dueDateLabel": "Qaytarish muddati",
+  "optional": "ixtiyoriy",
+  "debtWalletHint": "Hamyon tanlansa, pul harakati ham yoziladi",
+  "noWallet": "Hamyonsiz",
+  "debtRemaining": "Qoldiq: {amount}",
+  "@debtRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtDue": "Muddat: {date}",
+  "@debtDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recordPayment": "To‘lov qo‘shish",
+  "paymentAmountHint": "Ko‘pi bilan {amount}",
+  "@paymentAmountHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noDebtsTitle": "Qarz yo‘q",
+  "noDebtsBody": "Kimga qarz berganingiz yoki kimdan olganingizni yozib boring.",
+  "chooseCategory": "Kategoriyani tanlang"
 }

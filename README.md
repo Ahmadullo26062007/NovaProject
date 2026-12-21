@@ -43,7 +43,8 @@ make help            # barcha buyruqlar
 | 8. Flutter foundation | ✅ |
 | 9. Flutter authentication | ✅ |
 | 10. Dashboard | ✅ |
-| 11. Flutter Money | ⏳ keyingi |
+| 11. Flutter Money | ✅ |
+| 12. Flutter Planner | ⏳ keyingi |
 
 ### Mobil ilovani ishga tushirish
 

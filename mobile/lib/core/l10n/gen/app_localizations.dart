@@ -836,6 +836,498 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Vazifani yangilab bo‘lmadi'**
   String get taskUpdateFailed;
+
+  /// No description provided for @tabTransactions.
+  ///
+  /// In uz, this message translates to:
+  /// **'Amallar'**
+  String get tabTransactions;
+
+  /// No description provided for @tabWallets.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hamyonlar'**
+  String get tabWallets;
+
+  /// No description provided for @tabBudgets.
+  ///
+  /// In uz, this message translates to:
+  /// **'Byudjet'**
+  String get tabBudgets;
+
+  /// No description provided for @tabDebts.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qarzlar'**
+  String get tabDebts;
+
+  /// No description provided for @add.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qo‘shish'**
+  String get add;
+
+  /// No description provided for @edit.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tahrirlash'**
+  String get edit;
+
+  /// No description provided for @delete.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘chirish'**
+  String get delete;
+
+  /// No description provided for @cancel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bekor qilish'**
+  String get cancel;
+
+  /// No description provided for @confirmDeleteTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘chirilsinmi?'**
+  String get confirmDeleteTitle;
+
+  /// No description provided for @confirmDeleteTransaction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu amal o‘chiriladi va hamyon balansi qayta hisoblanadi.'**
+  String get confirmDeleteTransaction;
+
+  /// No description provided for @deleted.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘chirildi'**
+  String get deleted;
+
+  /// No description provided for @typeExpense.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chiqim'**
+  String get typeExpense;
+
+  /// No description provided for @typeIncome.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kirim'**
+  String get typeIncome;
+
+  /// No description provided for @typeTransfer.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘tkazma'**
+  String get typeTransfer;
+
+  /// No description provided for @allTypes.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hammasi'**
+  String get allTypes;
+
+  /// No description provided for @searchNotes.
+  ///
+  /// In uz, this message translates to:
+  /// **'Izoh bo‘yicha qidirish'**
+  String get searchNotes;
+
+  /// No description provided for @amountLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Summa'**
+  String get amountLabel;
+
+  /// No description provided for @amountInvalid.
+  ///
+  /// In uz, this message translates to:
+  /// **'Summani to‘g‘ri kiriting'**
+  String get amountInvalid;
+
+  /// No description provided for @walletLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hamyon'**
+  String get walletLabel;
+
+  /// No description provided for @fromWalletLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qaysi hamyondan'**
+  String get fromWalletLabel;
+
+  /// No description provided for @toWalletLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qaysi hamyonga'**
+  String get toWalletLabel;
+
+  /// No description provided for @sameWalletError.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshqa hamyonni tanlang'**
+  String get sameWalletError;
+
+  /// No description provided for @receivedAmountLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tushadigan summa ({currency})'**
+  String receivedAmountLabel(String currency);
+
+  /// No description provided for @categoryLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kategoriya'**
+  String get categoryLabel;
+
+  /// No description provided for @noCategory.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kategoriyasiz'**
+  String get noCategory;
+
+  /// No description provided for @newCategory.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi kategoriya'**
+  String get newCategory;
+
+  /// No description provided for @categoryNameLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kategoriya nomi'**
+  String get categoryNameLabel;
+
+  /// No description provided for @dateLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sana'**
+  String get dateLabel;
+
+  /// No description provided for @noteLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Izoh'**
+  String get noteLabel;
+
+  /// No description provided for @newTransaction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi amal'**
+  String get newTransaction;
+
+  /// No description provided for @editTransaction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Amalni tahrirlash'**
+  String get editTransaction;
+
+  /// No description provided for @managedByDebtNote.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu amal qarz orqali yaratilgan — uni «Qarzlar» bo‘limida o‘zgartiring.'**
+  String get managedByDebtNote;
+
+  /// No description provided for @conflictReloaded.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ma\'lumot boshqa qurilmada o‘zgargan. Yangilangan holat yuklandi.'**
+  String get conflictReloaded;
+
+  /// No description provided for @noTransactionsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali amal yo‘q'**
+  String get noTransactionsTitle;
+
+  /// No description provided for @noTransactionsBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Birinchi kirim yoki chiqimingizni qo‘shing.'**
+  String get noTransactionsBody;
+
+  /// No description provided for @noResults.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hech narsa topilmadi'**
+  String get noResults;
+
+  /// No description provided for @loadMoreFailed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuklab bo‘lmadi. Qayta urinish'**
+  String get loadMoreFailed;
+
+  /// No description provided for @transferTo.
+  ///
+  /// In uz, this message translates to:
+  /// **'→ {name}'**
+  String transferTo(String name);
+
+  /// No description provided for @walletTypeCash.
+  ///
+  /// In uz, this message translates to:
+  /// **'Naqd'**
+  String get walletTypeCash;
+
+  /// No description provided for @walletTypeCard.
+  ///
+  /// In uz, this message translates to:
+  /// **'Karta'**
+  String get walletTypeCard;
+
+  /// No description provided for @walletTypeBank.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bank hisobi'**
+  String get walletTypeBank;
+
+  /// No description provided for @walletTypeSavings.
+  ///
+  /// In uz, this message translates to:
+  /// **'Jamg‘arma'**
+  String get walletTypeSavings;
+
+  /// No description provided for @walletTypeOther.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshqa'**
+  String get walletTypeOther;
+
+  /// No description provided for @newWallet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi hamyon'**
+  String get newWallet;
+
+  /// No description provided for @editWallet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hamyonni tahrirlash'**
+  String get editWallet;
+
+  /// No description provided for @walletNameLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nomi'**
+  String get walletNameLabel;
+
+  /// No description provided for @walletTypeLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Turi'**
+  String get walletTypeLabel;
+
+  /// No description provided for @currencyLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Valyuta'**
+  String get currencyLabel;
+
+  /// No description provided for @initialBalanceLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshlang‘ich balans'**
+  String get initialBalanceLabel;
+
+  /// No description provided for @includeInTotalLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Umumiy balansga qo‘shish'**
+  String get includeInTotalLabel;
+
+  /// No description provided for @archivedLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Arxivlangan'**
+  String get archivedLabel;
+
+  /// No description provided for @archive.
+  ///
+  /// In uz, this message translates to:
+  /// **'Arxivlash'**
+  String get archive;
+
+  /// No description provided for @walletHasTransactions.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu hamyonda amallar bor, uni o‘chirib bo‘lmaydi. Arxivlansinmi? Tarix saqlanib qoladi.'**
+  String get walletHasTransactions;
+
+  /// No description provided for @noWalletsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hamyon yo‘q'**
+  String get noWalletsTitle;
+
+  /// No description provided for @noWalletsBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Naqd pul, karta yoki jamg‘arma uchun hamyon yarating.'**
+  String get noWalletsBody;
+
+  /// No description provided for @needWalletFirst.
+  ///
+  /// In uz, this message translates to:
+  /// **'Avval hamyon yarating'**
+  String get needWalletFirst;
+
+  /// No description provided for @budgetAllSpending.
+  ///
+  /// In uz, this message translates to:
+  /// **'Barcha xarajatlar'**
+  String get budgetAllSpending;
+
+  /// No description provided for @newBudget.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi byudjet'**
+  String get newBudget;
+
+  /// No description provided for @editBudget.
+  ///
+  /// In uz, this message translates to:
+  /// **'Byudjetni tahrirlash'**
+  String get editBudget;
+
+  /// No description provided for @monthlyLimitLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oylik limit'**
+  String get monthlyLimitLabel;
+
+  /// No description provided for @budgetSpentOf.
+  ///
+  /// In uz, this message translates to:
+  /// **'{spent} / {limit}'**
+  String budgetSpentOf(String spent, String limit);
+
+  /// No description provided for @budgetRemaining.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qoldi: {amount}'**
+  String budgetRemaining(String amount);
+
+  /// No description provided for @budgetOverspent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oshib ketdi: {amount}'**
+  String budgetOverspent(String amount);
+
+  /// No description provided for @noBudgetsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Byudjet yo‘q'**
+  String get noBudgetsTitle;
+
+  /// No description provided for @noBudgetsBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kategoriya yoki umumiy xarajatlar uchun oylik limit qo‘ying.'**
+  String get noBudgetsBody;
+
+  /// No description provided for @debtLent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Men qarz berdim'**
+  String get debtLent;
+
+  /// No description provided for @debtBorrowed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Men qarz oldim'**
+  String get debtBorrowed;
+
+  /// No description provided for @debtOpen.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ochiq'**
+  String get debtOpen;
+
+  /// No description provided for @debtPaid.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yopilgan'**
+  String get debtPaid;
+
+  /// No description provided for @newDebt.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi qarz'**
+  String get newDebt;
+
+  /// No description provided for @counterpartyLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kim bilan'**
+  String get counterpartyLabel;
+
+  /// No description provided for @dueDateLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qaytarish muddati'**
+  String get dueDateLabel;
+
+  /// No description provided for @optional.
+  ///
+  /// In uz, this message translates to:
+  /// **'ixtiyoriy'**
+  String get optional;
+
+  /// No description provided for @debtWalletHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hamyon tanlansa, pul harakati ham yoziladi'**
+  String get debtWalletHint;
+
+  /// No description provided for @noWallet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hamyonsiz'**
+  String get noWallet;
+
+  /// No description provided for @debtRemaining.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qoldiq: {amount}'**
+  String debtRemaining(String amount);
+
+  /// No description provided for @debtDue.
+  ///
+  /// In uz, this message translates to:
+  /// **'Muddat: {date}'**
+  String debtDue(String date);
+
+  /// No description provided for @recordPayment.
+  ///
+  /// In uz, this message translates to:
+  /// **'To‘lov qo‘shish'**
+  String get recordPayment;
+
+  /// No description provided for @paymentAmountHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ko‘pi bilan {amount}'**
+  String paymentAmountHint(String amount);
+
+  /// No description provided for @noDebtsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qarz yo‘q'**
+  String get noDebtsTitle;
+
+  /// No description provided for @noDebtsBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kimga qarz berganingiz yoki kimdan olganingizni yozib boring.'**
+  String get noDebtsBody;
+
+  /// No description provided for @chooseCategory.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kategoriyani tanlang'**
+  String get chooseCategory;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

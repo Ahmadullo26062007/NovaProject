@@ -421,4 +421,266 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get taskUpdateFailed => 'Не удалось обновить задачу';
+
+  @override
+  String get tabTransactions => 'Операции';
+
+  @override
+  String get tabWallets => 'Кошельки';
+
+  @override
+  String get tabBudgets => 'Бюджет';
+
+  @override
+  String get tabDebts => 'Долги';
+
+  @override
+  String get add => 'Добавить';
+
+  @override
+  String get edit => 'Изменить';
+
+  @override
+  String get delete => 'Удалить';
+
+  @override
+  String get cancel => 'Отмена';
+
+  @override
+  String get confirmDeleteTitle => 'Удалить?';
+
+  @override
+  String get confirmDeleteTransaction => 'Операция будет удалена, баланс кошелька пересчитается.';
+
+  @override
+  String get deleted => 'Удалено';
+
+  @override
+  String get typeExpense => 'Расход';
+
+  @override
+  String get typeIncome => 'Доход';
+
+  @override
+  String get typeTransfer => 'Перевод';
+
+  @override
+  String get allTypes => 'Все';
+
+  @override
+  String get searchNotes => 'Поиск по заметке';
+
+  @override
+  String get amountLabel => 'Сумма';
+
+  @override
+  String get amountInvalid => 'Введите корректную сумму';
+
+  @override
+  String get walletLabel => 'Кошелёк';
+
+  @override
+  String get fromWalletLabel => 'Откуда';
+
+  @override
+  String get toWalletLabel => 'Куда';
+
+  @override
+  String get sameWalletError => 'Выберите другой кошелёк';
+
+  @override
+  String receivedAmountLabel(String currency) {
+    return 'Сумма зачисления ($currency)';
+  }
+
+  @override
+  String get categoryLabel => 'Категория';
+
+  @override
+  String get noCategory => 'Без категории';
+
+  @override
+  String get newCategory => 'Новая категория';
+
+  @override
+  String get categoryNameLabel => 'Название категории';
+
+  @override
+  String get dateLabel => 'Дата';
+
+  @override
+  String get noteLabel => 'Заметка';
+
+  @override
+  String get newTransaction => 'Новая операция';
+
+  @override
+  String get editTransaction => 'Изменить операцию';
+
+  @override
+  String get managedByDebtNote => 'Операция создана долгом — изменяйте её в разделе «Долги».';
+
+  @override
+  String get conflictReloaded => 'Данные изменились на другом устройстве. Загружена новая версия.';
+
+  @override
+  String get noTransactionsTitle => 'Операций пока нет';
+
+  @override
+  String get noTransactionsBody => 'Добавьте первый доход или расход.';
+
+  @override
+  String get noResults => 'Ничего не найдено';
+
+  @override
+  String get loadMoreFailed => 'Не удалось загрузить. Повторить';
+
+  @override
+  String transferTo(String name) {
+    return '→ $name';
+  }
+
+  @override
+  String get walletTypeCash => 'Наличные';
+
+  @override
+  String get walletTypeCard => 'Карта';
+
+  @override
+  String get walletTypeBank => 'Банковский счёт';
+
+  @override
+  String get walletTypeSavings => 'Накопления';
+
+  @override
+  String get walletTypeOther => 'Другое';
+
+  @override
+  String get newWallet => 'Новый кошелёк';
+
+  @override
+  String get editWallet => 'Изменить кошелёк';
+
+  @override
+  String get walletNameLabel => 'Название';
+
+  @override
+  String get walletTypeLabel => 'Тип';
+
+  @override
+  String get currencyLabel => 'Валюта';
+
+  @override
+  String get initialBalanceLabel => 'Начальный баланс';
+
+  @override
+  String get includeInTotalLabel => 'Учитывать в общем балансе';
+
+  @override
+  String get archivedLabel => 'В архиве';
+
+  @override
+  String get archive => 'Архивировать';
+
+  @override
+  String get walletHasTransactions => 'В кошельке есть операции, его нельзя удалить. Архивировать? История сохранится.';
+
+  @override
+  String get noWalletsTitle => 'Кошельков нет';
+
+  @override
+  String get noWalletsBody => 'Создайте кошелёк для наличных, карты или накоплений.';
+
+  @override
+  String get needWalletFirst => 'Сначала создайте кошелёк';
+
+  @override
+  String get budgetAllSpending => 'Все расходы';
+
+  @override
+  String get newBudget => 'Новый бюджет';
+
+  @override
+  String get editBudget => 'Изменить бюджет';
+
+  @override
+  String get monthlyLimitLabel => 'Месячный лимит';
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent из $limit';
+  }
+
+  @override
+  String budgetRemaining(String amount) {
+    return 'Осталось: $amount';
+  }
+
+  @override
+  String budgetOverspent(String amount) {
+    return 'Перерасход: $amount';
+  }
+
+  @override
+  String get noBudgetsTitle => 'Бюджетов нет';
+
+  @override
+  String get noBudgetsBody => 'Задайте месячный лимит на категорию или на все расходы.';
+
+  @override
+  String get debtLent => 'Я дал в долг';
+
+  @override
+  String get debtBorrowed => 'Я взял в долг';
+
+  @override
+  String get debtOpen => 'Открытые';
+
+  @override
+  String get debtPaid => 'Закрытые';
+
+  @override
+  String get newDebt => 'Новый долг';
+
+  @override
+  String get counterpartyLabel => 'С кем';
+
+  @override
+  String get dueDateLabel => 'Срок возврата';
+
+  @override
+  String get optional => 'необязательно';
+
+  @override
+  String get debtWalletHint => 'Если выбрать кошелёк, движение денег тоже запишется';
+
+  @override
+  String get noWallet => 'Без кошелька';
+
+  @override
+  String debtRemaining(String amount) {
+    return 'Осталось: $amount';
+  }
+
+  @override
+  String debtDue(String date) {
+    return 'Срок: $date';
+  }
+
+  @override
+  String get recordPayment => 'Добавить платёж';
+
+  @override
+  String paymentAmountHint(String amount) {
+    return 'Не больше $amount';
+  }
+
+  @override
+  String get noDebtsTitle => 'Долгов нет';
+
+  @override
+  String get noDebtsBody => 'Записывайте, кому вы дали в долг и у кого взяли.';
+
+  @override
+  String get chooseCategory => 'Выберите категорию';
 }
