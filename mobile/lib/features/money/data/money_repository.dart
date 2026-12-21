@@ -4,6 +4,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/network/api_client.dart';
 import '../../../core/providers.dart';
+import '../../../core/utils/date_time.dart';
 import 'money_models.dart';
 
 final moneyRepositoryProvider = Provider<MoneyRepository>((ref) => MoneyRepository(ref.watch(apiClientProvider)));
@@ -66,20 +67,12 @@ class TxInput {
     'wallet_id': walletId,
     'amount': amount,
     // Local wall-clock time with offset, so the server books it on the right day.
-    'occurred_at': _iso(occurredAt),
+    'occurred_at': isoWithOffset(occurredAt),
     'transfer_wallet_id': type == TxType.transfer ? transferWalletId : null,
     if (type == TxType.transfer && transferAmount != null) 'transfer_amount': transferAmount,
     'category_id': type == TxType.transfer ? null : categoryId,
     'note': (note?.trim().isEmpty ?? true) ? null : note!.trim(),
   };
-
-  static String _iso(DateTime t) {
-    final offset = t.timeZoneOffset;
-    final sign = offset.isNegative ? '-' : '+';
-    final h = offset.inHours.abs().toString().padLeft(2, '0');
-    final m = (offset.inMinutes.abs() % 60).toString().padLeft(2, '0');
-    return '${DateFormat("yyyy-MM-dd'T'HH:mm:ss").format(t)}$sign$h:$m';
-  }
 }
 
 class MoneyRepository {

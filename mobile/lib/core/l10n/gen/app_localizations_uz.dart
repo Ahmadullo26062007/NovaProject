@@ -670,4 +670,148 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get chooseCategory => 'Kategoriyani tanlang';
+
+  @override
+  String get tabDay => 'Kun';
+
+  @override
+  String get tabWeek => 'Hafta';
+
+  @override
+  String get tabMonth => 'Oy';
+
+  @override
+  String get newTask => 'Yangi vazifa';
+
+  @override
+  String get editTask => 'Vazifani tahrirlash';
+
+  @override
+  String get taskTitleLabel => 'Nima qilish kerak?';
+
+  @override
+  String get descriptionLabel => 'Tavsif';
+
+  @override
+  String get priorityLabel => 'Muhimlik';
+
+  @override
+  String get priorityLow => 'Past';
+
+  @override
+  String get priorityMedium => 'O‘rta';
+
+  @override
+  String get priorityHigh => 'Yuqori';
+
+  @override
+  String get priorityUrgent => 'Shoshilinch';
+
+  @override
+  String get timeLabel => 'Vaqt';
+
+  @override
+  String get noTime => 'Kun bo‘yi';
+
+  @override
+  String get noDate => 'Sanasiz';
+
+  @override
+  String get clear => 'Tozalash';
+
+  @override
+  String get repeatLabel => 'Takrorlash';
+
+  @override
+  String get repeatNone => 'Takrorlanmaydi';
+
+  @override
+  String get repeatDaily => 'Har kuni';
+
+  @override
+  String get repeatWeekly => 'Har hafta';
+
+  @override
+  String get repeatMonthly => 'Har oy';
+
+  @override
+  String get repeatNeedsDate => 'Takrorlash uchun sanani tanlang';
+
+  @override
+  String get reminderLabel => 'Eslatma';
+
+  @override
+  String get reminderNone => 'Yo‘q';
+
+  @override
+  String get reminderAtTime => 'O‘z vaqtida';
+
+  @override
+  String get reminder10m => '10 daqiqa oldin';
+
+  @override
+  String get reminder1h => '1 soat oldin';
+
+  @override
+  String get reminder1d => '1 kun oldin';
+
+  @override
+  String get reminderNeedsTime => 'Eslatma uchun vaqtni tanlang';
+
+  @override
+  String get reminderFailed => 'Vazifa saqlandi, lekin eslatma qo‘yilmadi';
+
+  @override
+  String get overdueTitle => 'Muddati o‘tgan';
+
+  @override
+  String get plannedPayments => 'Rejadagi to‘lovlar';
+
+  @override
+  String get dayEmptyTitle => 'Bu kunga vazifa yo‘q';
+
+  @override
+  String get dayEmptyBody => 'Yangi vazifa qo‘shing yoki kunni erkin qoldiring.';
+
+  @override
+  String get weekEmpty => 'Bu haftaga reja yo‘q';
+
+  @override
+  String get scopeTitle => 'Takrorlanuvchi vazifa';
+
+  @override
+  String get scopeEditMessage => 'O‘zgarish qaysi vazifalarga tegishli?';
+
+  @override
+  String get scopeDeleteMessage => 'Nimani o‘chiramiz?';
+
+  @override
+  String get scopeSingle => 'Faqat shu kun';
+
+  @override
+  String get scopeSeries => 'Butun seriya';
+
+  @override
+  String get confirmDeleteTask => 'Vazifa o‘chiriladi.';
+
+  @override
+  String get recurringBadge => 'Takrorlanadi';
+
+  @override
+  String get goalLabel => 'Maqsad';
+
+  @override
+  String get noGoal => 'Maqsadga bog‘lanmagan';
+
+  @override
+  String get previousPeriod => 'Oldingi';
+
+  @override
+  String get nextPeriod => 'Keyingi';
+
+  @override
+  String tasksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ta vazifa', zero: 'Vazifa yo‘q');
+    return '$_temp0';
+  }
 }

@@ -1,7 +1,3 @@
-import 'dart:convert';
-import 'dart:typed_data';
-
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nova/core/network/api_client.dart';
@@ -12,52 +8,9 @@ import 'package:nova/features/money/data/money_repository.dart';
 import 'package:nova/features/money/money_screen.dart';
 import 'package:nova/features/money/presentation/money_tabs.dart';
 
+import '../helpers/fake_backend.dart';
 import '../helpers/money_fixture.dart';
 import '../helpers/test_app.dart';
-
-typedef Handler = (int, Map<String, Object?>) Function(RequestOptions o);
-
-class MoneyBackend implements HttpClientAdapter {
-  MoneyBackend(this.handlers);
-
-  final Map<String, Handler> handlers;
-  final requests = <RequestOptions>[];
-
-  List<RequestOptions> called(String key) => requests.where((r) => '${r.method} ${r.path}' == key).toList();
-
-  Map<String, Object?> body(String key, [int index = -1]) {
-    final list = called(key);
-    return (list[index < 0 ? list.length + index : index].data as Map).cast<String, Object?>();
-  }
-
-  @override
-  Future<ResponseBody> fetch(RequestOptions o, Stream<Uint8List>? requestStream, Future<void>? cancelFuture) async {
-    requests.add(o);
-    final key = '${o.method} ${o.path}';
-    final handler = handlers[key];
-    final (status, json) = handler != null
-        ? handler(o)
-        : (o.method == 'GET'
-              ? (200, emptyMoneyRoute(o.path))
-              : (
-                  404,
-                  {
-                    'success': false,
-                    'error': {'code': 'NOT_FOUND', 'message': 'x'},
-                  },
-                ));
-    return ResponseBody.fromString(
-      jsonEncode(json),
-      status,
-      headers: {
-        Headers.contentTypeHeader: [Headers.jsonContentType],
-      },
-    );
-  }
-
-  @override
-  void close({bool force = false}) {}
-}
 
 final _food = categoryJson('c-food', 'Oziq-ovqat');
 final _salary = categoryJson('c-salary', 'Maosh', type: 'income', icon: 'briefcase');
@@ -88,11 +41,11 @@ Map<String, Handler> baseRoutes({List<Map<String, Object?>>? transactions}) => {
   ),
 };
 
-Future<MoneyBackend> pumpMoney(WidgetTester tester, Map<String, Handler> extra, {Map<String, Handler>? base}) async {
+Future<FakeBackend> pumpMoney(WidgetTester tester, Map<String, Handler> extra, {Map<String, Handler>? base}) async {
   tester.view.physicalSize = const Size(420, 1400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final backend = MoneyBackend({...(base ?? baseRoutes()), ...extra});
+  final backend = FakeBackend({...(base ?? baseRoutes()), ...extra}, fallbackGet: emptyMoneyRoute);
   final tokens = InMemoryTokenStorage('1|t');
   await tester.pumpWidget(
     themed(

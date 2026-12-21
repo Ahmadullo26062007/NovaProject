@@ -4,6 +4,7 @@ import '../../core/l10n/l10n.dart';
 import '../../core/theme/nova_colors.dart';
 import '../../core/theme/nova_tokens.dart';
 import '../money/presentation/transaction_form.dart';
+import '../planner/presentation/task_form.dart';
 
 /// The (+) sheet. Each entry opens its form once the module's screens exist.
 Future<void> showQuickAddSheet(BuildContext context) {
@@ -11,7 +12,7 @@ Future<void> showQuickAddSheet(BuildContext context) {
   // Entries without an action yet show "Coming soon".
   final entries = <(IconData, String, VoidCallback?)>[
     (Icons.swap_vert_rounded, l10n.quickAddTransaction, () => showTransactionForm(context)),
-    (Icons.check_circle_outline_rounded, l10n.quickAddTask, null),
+    (Icons.check_circle_outline_rounded, l10n.quickAddTask, () => showTaskForm(context)),
     (Icons.flag_outlined, l10n.quickAddGoal, null),
     (Icons.auto_awesome_rounded, l10n.aiAssistant, null),
   ];

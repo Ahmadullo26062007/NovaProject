@@ -1,3 +1,7 @@
+import 'fake_backend.dart';
+
+export 'fake_backend.dart' show ok;
+
 /// Minimal but realistic Money API payloads for widget tests.
 Map<String, Object?> walletJson(
   String id,
@@ -57,8 +61,6 @@ Map<String, Object?> txJson(
   'category': category,
   'revision': revision,
 };
-
-Map<String, Object?> ok(Object? data, [Map<String, Object?> meta = const {}]) => {'success': true, 'data': data, 'meta': meta};
 
 Map<String, Object?> emptyMoneyRoute(String path) => switch (path) {
   '/wallets' => ok(<Object>[], {'totals': <Object>[]}),

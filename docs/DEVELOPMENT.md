@@ -199,6 +199,16 @@ mobile/lib/
 - Pul hamma joyda `Decimal`/decimal string; qarz foizi butun sonli bo‘lish bilan hisoblanadi.
 - Har yozuvdan keyin `invalidateMoney(ref)` — hamyonlar, amallar, byudjet, qarzlar, oy xulosasi va dashboard yangilanadi.
 
+### 4.1.5. Bosqich 12 — Flutter Planner
+
+- `features/planner`: `data/` (modellar, `PlannerRepository`, provider'lar), `presentation/task_form.dart`, `planner_screen.dart`.
+- Ko‘rinishlar: Kun (`/planner/day` — progress, muddati o‘tganlar faqat bugun, rejadagi to‘lovlar), Hafta (`/planner/week`; hafta boshini server `week_starts_on` bo‘yicha aniqlaydi), Oy (`/calendar` — to‘r; katakka bosilsa shu kun ochiladi). Oldingi/keyingi va "Bugun" navigatori.
+- Belgilash optimistik (`complete`/`reopen`), rad etilsa qaytariladi va xabar chiqadi.
+- Forma: sarlavha, muhimlik, sana (`scheduled_for`) va ixtiyoriy vaqt (`due_at` lokal offset bilan, `all_day=false`), takrorlash (`FREQ=DAILY|WEEKLY;BYDAY|MONTHLY;BYMONTHDAY`; forma tahrirlamaydigan `INTERVAL/UNTIL/COUNT` saqlanib qoladi), eslatma (o‘z vaqtida / 10 daq / 1 soat / 1 kun oldin → `/reminders`, o‘tgan vaqt yuborilmaydi), faol maqsad, tavsif.
+- Takrorlanuvchi vazifani tahrirlash/o‘chirishda "Faqat shu kun / Butun seriya" so‘raladi (`scope`). Seriya nusxasi `recurrence_rule` yubormaydi. `base_revision` + 409 → qayta yuklash.
+- Oy to‘rida hafta boshi lokaldan (`MaterialLocalizations.firstDayOfWeekIndex`) olinadi.
+- Umumiy yordamchilar: `core/widgets/nova_sheets.dart` (confirmDialog, showFormSheet, FormSheetBody, showSnack), `core/utils/date_time.dart` (`isoWithOffset`); testlarda `test/helpers/fake_backend.dart`.
+
 ### 4.2. Paketlar
 
 | Paket | Maqsad |

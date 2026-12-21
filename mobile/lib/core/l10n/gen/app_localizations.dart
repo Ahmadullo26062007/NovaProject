@@ -1328,6 +1328,288 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Kategoriyani tanlang'**
   String get chooseCategory;
+
+  /// No description provided for @tabDay.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kun'**
+  String get tabDay;
+
+  /// No description provided for @tabWeek.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hafta'**
+  String get tabWeek;
+
+  /// No description provided for @tabMonth.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oy'**
+  String get tabMonth;
+
+  /// No description provided for @newTask.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi vazifa'**
+  String get newTask;
+
+  /// No description provided for @editTask.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifani tahrirlash'**
+  String get editTask;
+
+  /// No description provided for @taskTitleLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nima qilish kerak?'**
+  String get taskTitleLabel;
+
+  /// No description provided for @descriptionLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tavsif'**
+  String get descriptionLabel;
+
+  /// No description provided for @priorityLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Muhimlik'**
+  String get priorityLabel;
+
+  /// No description provided for @priorityLow.
+  ///
+  /// In uz, this message translates to:
+  /// **'Past'**
+  String get priorityLow;
+
+  /// No description provided for @priorityMedium.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘rta'**
+  String get priorityMedium;
+
+  /// No description provided for @priorityHigh.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuqori'**
+  String get priorityHigh;
+
+  /// No description provided for @priorityUrgent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shoshilinch'**
+  String get priorityUrgent;
+
+  /// No description provided for @timeLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vaqt'**
+  String get timeLabel;
+
+  /// No description provided for @noTime.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kun bo‘yi'**
+  String get noTime;
+
+  /// No description provided for @noDate.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sanasiz'**
+  String get noDate;
+
+  /// No description provided for @clear.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tozalash'**
+  String get clear;
+
+  /// No description provided for @repeatLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Takrorlash'**
+  String get repeatLabel;
+
+  /// No description provided for @repeatNone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Takrorlanmaydi'**
+  String get repeatNone;
+
+  /// No description provided for @repeatDaily.
+  ///
+  /// In uz, this message translates to:
+  /// **'Har kuni'**
+  String get repeatDaily;
+
+  /// No description provided for @repeatWeekly.
+  ///
+  /// In uz, this message translates to:
+  /// **'Har hafta'**
+  String get repeatWeekly;
+
+  /// No description provided for @repeatMonthly.
+  ///
+  /// In uz, this message translates to:
+  /// **'Har oy'**
+  String get repeatMonthly;
+
+  /// No description provided for @repeatNeedsDate.
+  ///
+  /// In uz, this message translates to:
+  /// **'Takrorlash uchun sanani tanlang'**
+  String get repeatNeedsDate;
+
+  /// No description provided for @reminderLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eslatma'**
+  String get reminderLabel;
+
+  /// No description provided for @reminderNone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yo‘q'**
+  String get reminderNone;
+
+  /// No description provided for @reminderAtTime.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘z vaqtida'**
+  String get reminderAtTime;
+
+  /// No description provided for @reminder10m.
+  ///
+  /// In uz, this message translates to:
+  /// **'10 daqiqa oldin'**
+  String get reminder10m;
+
+  /// No description provided for @reminder1h.
+  ///
+  /// In uz, this message translates to:
+  /// **'1 soat oldin'**
+  String get reminder1h;
+
+  /// No description provided for @reminder1d.
+  ///
+  /// In uz, this message translates to:
+  /// **'1 kun oldin'**
+  String get reminder1d;
+
+  /// No description provided for @reminderNeedsTime.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eslatma uchun vaqtni tanlang'**
+  String get reminderNeedsTime;
+
+  /// No description provided for @reminderFailed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifa saqlandi, lekin eslatma qo‘yilmadi'**
+  String get reminderFailed;
+
+  /// No description provided for @overdueTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Muddati o‘tgan'**
+  String get overdueTitle;
+
+  /// No description provided for @plannedPayments.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rejadagi to‘lovlar'**
+  String get plannedPayments;
+
+  /// No description provided for @dayEmptyTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu kunga vazifa yo‘q'**
+  String get dayEmptyTitle;
+
+  /// No description provided for @dayEmptyBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi vazifa qo‘shing yoki kunni erkin qoldiring.'**
+  String get dayEmptyBody;
+
+  /// No description provided for @weekEmpty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu haftaga reja yo‘q'**
+  String get weekEmpty;
+
+  /// No description provided for @scopeTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Takrorlanuvchi vazifa'**
+  String get scopeTitle;
+
+  /// No description provided for @scopeEditMessage.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘zgarish qaysi vazifalarga tegishli?'**
+  String get scopeEditMessage;
+
+  /// No description provided for @scopeDeleteMessage.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nimani o‘chiramiz?'**
+  String get scopeDeleteMessage;
+
+  /// No description provided for @scopeSingle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Faqat shu kun'**
+  String get scopeSingle;
+
+  /// No description provided for @scopeSeries.
+  ///
+  /// In uz, this message translates to:
+  /// **'Butun seriya'**
+  String get scopeSeries;
+
+  /// No description provided for @confirmDeleteTask.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifa o‘chiriladi.'**
+  String get confirmDeleteTask;
+
+  /// No description provided for @recurringBadge.
+  ///
+  /// In uz, this message translates to:
+  /// **'Takrorlanadi'**
+  String get recurringBadge;
+
+  /// No description provided for @goalLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maqsad'**
+  String get goalLabel;
+
+  /// No description provided for @noGoal.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maqsadga bog‘lanmagan'**
+  String get noGoal;
+
+  /// No description provided for @previousPeriod.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oldingi'**
+  String get previousPeriod;
+
+  /// No description provided for @nextPeriod.
+  ///
+  /// In uz, this message translates to:
+  /// **'Keyingi'**
+  String get nextPeriod;
+
+  /// No description provided for @tasksCount.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count, plural, =0{Vazifa yo‘q} other{{count} ta vazifa}}'**
+  String tasksCount(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

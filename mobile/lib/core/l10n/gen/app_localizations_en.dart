@@ -670,4 +670,148 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chooseCategory => 'Choose a category';
+
+  @override
+  String get tabDay => 'Day';
+
+  @override
+  String get tabWeek => 'Week';
+
+  @override
+  String get tabMonth => 'Month';
+
+  @override
+  String get newTask => 'New task';
+
+  @override
+  String get editTask => 'Edit task';
+
+  @override
+  String get taskTitleLabel => 'What needs doing?';
+
+  @override
+  String get descriptionLabel => 'Description';
+
+  @override
+  String get priorityLabel => 'Priority';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get priorityMedium => 'Medium';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get priorityUrgent => 'Urgent';
+
+  @override
+  String get timeLabel => 'Time';
+
+  @override
+  String get noTime => 'All day';
+
+  @override
+  String get noDate => 'No date';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get repeatLabel => 'Repeat';
+
+  @override
+  String get repeatNone => 'Does not repeat';
+
+  @override
+  String get repeatDaily => 'Daily';
+
+  @override
+  String get repeatWeekly => 'Weekly';
+
+  @override
+  String get repeatMonthly => 'Monthly';
+
+  @override
+  String get repeatNeedsDate => 'Pick a date to repeat';
+
+  @override
+  String get reminderLabel => 'Reminder';
+
+  @override
+  String get reminderNone => 'None';
+
+  @override
+  String get reminderAtTime => 'At the time';
+
+  @override
+  String get reminder10m => '10 minutes before';
+
+  @override
+  String get reminder1h => '1 hour before';
+
+  @override
+  String get reminder1d => '1 day before';
+
+  @override
+  String get reminderNeedsTime => 'Pick a time to set a reminder';
+
+  @override
+  String get reminderFailed => 'Task saved, but the reminder was not set';
+
+  @override
+  String get overdueTitle => 'Overdue';
+
+  @override
+  String get plannedPayments => 'Planned payments';
+
+  @override
+  String get dayEmptyTitle => 'Nothing planned';
+
+  @override
+  String get dayEmptyBody => 'Add a task or keep the day free.';
+
+  @override
+  String get weekEmpty => 'Nothing planned this week';
+
+  @override
+  String get scopeTitle => 'Repeating task';
+
+  @override
+  String get scopeEditMessage => 'Apply the change to which tasks?';
+
+  @override
+  String get scopeDeleteMessage => 'What should be deleted?';
+
+  @override
+  String get scopeSingle => 'Only this one';
+
+  @override
+  String get scopeSeries => 'The whole series';
+
+  @override
+  String get confirmDeleteTask => 'The task will be deleted.';
+
+  @override
+  String get recurringBadge => 'Repeats';
+
+  @override
+  String get goalLabel => 'Goal';
+
+  @override
+  String get noGoal => 'No goal';
+
+  @override
+  String get previousPeriod => 'Previous';
+
+  @override
+  String get nextPeriod => 'Next';
+
+  @override
+  String tasksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count tasks', one: '1 task', zero: 'No tasks');
+    return '$_temp0';
+  }
 }

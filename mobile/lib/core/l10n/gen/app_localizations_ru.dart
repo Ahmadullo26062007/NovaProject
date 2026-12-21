@@ -683,4 +683,155 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get chooseCategory => 'Выберите категорию';
+
+  @override
+  String get tabDay => 'День';
+
+  @override
+  String get tabWeek => 'Неделя';
+
+  @override
+  String get tabMonth => 'Месяц';
+
+  @override
+  String get newTask => 'Новая задача';
+
+  @override
+  String get editTask => 'Редактировать задачу';
+
+  @override
+  String get taskTitleLabel => 'Что нужно сделать?';
+
+  @override
+  String get descriptionLabel => 'Описание';
+
+  @override
+  String get priorityLabel => 'Приоритет';
+
+  @override
+  String get priorityLow => 'Низкий';
+
+  @override
+  String get priorityMedium => 'Средний';
+
+  @override
+  String get priorityHigh => 'Высокий';
+
+  @override
+  String get priorityUrgent => 'Срочно';
+
+  @override
+  String get timeLabel => 'Время';
+
+  @override
+  String get noTime => 'Весь день';
+
+  @override
+  String get noDate => 'Без даты';
+
+  @override
+  String get clear => 'Очистить';
+
+  @override
+  String get repeatLabel => 'Повтор';
+
+  @override
+  String get repeatNone => 'Не повторять';
+
+  @override
+  String get repeatDaily => 'Каждый день';
+
+  @override
+  String get repeatWeekly => 'Каждую неделю';
+
+  @override
+  String get repeatMonthly => 'Каждый месяц';
+
+  @override
+  String get repeatNeedsDate => 'Для повтора выберите дату';
+
+  @override
+  String get reminderLabel => 'Напоминание';
+
+  @override
+  String get reminderNone => 'Нет';
+
+  @override
+  String get reminderAtTime => 'В момент начала';
+
+  @override
+  String get reminder10m => 'За 10 минут';
+
+  @override
+  String get reminder1h => 'За 1 час';
+
+  @override
+  String get reminder1d => 'За 1 день';
+
+  @override
+  String get reminderNeedsTime => 'Для напоминания выберите время';
+
+  @override
+  String get reminderFailed => 'Задача сохранена, но напоминание не установлено';
+
+  @override
+  String get overdueTitle => 'Просрочено';
+
+  @override
+  String get plannedPayments => 'Плановые платежи';
+
+  @override
+  String get dayEmptyTitle => 'На этот день задач нет';
+
+  @override
+  String get dayEmptyBody => 'Добавьте задачу или оставьте день свободным.';
+
+  @override
+  String get weekEmpty => 'На эту неделю ничего не запланировано';
+
+  @override
+  String get scopeTitle => 'Повторяющаяся задача';
+
+  @override
+  String get scopeEditMessage => 'К каким задачам применить изменения?';
+
+  @override
+  String get scopeDeleteMessage => 'Что удалить?';
+
+  @override
+  String get scopeSingle => 'Только эту';
+
+  @override
+  String get scopeSeries => 'Всю серию';
+
+  @override
+  String get confirmDeleteTask => 'Задача будет удалена.';
+
+  @override
+  String get recurringBadge => 'Повторяется';
+
+  @override
+  String get goalLabel => 'Цель';
+
+  @override
+  String get noGoal => 'Без цели';
+
+  @override
+  String get previousPeriod => 'Назад';
+
+  @override
+  String get nextPeriod => 'Вперёд';
+
+  @override
+  String tasksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count задач',
+      few: '$count задачи',
+      one: '$count задача',
+      zero: 'Нет задач',
+    );
+    return '$_temp0';
+  }
 }

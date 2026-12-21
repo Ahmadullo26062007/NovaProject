@@ -44,7 +44,8 @@ make help            # barcha buyruqlar
 | 9. Flutter authentication | ✅ |
 | 10. Dashboard | ✅ |
 | 11. Flutter Money | ✅ |
-| 12. Flutter Planner | ⏳ keyingi |
+| 12. Flutter Planner | ✅ |
+| 13. Flutter Goals | ⏳ keyingi |
 
 ### Mobil ilovani ishga tushirish
 
