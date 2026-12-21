@@ -2,6 +2,10 @@
 
 return [
     'bad_request' => 'So‘rov noto‘g‘ri tuzilgan.',
+    'invalid_credentials' => 'Login yoki parol noto‘g‘ri.',
+    'account_not_verified' => 'Hisob hali tasdiqlanmagan. Tasdiqlash kodi yuborildi.',
+    'account_suspended' => 'Hisob vaqtincha bloklangan. Qo‘llab-quvvatlash xizmatiga murojaat qiling.',
+    'invalid_otp' => 'Tasdiqlash kodi noto‘g‘ri yoki muddati o‘tgan.',
     'unauthenticated' => 'Avval tizimga kiring.',
     'forbidden' => 'Bu amalni bajarishga ruxsatingiz yo‘q.',
     'plan_limit_reached' => 'Tarifingiz limitiga yetdingiz.',

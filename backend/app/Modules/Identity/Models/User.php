@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 namespace App\Modules\Identity\Models;
 
+use App\Modules\Identity\Enums\IdentifierType;
 use App\Modules\Identity\Enums\UserStatus;
+use App\Modules\Identity\Support\Identifier;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Carbon;
 use Laravel\Sanctum\HasApiTokens;
 
 /**
@@ -22,6 +26,10 @@ use Laravel\Sanctum\HasApiTokens;
  * @property string $timezone
  * @property string $base_currency
  * @property UserStatus $status
+ * @property Carbon|null $email_verified_at
+ * @property Carbon|null $phone_verified_at
+ * @property Carbon|null $last_login_at
+ * @property string $password
  */
 #[UseFactory(UserFactory::class)]
 class User extends Authenticatable
@@ -75,5 +83,29 @@ class User extends Authenticatable
     public function getRememberTokenName(): string
     {
         return '';
+    }
+
+    /**
+     * @return HasMany<Device, $this>
+     */
+    public function devices(): HasMany
+    {
+        return $this->hasMany(Device::class);
+    }
+
+    /**
+     * A user is verified once they proved control of at least one identifier.
+     */
+    public function isVerified(): bool
+    {
+        return $this->email_verified_at !== null || $this->phone_verified_at !== null;
+    }
+
+    public function markIdentifierVerified(Identifier $identifier): void
+    {
+        match ($identifier->type) {
+            IdentifierType::Email => $this->email_verified_at ??= now(),
+            IdentifierType::Phone => $this->phone_verified_at ??= now(),
+        };
     }
 }

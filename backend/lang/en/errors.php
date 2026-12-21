@@ -2,6 +2,10 @@
 
 return [
     'bad_request' => 'The request is malformed.',
+    'invalid_credentials' => 'Incorrect login or password.',
+    'account_not_verified' => 'The account is not verified yet. A verification code has been sent.',
+    'account_suspended' => 'The account is temporarily suspended. Please contact support.',
+    'invalid_otp' => 'The verification code is invalid or has expired.',
     'unauthenticated' => 'Please sign in first.',
     'forbidden' => 'You are not allowed to perform this action.',
     'plan_limit_reached' => 'You have reached the limit of your plan.',

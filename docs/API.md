@@ -59,7 +59,10 @@
 | HTTP | `error.code` | Qachon |
 |---|---|---|
 | 400 | `BAD_REQUEST` | Noto‘g‘ri so‘rov tuzilishi |
-| 401 | `UNAUTHENTICATED` | Token yo‘q/eskirgan |
+| 401 | `UNAUTHENTICATED` | Token yo‘q/eskirgan/bekor qilingan |
+| 401 | `INVALID_CREDENTIALS` | Login yoki parol noto‘g‘ri (mavjud bo‘lmagan foydalanuvchi bilan bir xil javob) |
+| 403 | `ACCOUNT_NOT_VERIFIED` | Hisob tasdiqlanmagan; yangi OTP yuborilgan (`error.details.otp`) |
+| 403 | `ACCOUNT_SUSPENDED` | Hisob bloklangan |
 | 403 | `FORBIDDEN` | Ruxsat yo‘q (policy) |
 | 403 | `PLAN_LIMIT_REACHED` | Tarif limiti (`error.details.limit`, `error.details.upgrade_to`) |
 | 404 | `NOT_FOUND` | Topilmadi **yoki boshqa foydalanuvchiniki** (mavjudligi oshkor qilinmaydi) |
@@ -70,6 +73,7 @@
 | 410 | `ACTION_EXPIRED` | AI pending action muddati o‘tgan |
 | 413 | `PAYLOAD_TOO_LARGE` | So‘rov hajmi juda katta |
 | 422 | `VALIDATION_FAILED` | Validatsiya |
+| 422 | `INVALID_OTP` | Kod noto‘g‘ri / muddati o‘tgan / urinishlar tugagan (`error.details.reason`: `invalid`, `expired`, `too_many_attempts`) |
 | 426 | `UPGRADE_REQUIRED` | Klient versiyasi juda eski |
 | 429 | `TOO_MANY_REQUESTS` | Rate limit (`Retry-After` header) |
 | 500 | `SERVER_ERROR` | Ichki xato (tafsilot faqat log'da) |
@@ -114,19 +118,25 @@ Belgilar: 🔓 public · 🔒 auth · ⭐ tarif bilan cheklangan
 |---|---|---|---|
 | GET | `/health` | 🔓 | 200: `{status:"ok", version, time, checks:{database,redis,queue:{ok,latency_ms}}}`; nosozlikda 503 `SERVICE_UNAVAILABLE`, ma'lumot `error.details` da. 60/daqiqa IP bo‘yicha |
 
-### 2.2. Auth
+### 2.2. Auth ✅ (bosqich 3)
+
+`identifier` — email yoki telefon. Telefon E.164 ga normallashtiriladi: `+998 90 123-45-67`, `998901234567`, `90 123 45 67` → `+998901234567`.
+`device` — `{id: uuid (o‘rnatish ID'si), platform: android|ios|web, name?, app_version?, os_version?}`. Har bir qurilmada **bitta** faol token: qayta kirish eski tokenni bekor qiladi.
 
 | Metod | Yo‘l | | Izoh |
 |---|---|---|---|
-| POST | `/auth/register` | 🔓 | `{name, email?, phone?, password, password_confirmation, locale?}` → OTP yuboriladi |
-| POST | `/auth/otp/send` | 🔓 | `{identifier, purpose}` |
-| POST | `/auth/otp/verify` | 🔓 | `{identifier, code, purpose, device:{id,name,platform}}` → `{token, user}` |
-| POST | `/auth/login` | 🔓 | `{identifier, password, device:{…}}` → `{token, user}` |
-| POST | `/auth/password/forgot` | 🔓 | `{identifier}` → OTP (javob har doim bir xil — mavjudlik oshkor qilinmaydi) |
-| POST | `/auth/password/reset` | 🔓 | `{identifier, code, password, password_confirmation}` |
-| POST | `/auth/logout` | 🔒 | joriy token o‘chiriladi |
+| POST | `/auth/register` | 🔓 | `{name, email \| phone (faqat bittasi), password, password_confirmation, locale?}` → **201** `{otp:{identifier(masklangan), channel: email\|sms, expires_in, resend_in}}`. Tasdiqlanmagan ro‘yxat qayta boshlanishi mumkin; tasdiqlangan email/telefon → 422 |
+| POST | `/auth/otp/send` | 🔓 | `{identifier, purpose: register\|reset_password}` → javob hisob bor-yo‘qligidan qat'i nazar **bir xil**. Cooldown 60s → 429 + `Retry-After` |
+| POST | `/auth/otp/verify` | 🔓 | `{identifier, code, device}` → `{token, token_type:"Bearer", expires_at, user}` |
+| POST | `/auth/login` | 🔓 | `{identifier, password, device}` → `{token, …}`. 10 xato urinish → 15 daqiqa qulf (429) |
+| POST | `/auth/password/forgot` | 🔓 | `{identifier}` → har doim bir xil `{message}` |
+| POST | `/auth/password/reset` | 🔓 | `{identifier, code, password, password_confirmation}` → barcha tokenlar bekor qilinadi |
+| POST | `/auth/logout` | 🔒 | joriy token |
 | POST | `/auth/logout-all` | 🔒 | barcha tokenlar |
-| GET | `/auth/me` | 🔒 | user + settings + subscription + limits |
+| GET | `/auth/me` | 🔒 | `UserResource` (settings/subscription bosqich 4 va Billing'da qo‘shiladi) |
+
+OTP: 6 raqam, 5 daqiqa, 5 urinish, yangi kod eskisini bekor qiladi; 30 daqiqada maks. 5 ta. Kod va identifikator DB'da faqat HMAC sifatida saqlanadi; yetkazish — shifrlangan queue job.
+Token: `<id>|nova_<40 belgi>`, 90 kun amal qiladi.
 
 ### 2.3. Profil va sozlamalar
 

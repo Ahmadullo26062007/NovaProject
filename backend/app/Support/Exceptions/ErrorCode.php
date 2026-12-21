@@ -11,6 +11,10 @@ enum ErrorCode: string
 {
     case BadRequest = 'BAD_REQUEST';
     case Unauthenticated = 'UNAUTHENTICATED';
+    case InvalidCredentials = 'INVALID_CREDENTIALS';
+    case AccountNotVerified = 'ACCOUNT_NOT_VERIFIED';
+    case AccountSuspended = 'ACCOUNT_SUSPENDED';
+    case InvalidOtp = 'INVALID_OTP';
     case Forbidden = 'FORBIDDEN';
     case PlanLimitReached = 'PLAN_LIMIT_REACHED';
     case NotFound = 'NOT_FOUND';
@@ -31,14 +35,14 @@ enum ErrorCode: string
     {
         return match ($this) {
             self::BadRequest => 400,
-            self::Unauthenticated => 401,
-            self::Forbidden, self::PlanLimitReached => 403,
+            self::Unauthenticated, self::InvalidCredentials => 401,
+            self::Forbidden, self::PlanLimitReached, self::AccountNotVerified, self::AccountSuspended => 403,
             self::NotFound => 404,
             self::MethodNotAllowed => 405,
             self::Conflict, self::IdempotencyKeyReused, self::IdempotencyKeyInProgress => 409,
             self::ActionExpired => 410,
             self::PayloadTooLarge => 413,
-            self::ValidationFailed => 422,
+            self::ValidationFailed, self::InvalidOtp => 422,
             self::UpgradeRequired => 426,
             self::TooManyRequests => 429,
             self::ServerError => 500,

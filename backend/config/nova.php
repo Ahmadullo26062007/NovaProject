@@ -30,6 +30,34 @@ return [
     ],
 
     /*
+    | One-time codes (registration, password reset).
+    */
+    'otp' => [
+        'length' => 6,
+        'ttl_minutes' => 5,
+        'max_attempts' => 5,
+        'resend_seconds' => 60,
+        'max_sends_per_window' => 5,
+        'window_minutes' => 30,
+    ],
+
+    /*
+    | Brute-force protection of password login, per identifier.
+    */
+    'login' => [
+        'max_failures' => 10,
+        'lockout_minutes' => 15,
+    ],
+
+    /*
+    | SMS delivery. Drivers: "log" (development only). Real providers are added when credentials exist.
+    */
+    'sms' => [
+        'driver' => env('NOVA_SMS_DRIVER', 'log'),
+        'log_channel' => env('NOVA_SMS_LOG_CHANNEL', 'single'),
+    ],
+
+    /*
     | Rate limits (requests per minute).
     */
     'rate_limits' => [
