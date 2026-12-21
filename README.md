@@ -42,7 +42,8 @@ make help            # barcha buyruqlar
 | 7. Goals backend | ✅ |
 | 8. Flutter foundation | ✅ |
 | 9. Flutter authentication | ✅ |
-| 10. Dashboard | ⏳ keyingi |
+| 10. Dashboard | ✅ |
+| 11. Flutter Money | ⏳ keyingi |
 
 ### Mobil ilovani ishga tushirish
 

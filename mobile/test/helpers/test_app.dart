@@ -44,6 +44,7 @@ Widget themed(
   Locale locale = NovaLocales.uz,
 }) {
   return ProviderScope(
+    retry: noProviderRetry,
     overrides: overrides,
     child: MaterialApp(
       debugShowCheckedModeBanner: false,

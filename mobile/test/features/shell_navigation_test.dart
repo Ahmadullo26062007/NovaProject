@@ -12,6 +12,7 @@ import 'package:nova/core/storage/token_storage.dart';
 import 'package:nova/features/goals/goals_screen.dart';
 import 'package:nova/features/money/money_screen.dart';
 
+import '../helpers/dashboard_fixture.dart';
 import '../helpers/test_app.dart';
 
 class _SignedInBackend implements HttpClientAdapter {
@@ -23,11 +24,7 @@ class _SignedInBackend implements HttpClientAdapter {
         'success': true,
         'data': {'user': user},
       },
-      '/wallets' => {
-        'success': true,
-        'data': <Object>[],
-        'meta': {'totals': <Object>[]},
-      },
+      '/dashboard' => {'success': true, 'data': dashboardJson()},
       _ => {'success': true, 'data': null},
     };
     return ResponseBody.fromString(
@@ -50,6 +47,7 @@ Future<void> _pumpSignedIn(WidgetTester tester, Size size) async {
   final tokens = InMemoryTokenStorage('1|abc');
   await tester.pumpWidget(
     ProviderScope(
+      retry: noProviderRetry,
       overrides: [
         ...await testOverrides(tokens: tokens, prefs: {'nova.locale': 'uz'}),
         apiClientProvider.overrideWith(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nova/core/providers.dart';
 import 'package:nova/app.dart';
 
 import '../helpers/test_app.dart';
@@ -16,6 +17,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
+        retry: noProviderRetry,
         overrides: await testOverrides(prefs: {'nova.locale': 'uz', 'nova.onboarded': onboarded, 'nova.theme_mode': 'light'}),
         child: const NovaApp(),
       ),

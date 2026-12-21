@@ -632,6 +632,210 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Orqaga'**
   String get back;
+
+  /// No description provided for @monthSummaryTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shu oy'**
+  String get monthSummaryTitle;
+
+  /// No description provided for @incomeLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kirim'**
+  String get incomeLabel;
+
+  /// No description provided for @expenseLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chiqim'**
+  String get expenseLabel;
+
+  /// No description provided for @netLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sof qoldiq'**
+  String get netLabel;
+
+  /// No description provided for @expenseLessThanLastMonth.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘tgan oyning shu davriga qaraganda {percent} kam'**
+  String expenseLessThanLastMonth(String percent);
+
+  /// No description provided for @expenseMoreThanLastMonth.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘tgan oyning shu davriga qaraganda {percent} ko‘p'**
+  String expenseMoreThanLastMonth(String percent);
+
+  /// No description provided for @expenseSameAsLastMonth.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘tgan oy bilan bir xil'**
+  String get expenseSameAsLastMonth;
+
+  /// No description provided for @todayTasksTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugungi vazifalar'**
+  String get todayTasksTitle;
+
+  /// No description provided for @tasksProgress.
+  ///
+  /// In uz, this message translates to:
+  /// **'{done}/{total} bajarildi'**
+  String tasksProgress(int done, int total);
+
+  /// No description provided for @overdueTasks.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count, plural, =1{1 ta muddati o‘tgan} other{{count} ta muddati o‘tgan}}'**
+  String overdueTasks(int count);
+
+  /// No description provided for @noTasksToday.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugunga vazifa yo‘q. Dam oling yoki yangisini qo‘shing.'**
+  String get noTasksToday;
+
+  /// No description provided for @openPlanner.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rejani ochish'**
+  String get openPlanner;
+
+  /// No description provided for @upcomingPaymentsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yaqin to‘lovlar'**
+  String get upcomingPaymentsTitle;
+
+  /// No description provided for @noUpcomingPayments.
+  ///
+  /// In uz, this message translates to:
+  /// **'Keyingi 7 kunda to‘lov yo‘q.'**
+  String get noUpcomingPayments;
+
+  /// No description provided for @today.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugun'**
+  String get today;
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ertaga'**
+  String get tomorrow;
+
+  /// No description provided for @debtPayment.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qarz'**
+  String get debtPayment;
+
+  /// No description provided for @goalsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maqsadlar'**
+  String get goalsTitle;
+
+  /// No description provided for @noActiveGoals.
+  ///
+  /// In uz, this message translates to:
+  /// **'Faol maqsad yo‘q. Birinchisini qo‘shing.'**
+  String get noActiveGoals;
+
+  /// No description provided for @goalDue.
+  ///
+  /// In uz, this message translates to:
+  /// **'Muddat: {date}'**
+  String goalDue(String date);
+
+  /// No description provided for @insightsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maslahatlar'**
+  String get insightsTitle;
+
+  /// No description provided for @customizeDashboard.
+  ///
+  /// In uz, this message translates to:
+  /// **'Dashboardni sozlash'**
+  String get customizeDashboard;
+
+  /// No description provided for @customizeHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ushlab sudrab tartibini o‘zgartiring, kerakmasini o‘chiring.'**
+  String get customizeHint;
+
+  /// No description provided for @save.
+  ///
+  /// In uz, this message translates to:
+  /// **'Saqlash'**
+  String get save;
+
+  /// No description provided for @saved.
+  ///
+  /// In uz, this message translates to:
+  /// **'Saqlandi'**
+  String get saved;
+
+  /// No description provided for @widgetBalance.
+  ///
+  /// In uz, this message translates to:
+  /// **'Umumiy balans'**
+  String get widgetBalance;
+
+  /// No description provided for @widgetMonthSummary.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oy xulosasi'**
+  String get widgetMonthSummary;
+
+  /// No description provided for @widgetTodayTasks.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugungi vazifalar'**
+  String get widgetTodayTasks;
+
+  /// No description provided for @widgetUpcomingPayments.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yaqin to‘lovlar'**
+  String get widgetUpcomingPayments;
+
+  /// No description provided for @widgetGoals.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maqsadlar'**
+  String get widgetGoals;
+
+  /// No description provided for @widgetHabits.
+  ///
+  /// In uz, this message translates to:
+  /// **'Odatlar'**
+  String get widgetHabits;
+
+  /// No description provided for @widgetInsights.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maslahatlar'**
+  String get widgetInsights;
+
+  /// No description provided for @nothingToShow.
+  ///
+  /// In uz, this message translates to:
+  /// **'Barcha bloklar o‘chirilgan. Ularni sozlamalardan yoqing.'**
+  String get nothingToShow;
+
+  /// No description provided for @taskUpdateFailed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifani yangilab bo‘lmadi'**
+  String get taskUpdateFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

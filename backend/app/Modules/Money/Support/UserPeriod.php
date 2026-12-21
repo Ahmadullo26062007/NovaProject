@@ -33,6 +33,30 @@ final readonly class UserPeriod
         );
     }
 
+    /**
+     * From the start of the current month to now.
+     */
+    public static function monthToDate(User $user, ?Carbon $now = null): self
+    {
+        $local = ($now ?? now())->copy()->setTimezone($user->timezone);
+
+        return new self($local->copy()->startOfMonth()->utc(), $local->copy()->utc());
+    }
+
+    /**
+     * The same span of the previous month (1st → same elapsed time), clamped to that month's end —
+     * a fair "vs last month" comparison on the 10th of the month.
+     */
+    public static function previousMonthToDate(User $user, ?Carbon $now = null): self
+    {
+        $local = ($now ?? now())->copy()->setTimezone($user->timezone);
+        $elapsed = (int) $local->copy()->startOfMonth()->diffInSeconds($local);
+        $start = $local->copy()->startOfMonth()->subMonthNoOverflow();
+        $end = $start->copy()->addSeconds($elapsed)->min($start->copy()->endOfMonth());
+
+        return new self($start->utc(), $end->utc());
+    }
+
     public static function today(User $user): string
     {
         return now($user->timezone)->toDateString();

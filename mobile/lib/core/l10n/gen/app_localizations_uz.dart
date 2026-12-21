@@ -295,4 +295,117 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get back => 'Orqaga';
+
+  @override
+  String get monthSummaryTitle => 'Shu oy';
+
+  @override
+  String get incomeLabel => 'Kirim';
+
+  @override
+  String get expenseLabel => 'Chiqim';
+
+  @override
+  String get netLabel => 'Sof qoldiq';
+
+  @override
+  String expenseLessThanLastMonth(String percent) {
+    return 'O‘tgan oyning shu davriga qaraganda $percent kam';
+  }
+
+  @override
+  String expenseMoreThanLastMonth(String percent) {
+    return 'O‘tgan oyning shu davriga qaraganda $percent ko‘p';
+  }
+
+  @override
+  String get expenseSameAsLastMonth => 'O‘tgan oy bilan bir xil';
+
+  @override
+  String get todayTasksTitle => 'Bugungi vazifalar';
+
+  @override
+  String tasksProgress(int done, int total) {
+    return '$done/$total bajarildi';
+  }
+
+  @override
+  String overdueTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ta muddati o‘tgan', one: '1 ta muddati o‘tgan');
+    return '$_temp0';
+  }
+
+  @override
+  String get noTasksToday => 'Bugunga vazifa yo‘q. Dam oling yoki yangisini qo‘shing.';
+
+  @override
+  String get openPlanner => 'Rejani ochish';
+
+  @override
+  String get upcomingPaymentsTitle => 'Yaqin to‘lovlar';
+
+  @override
+  String get noUpcomingPayments => 'Keyingi 7 kunda to‘lov yo‘q.';
+
+  @override
+  String get today => 'Bugun';
+
+  @override
+  String get tomorrow => 'Ertaga';
+
+  @override
+  String get debtPayment => 'Qarz';
+
+  @override
+  String get goalsTitle => 'Maqsadlar';
+
+  @override
+  String get noActiveGoals => 'Faol maqsad yo‘q. Birinchisini qo‘shing.';
+
+  @override
+  String goalDue(String date) {
+    return 'Muddat: $date';
+  }
+
+  @override
+  String get insightsTitle => 'Maslahatlar';
+
+  @override
+  String get customizeDashboard => 'Dashboardni sozlash';
+
+  @override
+  String get customizeHint => 'Ushlab sudrab tartibini o‘zgartiring, kerakmasini o‘chiring.';
+
+  @override
+  String get save => 'Saqlash';
+
+  @override
+  String get saved => 'Saqlandi';
+
+  @override
+  String get widgetBalance => 'Umumiy balans';
+
+  @override
+  String get widgetMonthSummary => 'Oy xulosasi';
+
+  @override
+  String get widgetTodayTasks => 'Bugungi vazifalar';
+
+  @override
+  String get widgetUpcomingPayments => 'Yaqin to‘lovlar';
+
+  @override
+  String get widgetGoals => 'Maqsadlar';
+
+  @override
+  String get widgetHabits => 'Odatlar';
+
+  @override
+  String get widgetInsights => 'Maslahatlar';
+
+  @override
+  String get nothingToShow => 'Barcha bloklar o‘chirilgan. Ularni sozlamalardan yoqing.';
+
+  @override
+  String get taskUpdateFailed => 'Vazifani yangilab bo‘lmadi';
 }

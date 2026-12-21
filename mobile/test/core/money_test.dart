@@ -48,4 +48,13 @@ void main() {
       expect(() => Money.parse('1', 'USD') + Money.parse('1', 'UZS'), throwsArgumentError);
     });
   });
+
+  group('PercentFormat', () {
+    test('basis points → one truncated decimal, locale separator, no sign', () {
+      expect(PercentFormat.fromBp(2500, uz), '25\u00A0%');
+      expect(PercentFormat.fromBp(-2496, uz), '24,9\u00A0%');
+      expect(PercentFormat.fromBp(1240, en), '12.4%');
+      expect(PercentFormat.fromBp(5, ru), '0\u00A0%');
+    });
+  });
 }

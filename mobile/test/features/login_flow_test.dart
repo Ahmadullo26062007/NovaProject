@@ -12,6 +12,7 @@ import 'package:nova/core/storage/token_storage.dart';
 import 'package:nova/features/home/home_screen.dart';
 import 'package:nova/features/auth/presentation/login_screen.dart';
 
+import '../helpers/dashboard_fixture.dart';
 import '../helpers/test_app.dart';
 
 /// Fake backend for the end-to-end auth flow.
@@ -38,21 +39,7 @@ class FakeBackend implements HttpClientAdapter {
           'error': {'code': 'INVALID_CREDENTIALS', 'message': 'Login yoki parol noto‘g‘ri.'},
         },
       ),
-      'GET /wallets' => (
-        200,
-        {
-          'success': true,
-          'data': [
-            {'id': 'w1'},
-            {'id': 'w2'},
-          ],
-          'meta': {
-            'totals': [
-              {'currency': 'UZS', 'total': '20111000.00'},
-            ],
-          },
-        },
-      ),
+      'GET /dashboard' => (200, {'success': true, 'data': dashboardJson()}),
       'POST /auth/logout' => (200, {'success': true, 'data': null}),
       _ => (
         404,
@@ -87,6 +74,7 @@ void main() {
     final base = await testOverrides(tokens: tokens, prefs: {'nova.locale': 'uz', 'nova.onboarded': true});
     await tester.pumpWidget(
       ProviderScope(
+        retry: noProviderRetry,
         overrides: [
           ...base,
           apiClientProvider.overrideWith(
@@ -112,7 +100,7 @@ void main() {
 
     expect(await tokens.read(), '1|abc');
     expect(find.byType(HomeScreen), findsOneWidget);
-    expect(find.textContaining('Aziz'), findsOneWidget);
+    expect(find.text('Xayrli kun, Demo'), findsOneWidget);
     expect(find.text('20\u00A0111\u00A0000\u00A0so‘m'), findsOneWidget);
     final sent = jsonDecode(backend.loginBody!) as Map<String, Object?>;
     expect((sent['device']! as Map)['platform'], isNotNull);

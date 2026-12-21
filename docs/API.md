@@ -153,23 +153,38 @@ Token: `<id>|nova_<40 belgi>`, 90 kun amal qiladi.
 | DELETE | `/account` | 🔒 | `{password}` → `pending_deletion`, 30 kundan keyin o‘chiriladi |
 | POST | `/account/restore` | 🔒 | grace period ichida bekor qilish |
 
-### 2.4. Dashboard
+### 2.4. Dashboard ✅ (bosqich 10)
 
 | Metod | Yo‘l | | Izoh |
 |---|---|---|---|
-| GET | `/dashboard` | 🔒 | Barcha widgetlar bitta javobda (faqat yoqilgan widgetlar hisoblanadi) |
+| GET | `/dashboard` | 🔒 | Barcha widgetlar bitta javobda. Faqat yoqilgan widgetlar hisoblanadi, o‘chirilgani `null` |
 
 ```json
 {
-  "greeting": {"part_of_day": "morning", "name": "Aziz"},
   "date": "2026-12-21",
-  "balance": {"total": "12450000.00", "currency": "UZS"},
-  "month": {"income": "9000000.00", "expense": "4320000.00", "expense_change_pct": -12.4},
-  "today_tasks": [ … ], "upcoming_payments": [ … ], "goals": [ … ],
-  "habits": null, "insights": [ {"type":"budget_warning","text":"…"} ],
-  "widgets": [ {"key":"balance","visible":true,"order":1} ]
+  "greeting": {"part_of_day": "afternoon", "name": "Aziz"},
+  "currency": "UZS",
+  "widgets": [{"key": "balance", "visible": true, "order": 1}, …],
+  "balance": {"total": "10000000.00", "currency": "UZS", "other_currencies": [{"currency": "USD", "total": "500.00"}], "wallets_count": 3},
+  "month_summary": {"from": "2026-12-01", "to": "2026-12-21", "currency": "UZS", "income": "9000000.00", "expense": "1500000.00",
+                    "net": "7500000.00", "previous_expense": "2000000.00", "expense_change_bp": -2500},
+  "today_tasks": {"total": 3, "completed": 1, "overdue_count": 1, "items": [TaskResource, …]},
+  "upcoming_payments": [{"date": "2026-12-23", "kind": "recurring|debt", "id": "…", "type": "expense", "title": "Internet", "amount": "250000.00", "currency": "UZS"}],
+  "goals": [GoalResource, …],
+  "habits": null,
+  "insights": [{"type": "budget_exceeded|budget_warning|overdue_tasks", "severity": "critical|warning", "text": "…", "data": {…}}]
 }
 ```
+
+Qoidalar:
+- `greeting.part_of_day`: 05–12 `morning`, 12–18 `afternoon`, qolgani `evening` (foydalanuvchi vaqt zonasida).
+- `balance.total` — asosiy valyutadagi `include_in_total` va arxivlanmagan hamyonlar. Boshqa valyutalar `other_currencies` da, konvertatsiya qilinmaydi.
+- `month_summary`: shu oy boshidan **hozirgacha**. `expense_change_bp` — o‘tgan oyning xuddi shu oralig‘i bilan solishtirish, basis points (−2500 = −25,00 %), o‘tgan oyda xarajat bo‘lmasa `null`. Float ishlatilmaydi.
+- `today_tasks.items`: eng ko‘pi 8 ta, avval bajarilmaganlar (Planner tartibida), bekor qilinganlar kirmaydi.
+- `upcoming_payments`: bugundan 7 kun ichida, eng ko‘pi 6 ta: takrorlanuvchi to‘lovlar va muddati yaqin ochiq qarzlar.
+- `goals`: eng ko‘pi 3 ta faol maqsad, muddati eng yaqini birinchi.
+- `insights`: qoidaga asoslangan maslahatlar, matn `Accept-Language` bo‘yicha. Byudjet ogohlantirishi `alert_thresholds` ning eng kichigidan, oshib ketish ≥100 %. `critical` maslahatlar birinchi keladi.
+- Widget tartibi va ko‘rinishi `PATCH /settings` → `dashboard_widgets`.
 
 ### 2.5. Money ✅ (bosqich 5)
 

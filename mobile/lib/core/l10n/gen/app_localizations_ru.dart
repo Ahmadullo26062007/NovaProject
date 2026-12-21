@@ -302,4 +302,123 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get back => 'Назад';
+
+  @override
+  String get monthSummaryTitle => 'Этот месяц';
+
+  @override
+  String get incomeLabel => 'Доход';
+
+  @override
+  String get expenseLabel => 'Расход';
+
+  @override
+  String get netLabel => 'Итого';
+
+  @override
+  String expenseLessThanLastMonth(String percent) {
+    return 'На $percent меньше, чем за тот же период прошлого месяца';
+  }
+
+  @override
+  String expenseMoreThanLastMonth(String percent) {
+    return 'На $percent больше, чем за тот же период прошлого месяца';
+  }
+
+  @override
+  String get expenseSameAsLastMonth => 'Как в прошлом месяце';
+
+  @override
+  String get todayTasksTitle => 'Задачи на сегодня';
+
+  @override
+  String tasksProgress(int done, int total) {
+    return 'Выполнено $done из $total';
+  }
+
+  @override
+  String overdueTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count просрочено',
+      few: '$count просрочены',
+      one: '$count просрочена',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noTasksToday => 'На сегодня задач нет. Отдохните или добавьте новую.';
+
+  @override
+  String get openPlanner => 'Открыть план';
+
+  @override
+  String get upcomingPaymentsTitle => 'Ближайшие платежи';
+
+  @override
+  String get noUpcomingPayments => 'В ближайшие 7 дней платежей нет.';
+
+  @override
+  String get today => 'Сегодня';
+
+  @override
+  String get tomorrow => 'Завтра';
+
+  @override
+  String get debtPayment => 'Долг';
+
+  @override
+  String get goalsTitle => 'Цели';
+
+  @override
+  String get noActiveGoals => 'Активных целей нет. Добавьте первую.';
+
+  @override
+  String goalDue(String date) {
+    return 'Срок: $date';
+  }
+
+  @override
+  String get insightsTitle => 'Подсказки';
+
+  @override
+  String get customizeDashboard => 'Настроить главный экран';
+
+  @override
+  String get customizeHint => 'Перетащите, чтобы изменить порядок; отключите лишнее.';
+
+  @override
+  String get save => 'Сохранить';
+
+  @override
+  String get saved => 'Сохранено';
+
+  @override
+  String get widgetBalance => 'Общий баланс';
+
+  @override
+  String get widgetMonthSummary => 'Итоги месяца';
+
+  @override
+  String get widgetTodayTasks => 'Задачи на сегодня';
+
+  @override
+  String get widgetUpcomingPayments => 'Ближайшие платежи';
+
+  @override
+  String get widgetGoals => 'Цели';
+
+  @override
+  String get widgetHabits => 'Привычки';
+
+  @override
+  String get widgetInsights => 'Подсказки';
+
+  @override
+  String get nothingToShow => 'Все блоки отключены. Включите их в настройках.';
+
+  @override
+  String get taskUpdateFailed => 'Не удалось обновить задачу';
 }

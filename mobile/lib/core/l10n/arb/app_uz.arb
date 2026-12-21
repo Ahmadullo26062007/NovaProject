@@ -145,5 +145,77 @@
   "newPasswordLabel": "Yangi parol",
   "resetButton": "Parolni saqlash",
   "resetDone": "Parol yangilandi. Endi yangi parol bilan kiring.",
-  "back": "Orqaga"
+  "back": "Orqaga",
+  "monthSummaryTitle": "Shu oy",
+  "incomeLabel": "Kirim",
+  "expenseLabel": "Chiqim",
+  "netLabel": "Sof qoldiq",
+  "expenseLessThanLastMonth": "O‘tgan oyning shu davriga qaraganda {percent} kam",
+  "@expenseLessThanLastMonth": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "expenseMoreThanLastMonth": "O‘tgan oyning shu davriga qaraganda {percent} ko‘p",
+  "@expenseMoreThanLastMonth": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "expenseSameAsLastMonth": "O‘tgan oy bilan bir xil",
+  "todayTasksTitle": "Bugungi vazifalar",
+  "tasksProgress": "{done}/{total} bajarildi",
+  "@tasksProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "overdueTasks": "{count, plural, =1{1 ta muddati o‘tgan} other{{count} ta muddati o‘tgan}}",
+  "@overdueTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noTasksToday": "Bugunga vazifa yo‘q. Dam oling yoki yangisini qo‘shing.",
+  "openPlanner": "Rejani ochish",
+  "upcomingPaymentsTitle": "Yaqin to‘lovlar",
+  "noUpcomingPayments": "Keyingi 7 kunda to‘lov yo‘q.",
+  "today": "Bugun",
+  "tomorrow": "Ertaga",
+  "debtPayment": "Qarz",
+  "goalsTitle": "Maqsadlar",
+  "noActiveGoals": "Faol maqsad yo‘q. Birinchisini qo‘shing.",
+  "goalDue": "Muddat: {date}",
+  "@goalDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsTitle": "Maslahatlar",
+  "customizeDashboard": "Dashboardni sozlash",
+  "customizeHint": "Ushlab sudrab tartibini o‘zgartiring, kerakmasini o‘chiring.",
+  "save": "Saqlash",
+  "saved": "Saqlandi",
+  "widgetBalance": "Umumiy balans",
+  "widgetMonthSummary": "Oy xulosasi",
+  "widgetTodayTasks": "Bugungi vazifalar",
+  "widgetUpcomingPayments": "Yaqin to‘lovlar",
+  "widgetGoals": "Maqsadlar",
+  "widgetHabits": "Odatlar",
+  "widgetInsights": "Maslahatlar",
+  "nothingToShow": "Barcha bloklar o‘chirilgan. Ularni sozlamalardan yoqing.",
+  "taskUpdateFailed": "Vazifani yangilab bo‘lmadi"
 }

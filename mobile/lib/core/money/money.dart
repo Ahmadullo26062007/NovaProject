@@ -122,3 +122,16 @@ class _Unit {
   final String? prefix;
   final String? suffix;
 }
+
+/// Percentages arrive as integers (basis points), never doubles.
+abstract final class PercentFormat {
+  /// 2500 → "25 %", 1240 → "12,4 %" (uz/ru), "12.4%" (en). One decimal, truncated; sign dropped.
+  static String fromBp(int bp, Locale locale) {
+    final abs = bp.abs();
+    final whole = abs ~/ 100;
+    final tenth = (abs % 100) ~/ 10;
+    final english = locale.languageCode == 'en';
+    final number = tenth == 0 ? '$whole' : '$whole${english ? '.' : ','}$tenth';
+    return english ? '$number%' : '$number\u00A0%';
+  }
+}

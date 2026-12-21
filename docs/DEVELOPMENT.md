@@ -180,6 +180,14 @@ mobile/lib/
 - Sessiya faqat `401 UNAUTHENTICATED` da yopiladi (`INVALID_CREDENTIALS` ham 401, lekin bu chiqarib yubormaydi).
 - Lokal ishlab chiqishda OTP xati navbatda: `php artisan queue:work` (yoki `make backend-queue`) ishlab turishi kerak; kod `storage/logs/laravel.log` da (MAIL_MAILER=log, SMS driver=log).
 
+### 4.1.3. Bosqich 10 — Dashboard
+
+- Backend: `app/Modules/Dashboard` → `Actions/BuildDashboard` (faqat o‘qish; REST va kelajakdagi AI tool bitta Action'dan foydalanadi), `GET /dashboard` (docs/API.md §2.4). O‘chirilgan widgetlar hisoblanmaydi.
+- `UserPeriod::monthToDate` / `previousMonthToDate` — "o‘tgan oyning shu davri" bilan adolatli solishtirish (qisqa oylarda oxirgi kunga qisqartiriladi).
+- Flutter: `features/home` — `DashboardController` (pull-to-refresh, vazifani optimistik belgilash va xatoda qaytarish), kartalar (balans, oy xulosasi, bugungi vazifalar, yaqin to‘lovlar, maqsadlar, maslahatlar), sozlash oynasi (sudrab tartiblash + yoqish/o‘chirish → `PATCH /settings`; `habits` bosqich 18 gacha tahrirlanmaydi, lekin sozlamasi saqlanadi).
+- Foizlar butun sonda keladi (`expense_change_bp`) va `PercentFormat.fromBp` bilan ko‘rsatiladi — float yo‘q.
+- Riverpod'ning avtomatik provider retry'i o‘chirilgan (`noProviderRetry`): transport qayta urinishlarini ApiClient bajaradi, ekranlar esa "Qayta urinish" tugmasini ko‘rsatadi.
+
 ### 4.2. Paketlar
 
 | Paket | Maqsad |

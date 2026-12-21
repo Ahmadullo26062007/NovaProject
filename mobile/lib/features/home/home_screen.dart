@@ -2,137 +2,159 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/l10n/l10n.dart';
-import '../../core/money/money.dart';
-import '../../core/providers.dart';
-import '../../core/theme/nova_colors.dart';
 import '../../core/theme/nova_tokens.dart';
-import '../../core/theme/nova_typography.dart';
 import '../../core/widgets/nova_card.dart';
 import '../../core/widgets/nova_states.dart';
-import '../auth/presentation/auth_controller.dart';
 import '../settings/settings_sheet.dart';
+import 'dashboard_controller.dart';
+import 'data/dashboard.dart';
+import 'widgets/customize_sheet.dart';
+import 'widgets/dashboard_cards.dart';
 
-/// Balance summary from GET /wallets (meta.totals per currency).
-class BalanceSummary {
-  const BalanceSummary({required this.totals, required this.walletCount});
-
-  final List<Money> totals;
-  final int walletCount;
-}
-
-final balanceSummaryProvider = FutureProvider.autoDispose<BalanceSummary>((ref) async {
-  final result = await ref.watch(apiClientProvider).get('/wallets');
-  final totals = ((result.meta['totals'] as List?) ?? const [])
-      .map((e) => (e as Map).cast<String, Object?>())
-      .map((t) => Money.parse(t['total']! as String, t['currency']! as String))
-      .toList();
-  return BalanceSummary(totals: totals, walletCount: result.list.length);
-});
-
+/// Dashboard: blocks in the user's order, only the visible ones (GET /dashboard).
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
-  String _greeting(BuildContext context, String name) {
-    final hour = DateTime.now().hour;
-    final l10n = context.l10n;
-    if (hour >= 5 && hour < 12) return l10n.greetingMorning(name);
-    if (hour >= 12 && hour < 18) return l10n.greetingAfternoon(name);
-    return l10n.greetingEvening(name);
-  }
+  String _greeting(AppLocalizations l10n, Dashboard d) => switch (d.partOfDay) {
+    'morning' => l10n.greetingMorning(d.name),
+    'afternoon' => l10n.greetingAfternoon(d.name),
+    _ => l10n.greetingEvening(d.name),
+  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final auth = ref.watch(authControllerProvider).value;
-    final user = auth is Authenticated ? auth.user : null;
+    final l10n = context.l10n;
+    final state = ref.watch(dashboardProvider);
     final text = Theme.of(context).textTheme;
+    final data = state.value;
 
     return Scaffold(
       body: SafeArea(
         child: RefreshIndicator(
-          onRefresh: () => ref.refresh(balanceSummaryProvider.future),
+          onRefresh: () => ref.read(dashboardProvider.notifier).refresh().catchError((Object e) {
+            if (context.mounted) _snack(context, NovaErrorState.messageFor(context, e));
+          }),
           child: ListView(
             padding: const EdgeInsets.all(NovaSpace.screen),
             children: [
               Row(
                 children: [
-                  Expanded(child: Text(_greeting(context, user?.firstName ?? ''), style: text.headlineMedium, maxLines: 2)),
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      child: Text(data == null ? '' : _greeting(l10n, data), style: text.headlineMedium, maxLines: 2),
+                    ),
+                  ),
+                  if (data != null)
+                    IconButton(
+                      tooltip: l10n.customizeDashboard,
+                      icon: const Icon(Icons.dashboard_customize_outlined),
+                      onPressed: () => showCustomizeSheet(context, data.widgets),
+                    ),
                   IconButton(
-                    tooltip: context.l10n.settingsTitle,
+                    tooltip: l10n.settingsTitle,
                     icon: const Icon(Icons.tune_rounded),
                     onPressed: () => showSettingsSheet(context),
                   ),
                 ],
               ),
               const SizedBox(height: NovaSpace.xl),
-              _BalanceCard(currency: user?.baseCurrency ?? 'UZS'),
-              const SizedBox(height: NovaSpace.xxl),
-              NovaCard(
-                variant: NovaCardVariant.outlined,
-                child: NovaEmptyState(
-                  icon: Icons.dashboard_customize_outlined,
-                  title: context.l10n.homeSoonTitle,
-                  message: context.l10n.homeSoonBody,
-                ),
-              ),
+              ...switch (state) {
+                AsyncValue(value: final Dashboard d) => _blocks(context, ref, d),
+                AsyncError(:final error) => [NovaErrorState(error: error, onRetry: () => ref.invalidate(dashboardProvider))],
+                _ => const [_DashboardSkeleton()],
+              },
             ],
           ),
         ),
       ),
     );
   }
+
+  List<Widget> _blocks(BuildContext context, WidgetRef ref, Dashboard d) {
+    final ordered = [...d.widgets.where((w) => w.visible)]..sort((a, b) => a.order.compareTo(b.order));
+    final blocks = <Widget>[];
+
+    for (final w in ordered) {
+      final Widget? block = switch (w.key) {
+        'balance' => d.balance == null ? null : BalanceCard(d.balance!),
+        'month_summary' => d.month == null ? null : MonthSummaryCard(d.month!),
+        'today_tasks' =>
+          d.tasks == null
+              ? null
+              : TodayTasksCard(
+                  d.tasks!,
+                  onToggle: (task) => ref.read(dashboardProvider.notifier).toggleTask(task).catchError((Object _) {
+                    if (context.mounted) _snack(context, context.l10n.taskUpdateFailed);
+                  }),
+                ),
+        'upcoming_payments' => d.payments == null ? null : PaymentsCard(d.payments!, today: d.date),
+        'goals' => d.goals == null ? null : GoalsCard(d.goals!),
+        // Insights take no space when there is nothing to say.
+        'insights' => (d.insights?.isEmpty ?? true) ? null : InsightsCard(d.insights!),
+        _ => null,
+      };
+      if (block != null) {
+        blocks.add(
+          Padding(
+            padding: const EdgeInsets.only(bottom: NovaSpace.l),
+            child: block,
+          ),
+        );
+      }
+    }
+
+    if (blocks.isEmpty) {
+      return [
+        NovaEmptyState(
+          icon: Icons.dashboard_customize_outlined,
+          title: context.l10n.customizeDashboard,
+          message: context.l10n.nothingToShow,
+          actionLabel: context.l10n.customizeDashboard,
+          onAction: () => showCustomizeSheet(context, d.widgets),
+        ),
+      ];
+    }
+    return blocks;
+  }
+
+  static void _snack(BuildContext context, String message) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
 }
 
-class _BalanceCard extends ConsumerWidget {
-  const _BalanceCard({required this.currency});
-
-  final String currency;
+class _DashboardSkeleton extends StatelessWidget {
+  const _DashboardSkeleton();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final summary = ref.watch(balanceSummaryProvider);
-    final locale = ref.watch(localeControllerProvider);
-    final text = Theme.of(context).textTheme;
-    final onAurora = text.bodyMedium!.copyWith(color: Colors.white.withValues(alpha: 0.85));
-
-    return NovaCard(
-      variant: NovaCardVariant.aurora,
-      padding: const EdgeInsets.all(NovaSpace.xl),
-      child: switch (summary) {
-        AsyncData(:final value) => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(context.l10n.totalBalance, style: onAurora),
-            const SizedBox(height: NovaSpace.s),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text(
-                MoneyFormat.format(value.totals.firstWhere((m) => m.currency == currency, orElse: () => Money.zero(currency)), locale),
-                style: NovaTypography.balance.copyWith(color: Colors.white),
-              ),
-            ),
-            for (final other in value.totals.where((m) => m.currency != currency)) Text(MoneyFormat.format(other, locale), style: onAurora),
-            const SizedBox(height: NovaSpace.s),
-            Text(context.l10n.walletsCount(value.walletCount), style: onAurora),
-          ],
-        ),
-        AsyncError(:final error) => Theme(
-          data: Theme.of(context).copyWith(
-            extensions: [context.nova.copyWith(textSecondary: Colors.white, error: Colors.white, textTertiary: Colors.white)],
+  Widget build(BuildContext context) {
+    return const Column(
+      children: [
+        NovaSkeleton(height: 140, radius: NovaRadius.lg),
+        SizedBox(height: NovaSpace.l),
+        NovaCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              NovaSkeleton(width: 120),
+              SizedBox(height: NovaSpace.m),
+              NovaSkeleton(height: 28),
+              SizedBox(height: NovaSpace.m),
+              NovaSkeleton(width: 200),
+            ],
           ),
-          child: NovaErrorState(error: error, compact: true, onRetry: () => ref.invalidate(balanceSummaryProvider)),
         ),
-        _ => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(context.l10n.totalBalance, style: onAurora),
-            const SizedBox(height: NovaSpace.m),
-            const Opacity(opacity: 0.5, child: NovaSkeleton(width: 220, height: 40)),
-            const SizedBox(height: NovaSpace.m),
-            const Opacity(opacity: 0.5, child: NovaSkeleton(width: 90)),
-          ],
+        SizedBox(height: NovaSpace.l),
+        NovaCard(
+          child: Column(
+            children: [
+              NovaSkeleton(height: 20),
+              SizedBox(height: NovaSpace.s),
+              NovaSkeleton(height: 20),
+              SizedBox(height: NovaSpace.s),
+              NovaSkeleton(height: 20),
+            ],
+          ),
         ),
-      },
+      ],
     );
   }
 }

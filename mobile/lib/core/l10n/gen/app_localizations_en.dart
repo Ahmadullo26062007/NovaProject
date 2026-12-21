@@ -295,4 +295,117 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get back => 'Back';
+
+  @override
+  String get monthSummaryTitle => 'This month';
+
+  @override
+  String get incomeLabel => 'Income';
+
+  @override
+  String get expenseLabel => 'Expenses';
+
+  @override
+  String get netLabel => 'Net';
+
+  @override
+  String expenseLessThanLastMonth(String percent) {
+    return '$percent less than this time last month';
+  }
+
+  @override
+  String expenseMoreThanLastMonth(String percent) {
+    return '$percent more than this time last month';
+  }
+
+  @override
+  String get expenseSameAsLastMonth => 'Same as last month';
+
+  @override
+  String get todayTasksTitle => 'Today\'s tasks';
+
+  @override
+  String tasksProgress(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String overdueTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count overdue', one: '1 overdue');
+    return '$_temp0';
+  }
+
+  @override
+  String get noTasksToday => 'Nothing planned for today. Rest or add a task.';
+
+  @override
+  String get openPlanner => 'Open planner';
+
+  @override
+  String get upcomingPaymentsTitle => 'Upcoming payments';
+
+  @override
+  String get noUpcomingPayments => 'No payments in the next 7 days.';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String get debtPayment => 'Debt';
+
+  @override
+  String get goalsTitle => 'Goals';
+
+  @override
+  String get noActiveGoals => 'No active goals yet. Add your first one.';
+
+  @override
+  String goalDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get insightsTitle => 'Insights';
+
+  @override
+  String get customizeDashboard => 'Customize dashboard';
+
+  @override
+  String get customizeHint => 'Drag to reorder; switch off what you don\'t need.';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get widgetBalance => 'Total balance';
+
+  @override
+  String get widgetMonthSummary => 'Month summary';
+
+  @override
+  String get widgetTodayTasks => 'Today\'s tasks';
+
+  @override
+  String get widgetUpcomingPayments => 'Upcoming payments';
+
+  @override
+  String get widgetGoals => 'Goals';
+
+  @override
+  String get widgetHabits => 'Habits';
+
+  @override
+  String get widgetInsights => 'Insights';
+
+  @override
+  String get nothingToShow => 'All blocks are switched off. Turn them on in settings.';
+
+  @override
+  String get taskUpdateFailed => 'Couldn\'t update the task';
 }

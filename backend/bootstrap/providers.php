@@ -2,6 +2,7 @@
 
 use App\Modules\Assistant\AssistantServiceProvider;
 use App\Modules\Billing\BillingServiceProvider;
+use App\Modules\Dashboard\DashboardServiceProvider;
 use App\Modules\Goals\GoalsServiceProvider;
 use App\Modules\Habits\HabitsServiceProvider;
 use App\Modules\Identity\IdentityServiceProvider;
@@ -22,6 +23,7 @@ return [
     MoneyServiceProvider::class,
     GoalsServiceProvider::class,
     PlannerServiceProvider::class,
+    DashboardServiceProvider::class,
     HabitsServiceProvider::class,
     MemoryServiceProvider::class,
     AssistantServiceProvider::class,

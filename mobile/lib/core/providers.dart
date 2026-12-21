@@ -64,3 +64,7 @@ class ThemeModeController extends Notifier<ThemeMode> {
     await ref.read(preferencesProvider).setThemeMode(mode);
   }
 }
+
+/// No automatic provider retries: ApiClient already retries transport failures with the
+/// same Idempotency-Key, and screens show an explicit "Try again" (errors appear at once).
+Duration? noProviderRetry(int retryCount, Object error) => null;

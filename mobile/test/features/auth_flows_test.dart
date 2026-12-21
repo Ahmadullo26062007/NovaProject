@@ -16,6 +16,7 @@ import 'package:nova/features/auth/presentation/reset_password_screen.dart';
 import 'package:nova/features/auth/presentation/verify_screen.dart';
 import 'package:nova/features/home/home_screen.dart';
 
+import '../helpers/dashboard_fixture.dart';
 import '../helpers/test_app.dart';
 
 typedef Reply = (int, Object);
@@ -66,20 +67,7 @@ Reply fail(int status, String code, String message, [Map<String, Object?> extra 
   },
 );
 
-final _wallets = {
-  'GET /wallets': (_) => (
-    200,
-    {
-      'success': true,
-      'data': <Object>[],
-      'meta': {
-        'totals': [
-          {'currency': 'UZS', 'total': '0.00'},
-        ],
-      },
-    },
-  ),
-};
+final _wallets = {'GET /dashboard': (_) => ok(dashboardJson())};
 
 Future<(FakeBackend, InMemoryTokenStorage)> pumpApp(
   WidgetTester tester,
@@ -94,6 +82,7 @@ Future<(FakeBackend, InMemoryTokenStorage)> pumpApp(
   final tokens = InMemoryTokenStorage();
   await tester.pumpWidget(
     ProviderScope(
+      retry: noProviderRetry,
       overrides: [
         ...await testOverrides(tokens: tokens, prefs: {'nova.locale': 'uz', 'nova.onboarded': onboarded}),
         apiClientProvider.overrideWith(
