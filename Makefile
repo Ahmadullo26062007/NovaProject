@@ -40,6 +40,9 @@ backend-test: ## Run backend test suite (PostgreSQL nova_test)
 backend-lint: ## Check code style (Pint)
 	cd $(BACKEND) && ./vendor/bin/pint --test
 
+backend-stan: ## Static analysis (Larastan level 6)
+	cd $(BACKEND) && ./vendor/bin/phpstan analyse --memory-limit=1G
+
 backend-fix: ## Fix code style (Pint)
 	cd $(BACKEND) && ./vendor/bin/pint
 
@@ -58,6 +61,6 @@ mobile-analyze: ## Static analysis
 
 # --- All ------------------------------------------------------------------
 test: backend-test mobile-test ## Run all tests
-check: backend-lint mobile-analyze test ## Lint + analyze + test
+check: backend-lint backend-stan mobile-analyze test ## Lint + analyze + test
 
-.PHONY: help up down ps db-shell backend-setup backend-serve backend-queue backend-test backend-lint backend-fix mobile-setup mobile-run mobile-test mobile-analyze test check
+.PHONY: help up down ps db-shell backend-setup backend-serve backend-queue backend-test backend-lint backend-stan backend-fix mobile-setup mobile-run mobile-test mobile-analyze test check

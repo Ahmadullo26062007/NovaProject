@@ -13,10 +13,10 @@
 | `Authorization: Bearer <token>` | himoyalangan endpointlar | Sanctum personal access token |
 | `Accept: application/json` | ha | |
 | `Accept-Language: uz \| ru \| en` | yo‘q | Xato xabarlari tili (default: foydalanuvchi `locale`i, keyin `uz`) |
-| `Idempotency-Key: <uuid>` | POST'da **tavsiya**, offline sync'da **majburiy** | Bir xil kalit + bir xil body → saqlangan javob qaytadi (24 soat) |
+| `Idempotency-Key: <uuid>` | POST/PATCH/DELETE'da **tavsiya**, offline sync'da **majburiy** | 8–100 belgi `[A-Za-z0-9_-:.]`. Foydalanuvchi bo‘yicha. Bir xil kalit + bir xil so‘rov → saqlangan javob baytma-bayt qaytadi, `Idempotent-Replayed: true` (24 soat). Faqat **2xx** javoblar saqlanadi — 422 dan keyin tuzatilgan so‘rovni shu kalit bilan qayta yuborish mumkin |
 | `X-Device-Id: <uuid>` | mobil | Qurilma identifikatori |
 | `X-Client-Version: 1.0.0+12` | mobil | Majburiy yangilanish tekshiruvi |
-| `X-Request-Id` | yo‘q | Bo‘lmasa server yaratadi, javobda qaytaradi |
+| `X-Request-Id` | yo‘q | UUID bo‘lsa qabul qilinadi, aks holda server UUID v7 yaratadi; javob headerida va `meta.request_id` da qaytadi |
 
 ### 1.2. Javob formati (yagona)
 
@@ -63,13 +63,17 @@
 | 403 | `FORBIDDEN` | Ruxsat yo‘q (policy) |
 | 403 | `PLAN_LIMIT_REACHED` | Tarif limiti (`error.details.limit`, `error.details.upgrade_to`) |
 | 404 | `NOT_FOUND` | Topilmadi **yoki boshqa foydalanuvchiniki** (mavjudligi oshkor qilinmaydi) |
+| 405 | `METHOD_NOT_ALLOWED` | Manzil mavjud, lekin HTTP metod noto‘g‘ri |
 | 409 | `CONFLICT` | Revision mos emas (`error.details.server_record`) |
 | 409 | `IDEMPOTENCY_KEY_REUSED` | Kalit boshqa body bilan qayta ishlatildi |
+| 409 | `IDEMPOTENCY_KEY_IN_PROGRESS` | Shu kalitli so‘rov hali bajarilmoqda (parallel retry) |
 | 410 | `ACTION_EXPIRED` | AI pending action muddati o‘tgan |
+| 413 | `PAYLOAD_TOO_LARGE` | So‘rov hajmi juda katta |
 | 422 | `VALIDATION_FAILED` | Validatsiya |
 | 426 | `UPGRADE_REQUIRED` | Klient versiyasi juda eski |
 | 429 | `TOO_MANY_REQUESTS` | Rate limit (`Retry-After` header) |
 | 500 | `SERVER_ERROR` | Ichki xato (tafsilot faqat log'da) |
+| 501 | `NOT_IMPLEMENTED` | Imkoniyat hali ulanmagan (masalan to‘lov) |
 | 503 | `SERVICE_UNAVAILABLE` | Texnik ishlar / AI provider ishlamayapti |
 
 ### 1.4. Ma'lumot turlari
@@ -108,7 +112,7 @@ Belgilar: 🔓 public · 🔒 auth · ⭐ tarif bilan cheklangan
 
 | Metod | Yo‘l | | Izoh |
 |---|---|---|---|
-| GET | `/health` | 🔓 | `{status, version, checks:{db,redis,queue}}` — monitoring uchun |
+| GET | `/health` | 🔓 | 200: `{status:"ok", version, time, checks:{database,redis,queue:{ok,latency_ms}}}`; nosozlikda 503 `SERVICE_UNAVAILABLE`, ma'lumot `error.details` da. 60/daqiqa IP bo‘yicha |
 
 ### 2.2. Auth
 

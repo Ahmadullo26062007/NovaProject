@@ -453,8 +453,8 @@ Kelajakda: `payments` (provider tranzaksiyalari, webhook idempotency).
 | created_at | timestamptz | **IX** `(user_id, created_at DESC)`, `(subject_type, subject_id)` |
 
 #### `idempotency_keys`
-`user_id, key varchar(100), request_hash char(64), status_code smallint, response jsonb,
-created_at, expires_at` · **PK** `(user_id, key)` · 24 soat saqlanadi.
+`user_id, key varchar(100), request_hash char(64), status_code smallint, response text, created_at, expires_at`
+· **PK** `(user_id, key)` · 24 soat saqlanadi. `response` — `text` (jsonb emas: replay baytma-bayt bir xil bo‘lishi uchun).
 
 #### `data_exports`
 `id, user_id, status (queued|processing|ready|failed|expired), file_path, expires_at, timestamps`.

@@ -24,6 +24,12 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U nova -d nova_test"
           --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:7.4-alpine
+        ports: ["6380:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -32,7 +38,8 @@ jobs:
           extensions: pdo_pgsql, mbstring, bcmath, intl
           coverage: none
       - run: composer install --no-interaction --prefer-dist --no-progress
-      - run: cp .env.example .env && php artisan key:generate
+      - run: cp .env.example .env && sed -i 's/^REDIS_PASSWORD=.*/REDIS_PASSWORD=null/' .env && php artisan key:generate
       - run: ./vendor/bin/pint --test
+      - run: ./vendor/bin/phpstan analyse --memory-limit=1G --no-progress
       - run: composer audit
       - run: php artisan test
