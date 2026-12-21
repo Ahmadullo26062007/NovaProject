@@ -52,9 +52,9 @@ enum ReminderOption {
   };
 }
 
-Future<void> showTaskForm(BuildContext context, {Task? existing, DateTime? initialDate}) => showFormSheet<void>(
+Future<void> showTaskForm(BuildContext context, {Task? existing, DateTime? initialDate, String? goalId}) => showFormSheet<void>(
   context,
-  builder: (_) => TaskForm(existing: existing, initialDate: initialDate),
+  builder: (_) => TaskForm(existing: existing, initialDate: initialDate, goalId: goalId),
 );
 
 /// "Only this one / the whole series" — null when dismissed.
@@ -74,10 +74,13 @@ Future<EditScope?> askScope(BuildContext context, String message) {
 }
 
 class TaskForm extends ConsumerStatefulWidget {
-  const TaskForm({super.key, this.existing, this.initialDate});
+  const TaskForm({super.key, this.existing, this.initialDate, this.goalId});
 
   final Task? existing;
   final DateTime? initialDate;
+
+  /// Preselected goal for a new task (from a goal's page).
+  final String? goalId;
 
   @override
   ConsumerState<TaskForm> createState() => _TaskFormState();
@@ -94,7 +97,7 @@ class _TaskFormState extends ConsumerState<TaskForm> {
     null => null,
   };
   late Repeat _repeat = Repeat.parse(widget.existing?.recurrenceRule);
-  late String? _goalId = widget.existing?.goalId;
+  late String? _goalId = widget.existing?.goalId ?? widget.goalId;
   ReminderOption _reminder = ReminderOption.none;
 
   /// Scheduled reminders of the task being edited.

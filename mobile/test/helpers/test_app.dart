@@ -1,3 +1,5 @@
+import 'package:go_router/go_router.dart';
+
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -58,6 +60,27 @@ Widget themed(
         GlobalCupertinoLocalizations.delegate,
       ],
       home: Scaffold(body: child),
+    ),
+  );
+}
+
+/// Like [themed], but with a real GoRouter so screens can navigate (context.go / push).
+Widget themedRouter(GoRouter router, {List<Override> overrides = const [], Locale locale = NovaLocales.uz}) {
+  return ProviderScope(
+    retry: noProviderRetry,
+    overrides: overrides,
+    child: MaterialApp.router(
+      debugShowCheckedModeBanner: false,
+      theme: NovaTheme.light(),
+      locale: locale,
+      supportedLocales: NovaLocales.all,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      routerConfig: router,
     ),
   );
 }

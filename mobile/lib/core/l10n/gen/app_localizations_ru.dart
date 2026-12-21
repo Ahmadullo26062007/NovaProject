@@ -834,4 +834,163 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get goalsTabActive => 'Активные';
+
+  @override
+  String get goalsTabCompleted => 'Завершённые';
+
+  @override
+  String get goalsTabArchived => 'Архив';
+
+  @override
+  String get newGoal => 'Новая цель';
+
+  @override
+  String get editGoal => 'Редактировать цель';
+
+  @override
+  String get goalTitleLabel => 'Название цели';
+
+  @override
+  String get goalTypeLabel => 'Тип';
+
+  @override
+  String get goalTypeFinancial => 'Финансовая';
+
+  @override
+  String get goalTypeHabit => 'Привычка';
+
+  @override
+  String get goalTypeLearning => 'Обучение';
+
+  @override
+  String get goalTypeGeneral => 'Общая';
+
+  @override
+  String get progressModeLabel => 'Как измерять прогресс?';
+
+  @override
+  String get modeAmount => 'Сумма';
+
+  @override
+  String get modeMilestones => 'Этапы';
+
+  @override
+  String get modeManual => 'Вручную';
+
+  @override
+  String get targetAmountLabel => 'Целевая сумма';
+
+  @override
+  String get savingsWalletLabel => 'Кошелёк накоплений';
+
+  @override
+  String get savingsWalletHint => '«Пополнить» переводит деньги в этот кошелёк';
+
+  @override
+  String get targetDateLabel => 'Срок';
+
+  @override
+  String get colorLabel => 'Цвет';
+
+  @override
+  String get noGoalsTitle => 'Целей пока нет';
+
+  @override
+  String get noGoalsBody => 'Поставьте большую цель — NOVA разобьёт её на этапы и проследит за темпом.';
+
+  @override
+  String get noGoalsInTab => 'Здесь пока пусто';
+
+  @override
+  String get paceOnTrack => 'По плану';
+
+  @override
+  String get paceBehind => 'Отстаёт';
+
+  @override
+  String get paceOverdue => 'Срок прошёл';
+
+  @override
+  String get targetReached => 'Цель достигнута!';
+
+  @override
+  String get contribute => 'Пополнить';
+
+  @override
+  String get contributeTitle => 'Пополнить цель';
+
+  @override
+  String get contributeNeedsWallet => 'Чтобы пополнять цель, привяжите кошелёк накоплений';
+
+  @override
+  String get noSourceWallets => 'Нет других кошельков в этой валюте';
+
+  @override
+  String get milestonesTitle => 'Этапы';
+
+  @override
+  String get addMilestone => 'Добавить этап';
+
+  @override
+  String get milestoneHint => 'Новый этап';
+
+  @override
+  String get noMilestones => 'Разбейте цель на небольшие шаги';
+
+  @override
+  String get linkedTasksTitle => 'Задачи';
+
+  @override
+  String get noTasksForGoal => 'К этой цели не привязано задач';
+
+  @override
+  String get markCompleted => 'Отметить завершённой';
+
+  @override
+  String get reactivate => 'Сделать активной';
+
+  @override
+  String get confirmDeleteGoal => 'Цель будет удалена. Связанные задачи и операции останутся, но будут отвязаны.';
+
+  @override
+  String get goalCompletedNote => 'Поздравляем! Цель завершена.';
+
+  @override
+  String get moreActions => 'Ещё';
+
+  @override
+  String manualProgressLabel(int percent) {
+    return 'Выполнено: $percent%';
+  }
+
+  @override
+  String requiredPerMonth(String amount) {
+    return 'Нужно $amount в месяц';
+  }
+
+  @override
+  String contributed(String amount) {
+    return 'Добавлено $amount';
+  }
+
+  @override
+  String amountOfTarget(String current, String target) {
+    return '$current / $target';
+  }
+
+  @override
+  String daysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Осталось $count дней',
+      few: 'Осталось $count дня',
+      one: 'Остался $count день',
+      zero: 'Срок сегодня',
+    );
+    return '$_temp0';
+  }
 }

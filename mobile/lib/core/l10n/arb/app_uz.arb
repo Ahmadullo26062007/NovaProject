@@ -412,5 +412,90 @@
         "type": "int"
       }
     }
+  },
+  "goalsTabActive": "Faol",
+  "goalsTabCompleted": "Yakunlangan",
+  "goalsTabArchived": "Arxiv",
+  "newGoal": "Yangi maqsad",
+  "editGoal": "Maqsadni tahrirlash",
+  "goalTitleLabel": "Maqsad nomi",
+  "goalTypeLabel": "Turi",
+  "goalTypeFinancial": "Moliyaviy",
+  "goalTypeHabit": "Odat",
+  "goalTypeLearning": "O‘qish",
+  "goalTypeGeneral": "Umumiy",
+  "progressModeLabel": "Progress qanday o‘lchanadi?",
+  "modeAmount": "Summa",
+  "modeMilestones": "Bosqichlar",
+  "modeManual": "Qo‘lda",
+  "targetAmountLabel": "Maqsad summasi",
+  "savingsWalletLabel": "Jamg‘arma hamyoni",
+  "savingsWalletHint": "«Pul qo‘shish» shu hamyonga o‘tkazma qiladi",
+  "targetDateLabel": "Muddat",
+  "colorLabel": "Rang",
+  "noGoalsTitle": "Hali maqsad yo‘q",
+  "noGoalsBody": "Katta maqsad qo‘ying — NOVA uni bosqichlarga bo‘lib, sur'atingizni kuzatadi.",
+  "noGoalsInTab": "Bu yerda hozircha hech narsa yo‘q",
+  "paceOnTrack": "Rejada",
+  "paceBehind": "Ortda qolmoqda",
+  "paceOverdue": "Muddati o‘tgan",
+  "targetReached": "Maqsadga yetildi!",
+  "contribute": "Pul qo‘shish",
+  "contributeTitle": "Maqsadga pul qo‘shish",
+  "contributeNeedsWallet": "Pul qo‘shish uchun maqsadga jamg‘arma hamyonini biriktiring",
+  "noSourceWallets": "Shu valyutadagi boshqa hamyon yo‘q",
+  "milestonesTitle": "Bosqichlar",
+  "addMilestone": "Bosqich qo‘shish",
+  "milestoneHint": "Yangi bosqich",
+  "noMilestones": "Maqsadni kichik qadamlarga bo‘ling",
+  "linkedTasksTitle": "Vazifalar",
+  "noTasksForGoal": "Bu maqsadga bog‘langan vazifa yo‘q",
+  "markCompleted": "Yakunlandi deb belgilash",
+  "reactivate": "Qayta faollashtirish",
+  "confirmDeleteGoal": "Maqsad o‘chiriladi. Bog‘langan vazifa va amallar saqlanib qoladi, faqat maqsaddan ajratiladi.",
+  "goalCompletedNote": "Tabriklaymiz! Maqsad yakunlandi.",
+  "moreActions": "Boshqa amallar",
+  "manualProgressLabel": "Bajarilganlik: {percent}%",
+  "@manualProgressLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "requiredPerMonth": "Oyiga {amount} kerak",
+  "@requiredPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "contributed": "{amount} qo‘shildi",
+  "@contributed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "amountOfTarget": "{current} / {target}",
+  "@amountOfTarget": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "daysLeft": "{count, plural, =0{Bugun muddat} other{{count} kun qoldi}}",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

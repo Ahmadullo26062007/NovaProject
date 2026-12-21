@@ -1610,6 +1610,288 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'{count, plural, =0{Vazifa yo‘q} other{{count} ta vazifa}}'**
   String tasksCount(int count);
+
+  /// No description provided for @goalsTabActive.
+  ///
+  /// In uz, this message translates to:
+  /// **'Faol'**
+  String get goalsTabActive;
+
+  /// No description provided for @goalsTabCompleted.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yakunlangan'**
+  String get goalsTabCompleted;
+
+  /// No description provided for @goalsTabArchived.
+  ///
+  /// In uz, this message translates to:
+  /// **'Arxiv'**
+  String get goalsTabArchived;
+
+  /// No description provided for @newGoal.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi maqsad'**
+  String get newGoal;
+
+  /// No description provided for @editGoal.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maqsadni tahrirlash'**
+  String get editGoal;
+
+  /// No description provided for @goalTitleLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maqsad nomi'**
+  String get goalTitleLabel;
+
+  /// No description provided for @goalTypeLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Turi'**
+  String get goalTypeLabel;
+
+  /// No description provided for @goalTypeFinancial.
+  ///
+  /// In uz, this message translates to:
+  /// **'Moliyaviy'**
+  String get goalTypeFinancial;
+
+  /// No description provided for @goalTypeHabit.
+  ///
+  /// In uz, this message translates to:
+  /// **'Odat'**
+  String get goalTypeHabit;
+
+  /// No description provided for @goalTypeLearning.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘qish'**
+  String get goalTypeLearning;
+
+  /// No description provided for @goalTypeGeneral.
+  ///
+  /// In uz, this message translates to:
+  /// **'Umumiy'**
+  String get goalTypeGeneral;
+
+  /// No description provided for @progressModeLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Progress qanday o‘lchanadi?'**
+  String get progressModeLabel;
+
+  /// No description provided for @modeAmount.
+  ///
+  /// In uz, this message translates to:
+  /// **'Summa'**
+  String get modeAmount;
+
+  /// No description provided for @modeMilestones.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bosqichlar'**
+  String get modeMilestones;
+
+  /// No description provided for @modeManual.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qo‘lda'**
+  String get modeManual;
+
+  /// No description provided for @targetAmountLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maqsad summasi'**
+  String get targetAmountLabel;
+
+  /// No description provided for @savingsWalletLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Jamg‘arma hamyoni'**
+  String get savingsWalletLabel;
+
+  /// No description provided for @savingsWalletHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'«Pul qo‘shish» shu hamyonga o‘tkazma qiladi'**
+  String get savingsWalletHint;
+
+  /// No description provided for @targetDateLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Muddat'**
+  String get targetDateLabel;
+
+  /// No description provided for @colorLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rang'**
+  String get colorLabel;
+
+  /// No description provided for @noGoalsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali maqsad yo‘q'**
+  String get noGoalsTitle;
+
+  /// No description provided for @noGoalsBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Katta maqsad qo‘ying — NOVA uni bosqichlarga bo‘lib, sur\'atingizni kuzatadi.'**
+  String get noGoalsBody;
+
+  /// No description provided for @noGoalsInTab.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu yerda hozircha hech narsa yo‘q'**
+  String get noGoalsInTab;
+
+  /// No description provided for @paceOnTrack.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rejada'**
+  String get paceOnTrack;
+
+  /// No description provided for @paceBehind.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ortda qolmoqda'**
+  String get paceBehind;
+
+  /// No description provided for @paceOverdue.
+  ///
+  /// In uz, this message translates to:
+  /// **'Muddati o‘tgan'**
+  String get paceOverdue;
+
+  /// No description provided for @targetReached.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maqsadga yetildi!'**
+  String get targetReached;
+
+  /// No description provided for @contribute.
+  ///
+  /// In uz, this message translates to:
+  /// **'Pul qo‘shish'**
+  String get contribute;
+
+  /// No description provided for @contributeTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maqsadga pul qo‘shish'**
+  String get contributeTitle;
+
+  /// No description provided for @contributeNeedsWallet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Pul qo‘shish uchun maqsadga jamg‘arma hamyonini biriktiring'**
+  String get contributeNeedsWallet;
+
+  /// No description provided for @noSourceWallets.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shu valyutadagi boshqa hamyon yo‘q'**
+  String get noSourceWallets;
+
+  /// No description provided for @milestonesTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bosqichlar'**
+  String get milestonesTitle;
+
+  /// No description provided for @addMilestone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bosqich qo‘shish'**
+  String get addMilestone;
+
+  /// No description provided for @milestoneHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi bosqich'**
+  String get milestoneHint;
+
+  /// No description provided for @noMilestones.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maqsadni kichik qadamlarga bo‘ling'**
+  String get noMilestones;
+
+  /// No description provided for @linkedTasksTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifalar'**
+  String get linkedTasksTitle;
+
+  /// No description provided for @noTasksForGoal.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu maqsadga bog‘langan vazifa yo‘q'**
+  String get noTasksForGoal;
+
+  /// No description provided for @markCompleted.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yakunlandi deb belgilash'**
+  String get markCompleted;
+
+  /// No description provided for @reactivate.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qayta faollashtirish'**
+  String get reactivate;
+
+  /// No description provided for @confirmDeleteGoal.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maqsad o‘chiriladi. Bog‘langan vazifa va amallar saqlanib qoladi, faqat maqsaddan ajratiladi.'**
+  String get confirmDeleteGoal;
+
+  /// No description provided for @goalCompletedNote.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tabriklaymiz! Maqsad yakunlandi.'**
+  String get goalCompletedNote;
+
+  /// No description provided for @moreActions.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshqa amallar'**
+  String get moreActions;
+
+  /// No description provided for @manualProgressLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bajarilganlik: {percent}%'**
+  String manualProgressLabel(int percent);
+
+  /// No description provided for @requiredPerMonth.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oyiga {amount} kerak'**
+  String requiredPerMonth(String amount);
+
+  /// No description provided for @contributed.
+  ///
+  /// In uz, this message translates to:
+  /// **'{amount} qo‘shildi'**
+  String contributed(String amount);
+
+  /// No description provided for @amountOfTarget.
+  ///
+  /// In uz, this message translates to:
+  /// **'{current} / {target}'**
+  String amountOfTarget(String current, String target);
+
+  /// No description provided for @daysLeft.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count, plural, =0{Bugun muddat} other{{count} kun qoldi}}'**
+  String daysLeft(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

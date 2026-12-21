@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/l10n/l10n.dart';
 import '../../core/theme/nova_colors.dart';
 import '../../core/theme/nova_tokens.dart';
+import '../goals/presentation/goal_form.dart';
 import '../money/presentation/transaction_form.dart';
 import '../planner/presentation/task_form.dart';
 
@@ -13,7 +14,7 @@ Future<void> showQuickAddSheet(BuildContext context) {
   final entries = <(IconData, String, VoidCallback?)>[
     (Icons.swap_vert_rounded, l10n.quickAddTransaction, () => showTransactionForm(context)),
     (Icons.check_circle_outline_rounded, l10n.quickAddTask, () => showTaskForm(context)),
-    (Icons.flag_outlined, l10n.quickAddGoal, null),
+    (Icons.flag_outlined, l10n.quickAddGoal, () => showGoalForm(context)),
     (Icons.auto_awesome_rounded, l10n.aiAssistant, null),
   ];
 

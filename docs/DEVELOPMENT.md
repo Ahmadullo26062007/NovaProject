@@ -209,6 +209,16 @@ mobile/lib/
 - Oy to‘rida hafta boshi lokaldan (`MaterialLocalizations.firstDayOfWeekIndex`) olinadi.
 - Umumiy yordamchilar: `core/widgets/nova_sheets.dart` (confirmDialog, showFormSheet, FormSheetBody, showSnack), `core/utils/date_time.dart` (`isoWithOffset`); testlarda `test/helpers/fake_backend.dart`.
 
+### 4.1.6. Bosqich 13 — Flutter Goals
+
+- `features/goals`: `data/` (modellar, `GoalsRepository`, provider'lar), `goals_screen.dart` (Faol | Yakunlangan | Arxiv), `goal_detail_screen.dart` (`/goals/:id`), `presentation/` (forma, pul qo‘shish, kartalar).
+- Forma: nom, tur (moliyaviy/odat/o‘qish/umumiy), progress rejimi — `amount` (maqsad summasi, valyuta, ixtiyoriy jamg‘arma hamyoni), `milestones`, `manual` (0–100). Tur tanlansa rejim taklif qilinadi (moliyaviy → summa), foydalanuvchi o‘zi tanlasa — o‘zgarmaydi. Faqat tanlangan rejim maydonlari yuboriladi.
+- Batafsil: progress halqasi, sur'at (`Rejada / Ortda qolmoqda / Muddati o‘tgan`), "oyiga N kerak", bosqichlar (qo‘shish, belgilash, o‘chirish, sudrab tartiblash → `PUT …/milestones/reorder`), bog‘langan vazifalar (belgilash, shu maqsadga yangi vazifa).
+- "Pul qo‘shish" → `POST /goals/{id}/contribute`: manba — shu valyutadagi boshqa hamyon; `id` sheet ochilganda bir marta yaratiladi. Jamg‘arma hamyoni yo‘q bo‘lsa — tushuntirish.
+- Menyu: yakunlash, arxivlash, qayta faollashtirish (`PLAN_LIMIT_REACHED` bo‘lsa server xabari ko‘rsatiladi), o‘chirish (vazifa/amallar faqat ajratiladi).
+- Dashboard'dagi har bir maqsad o‘z sahifasini ochadi; "+" menyusida "Maqsad". Planner yozuvlari maqsad sahifalarini ham yangilaydi.
+- Testlarda router kerak bo‘lsa — `themedRouter(GoRouter)` (`test/helpers/test_app.dart`).
+
 ### 4.2. Paketlar
 
 | Paket | Maqsad |

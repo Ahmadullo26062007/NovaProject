@@ -814,4 +814,156 @@ class AppLocalizationsUz extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ta vazifa', zero: 'Vazifa yo‘q');
     return '$_temp0';
   }
+
+  @override
+  String get goalsTabActive => 'Faol';
+
+  @override
+  String get goalsTabCompleted => 'Yakunlangan';
+
+  @override
+  String get goalsTabArchived => 'Arxiv';
+
+  @override
+  String get newGoal => 'Yangi maqsad';
+
+  @override
+  String get editGoal => 'Maqsadni tahrirlash';
+
+  @override
+  String get goalTitleLabel => 'Maqsad nomi';
+
+  @override
+  String get goalTypeLabel => 'Turi';
+
+  @override
+  String get goalTypeFinancial => 'Moliyaviy';
+
+  @override
+  String get goalTypeHabit => 'Odat';
+
+  @override
+  String get goalTypeLearning => 'O‘qish';
+
+  @override
+  String get goalTypeGeneral => 'Umumiy';
+
+  @override
+  String get progressModeLabel => 'Progress qanday o‘lchanadi?';
+
+  @override
+  String get modeAmount => 'Summa';
+
+  @override
+  String get modeMilestones => 'Bosqichlar';
+
+  @override
+  String get modeManual => 'Qo‘lda';
+
+  @override
+  String get targetAmountLabel => 'Maqsad summasi';
+
+  @override
+  String get savingsWalletLabel => 'Jamg‘arma hamyoni';
+
+  @override
+  String get savingsWalletHint => '«Pul qo‘shish» shu hamyonga o‘tkazma qiladi';
+
+  @override
+  String get targetDateLabel => 'Muddat';
+
+  @override
+  String get colorLabel => 'Rang';
+
+  @override
+  String get noGoalsTitle => 'Hali maqsad yo‘q';
+
+  @override
+  String get noGoalsBody => 'Katta maqsad qo‘ying — NOVA uni bosqichlarga bo‘lib, sur\'atingizni kuzatadi.';
+
+  @override
+  String get noGoalsInTab => 'Bu yerda hozircha hech narsa yo‘q';
+
+  @override
+  String get paceOnTrack => 'Rejada';
+
+  @override
+  String get paceBehind => 'Ortda qolmoqda';
+
+  @override
+  String get paceOverdue => 'Muddati o‘tgan';
+
+  @override
+  String get targetReached => 'Maqsadga yetildi!';
+
+  @override
+  String get contribute => 'Pul qo‘shish';
+
+  @override
+  String get contributeTitle => 'Maqsadga pul qo‘shish';
+
+  @override
+  String get contributeNeedsWallet => 'Pul qo‘shish uchun maqsadga jamg‘arma hamyonini biriktiring';
+
+  @override
+  String get noSourceWallets => 'Shu valyutadagi boshqa hamyon yo‘q';
+
+  @override
+  String get milestonesTitle => 'Bosqichlar';
+
+  @override
+  String get addMilestone => 'Bosqich qo‘shish';
+
+  @override
+  String get milestoneHint => 'Yangi bosqich';
+
+  @override
+  String get noMilestones => 'Maqsadni kichik qadamlarga bo‘ling';
+
+  @override
+  String get linkedTasksTitle => 'Vazifalar';
+
+  @override
+  String get noTasksForGoal => 'Bu maqsadga bog‘langan vazifa yo‘q';
+
+  @override
+  String get markCompleted => 'Yakunlandi deb belgilash';
+
+  @override
+  String get reactivate => 'Qayta faollashtirish';
+
+  @override
+  String get confirmDeleteGoal => 'Maqsad o‘chiriladi. Bog‘langan vazifa va amallar saqlanib qoladi, faqat maqsaddan ajratiladi.';
+
+  @override
+  String get goalCompletedNote => 'Tabriklaymiz! Maqsad yakunlandi.';
+
+  @override
+  String get moreActions => 'Boshqa amallar';
+
+  @override
+  String manualProgressLabel(int percent) {
+    return 'Bajarilganlik: $percent%';
+  }
+
+  @override
+  String requiredPerMonth(String amount) {
+    return 'Oyiga $amount kerak';
+  }
+
+  @override
+  String contributed(String amount) {
+    return '$amount qo‘shildi';
+  }
+
+  @override
+  String amountOfTarget(String current, String target) {
+    return '$current / $target';
+  }
+
+  @override
+  String daysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count kun qoldi', zero: 'Bugun muddat');
+    return '$_temp0';
+  }
 }

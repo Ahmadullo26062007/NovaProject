@@ -311,44 +311,47 @@ class GoalsCard extends ConsumerWidget {
             _Muted(l10n.noActiveGoals)
           else
             for (final g in goals)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: NovaSpace.s),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(g.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.bodyLarge),
-                        ),
-                        Text('${g.percent}%', style: NovaTypography.amount(text.labelLarge!)),
-                      ],
-                    ),
-                    const SizedBox(height: NovaSpace.xs),
-                    Semantics(
-                      value: '${g.percent}%',
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(NovaRadius.full),
-                        child: LinearProgressIndicator(
-                          value: g.percent / 100,
-                          minHeight: 6,
-                          backgroundColor: c.border,
-                          color: NovaBrand.violet,
-                        ),
+              InkWell(
+                onTap: () => context.go(Routes.goal(g.id)),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: NovaSpace.s),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(g.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.bodyLarge),
+                          ),
+                          Text('${g.percent}%', style: NovaTypography.amount(text.labelLarge!)),
+                        ],
                       ),
-                    ),
-                    if (g.current != null && g.target != null || g.targetDate != null) ...[
                       const SizedBox(height: NovaSpace.xs),
-                      Text(
-                        [
-                          if (g.current != null && g.target != null)
-                            '${MoneyFormat.format(g.current!, locale)} / ${MoneyFormat.format(g.target!, locale)}',
-                          if (g.targetDate != null) l10n.goalDue(DateFormat.yMMMd(locale.toLanguageTag()).format(g.targetDate!)),
-                        ].join(' · '),
-                        style: text.bodySmall,
+                      Semantics(
+                        value: '${g.percent}%',
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(NovaRadius.full),
+                          child: LinearProgressIndicator(
+                            value: g.percent / 100,
+                            minHeight: 6,
+                            backgroundColor: c.border,
+                            color: NovaBrand.violet,
+                          ),
+                        ),
                       ),
+                      if (g.current != null && g.target != null || g.targetDate != null) ...[
+                        const SizedBox(height: NovaSpace.xs),
+                        Text(
+                          [
+                            if (g.current != null && g.target != null)
+                              '${MoneyFormat.format(g.current!, locale)} / ${MoneyFormat.format(g.target!, locale)}',
+                            if (g.targetDate != null) l10n.goalDue(DateFormat.yMMMd(locale.toLanguageTag()).format(g.targetDate!)),
+                          ].join(' · '),
+                          style: text.bodySmall,
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
         ],

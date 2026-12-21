@@ -10,6 +10,7 @@ abstract final class Routes {
   static const money = '/money';
   static const planner = '/planner';
   static const goals = '/goals';
+  static String goal(String id) => '$goals/$id';
   static const gallery = '/gallery';
 
   /// Reachable without signing in (splash is handled separately).

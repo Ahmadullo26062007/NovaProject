@@ -814,4 +814,156 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count tasks', one: '1 task', zero: 'No tasks');
     return '$_temp0';
   }
+
+  @override
+  String get goalsTabActive => 'Active';
+
+  @override
+  String get goalsTabCompleted => 'Completed';
+
+  @override
+  String get goalsTabArchived => 'Archived';
+
+  @override
+  String get newGoal => 'New goal';
+
+  @override
+  String get editGoal => 'Edit goal';
+
+  @override
+  String get goalTitleLabel => 'Goal name';
+
+  @override
+  String get goalTypeLabel => 'Type';
+
+  @override
+  String get goalTypeFinancial => 'Financial';
+
+  @override
+  String get goalTypeHabit => 'Habit';
+
+  @override
+  String get goalTypeLearning => 'Learning';
+
+  @override
+  String get goalTypeGeneral => 'General';
+
+  @override
+  String get progressModeLabel => 'How is progress measured?';
+
+  @override
+  String get modeAmount => 'Amount';
+
+  @override
+  String get modeMilestones => 'Milestones';
+
+  @override
+  String get modeManual => 'Manual';
+
+  @override
+  String get targetAmountLabel => 'Target amount';
+
+  @override
+  String get savingsWalletLabel => 'Savings wallet';
+
+  @override
+  String get savingsWalletHint => '“Add money” transfers into this wallet';
+
+  @override
+  String get targetDateLabel => 'Target date';
+
+  @override
+  String get colorLabel => 'Colour';
+
+  @override
+  String get noGoalsTitle => 'No goals yet';
+
+  @override
+  String get noGoalsBody => 'Set a big goal — NOVA breaks it into steps and tracks your pace.';
+
+  @override
+  String get noGoalsInTab => 'Nothing here yet';
+
+  @override
+  String get paceOnTrack => 'On track';
+
+  @override
+  String get paceBehind => 'Behind';
+
+  @override
+  String get paceOverdue => 'Overdue';
+
+  @override
+  String get targetReached => 'Target reached!';
+
+  @override
+  String get contribute => 'Add money';
+
+  @override
+  String get contributeTitle => 'Add money to the goal';
+
+  @override
+  String get contributeNeedsWallet => 'Link a savings wallet to add money';
+
+  @override
+  String get noSourceWallets => 'No other wallet in this currency';
+
+  @override
+  String get milestonesTitle => 'Milestones';
+
+  @override
+  String get addMilestone => 'Add milestone';
+
+  @override
+  String get milestoneHint => 'New milestone';
+
+  @override
+  String get noMilestones => 'Break the goal into small steps';
+
+  @override
+  String get linkedTasksTitle => 'Tasks';
+
+  @override
+  String get noTasksForGoal => 'No tasks linked to this goal';
+
+  @override
+  String get markCompleted => 'Mark as completed';
+
+  @override
+  String get reactivate => 'Reactivate';
+
+  @override
+  String get confirmDeleteGoal => 'The goal will be deleted. Linked tasks and transactions stay, just unlinked.';
+
+  @override
+  String get goalCompletedNote => 'Congratulations! Goal completed.';
+
+  @override
+  String get moreActions => 'More';
+
+  @override
+  String manualProgressLabel(int percent) {
+    return 'Done: $percent%';
+  }
+
+  @override
+  String requiredPerMonth(String amount) {
+    return '$amount needed per month';
+  }
+
+  @override
+  String contributed(String amount) {
+    return '$amount added';
+  }
+
+  @override
+  String amountOfTarget(String current, String target) {
+    return '$current / $target';
+  }
+
+  @override
+  String daysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count days left', one: '1 day left', zero: 'Due today');
+    return '$_temp0';
+  }
 }

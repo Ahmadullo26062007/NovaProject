@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../goals/data/goals_providers.dart';
 import '../../home/dashboard_controller.dart';
 import 'planner_models.dart';
 import 'planner_repository.dart';
@@ -85,5 +86,9 @@ void invalidatePlanner(WidgetRef ref) {
     ..invalidate(plannerDayProvider)
     ..invalidate(plannerWeekProvider)
     ..invalidate(plannerMonthProvider)
+    // Task counts and linked-task lists on goals change too.
+    ..invalidate(goalsProvider)
+    ..invalidate(goalProvider)
+    ..invalidate(goalTasksProvider)
     ..invalidate(dashboardProvider);
 }

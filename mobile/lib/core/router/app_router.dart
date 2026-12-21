@@ -13,6 +13,7 @@ import '../../features/auth/presentation/reset_password_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
 import '../../features/auth/presentation/verify_screen.dart';
 import '../../features/gallery/gallery_screen.dart';
+import '../../features/goals/goal_detail_screen.dart';
 import '../../features/goals/goals_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/money/money_screen.dart';
@@ -69,7 +70,18 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [GoRoute(path: Routes.planner, builder: (_, _) => const PlannerScreen())],
           ),
           StatefulShellBranch(
-            routes: [GoRoute(path: Routes.goals, builder: (_, _) => const GoalsScreen())],
+            routes: [
+              GoRoute(
+                path: Routes.goals,
+                builder: (_, _) => const GoalsScreen(),
+                routes: [
+                  GoRoute(
+                    path: ':id',
+                    builder: (_, s) => GoalDetailScreen(id: s.pathParameters['id']!),
+                  ),
+                ],
+              ),
+            ],
           ),
         ],
       ),
