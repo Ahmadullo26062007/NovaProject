@@ -380,6 +380,258 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'AI yordamchi'**
   String get aiAssistant;
+
+  /// No description provided for @onboardingMoneyTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Pulingiz nazoratda'**
+  String get onboardingMoneyTitle;
+
+  /// No description provided for @onboardingMoneyBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kirim, chiqim, qarzlar va byudjet — barchasi bir joyda, aniq hisob bilan.'**
+  String get onboardingMoneyBody;
+
+  /// No description provided for @onboardingPlanTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kuningizni rejalang'**
+  String get onboardingPlanTitle;
+
+  /// No description provided for @onboardingPlanBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifalar, takrorlanuvchi ishlar va eslatmalar sizni kerakli vaqtda ogohlantiradi.'**
+  String get onboardingPlanBody;
+
+  /// No description provided for @onboardingGoalsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maqsadlarga yeting'**
+  String get onboardingGoalsTitle;
+
+  /// No description provided for @onboardingGoalsBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Katta maqsadni bosqichlarga bo‘ling, AI yordamchi esa har qadamda maslahat beradi.'**
+  String get onboardingGoalsBody;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshlash'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingHaveAccount.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobim bor'**
+  String get onboardingHaveAccount;
+
+  /// No description provided for @next.
+  ///
+  /// In uz, this message translates to:
+  /// **'Keyingi'**
+  String get next;
+
+  /// No description provided for @skip.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘tkazib yuborish'**
+  String get skip;
+
+  /// No description provided for @forgotPasswordLink.
+  ///
+  /// In uz, this message translates to:
+  /// **'Parolni unutdingizmi?'**
+  String get forgotPasswordLink;
+
+  /// No description provided for @noAccountPrompt.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobingiz yo‘qmi?'**
+  String get noAccountPrompt;
+
+  /// No description provided for @registerLink.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ro‘yxatdan o‘tish'**
+  String get registerLink;
+
+  /// No description provided for @haveAccountPrompt.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobingiz bormi?'**
+  String get haveAccountPrompt;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisob yaratish'**
+  String get registerTitle;
+
+  /// No description provided for @registerSubtitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bir necha soniyada boshlang'**
+  String get registerSubtitle;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ismingiz'**
+  String get nameLabel;
+
+  /// No description provided for @passwordRulesHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kamida 8 belgi, harf va raqam'**
+  String get passwordRulesHint;
+
+  /// No description provided for @passwordTooWeak.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kamida 8 belgi: harf va raqam bo‘lsin'**
+  String get passwordTooWeak;
+
+  /// No description provided for @identifierInvalid.
+  ///
+  /// In uz, this message translates to:
+  /// **'To‘g‘ri email yoki +998 bilan telefon kiriting'**
+  String get identifierInvalid;
+
+  /// No description provided for @nameTooShort.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ism kamida 2 harf bo‘lsin'**
+  String get nameTooShort;
+
+  /// No description provided for @registerButton.
+  ///
+  /// In uz, this message translates to:
+  /// **'Davom etish'**
+  String get registerButton;
+
+  /// No description provided for @termsNote.
+  ///
+  /// In uz, this message translates to:
+  /// **'Davom etish orqali foydalanish shartlari va maxfiylik siyosatiga rozilik bildirasiz.'**
+  String get termsNote;
+
+  /// No description provided for @otpTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kodni kiriting'**
+  String get otpTitle;
+
+  /// No description provided for @otpSentEmail.
+  ///
+  /// In uz, this message translates to:
+  /// **'{target} manziliga 6 xonali kod yubordik'**
+  String otpSentEmail(String target);
+
+  /// No description provided for @otpSentSms.
+  ///
+  /// In uz, this message translates to:
+  /// **'{target} raqamiga SMS orqali 6 xonali kod yubordik'**
+  String otpSentSms(String target);
+
+  /// No description provided for @otpResendIn.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qayta yuborish: {seconds} s'**
+  String otpResendIn(int seconds);
+
+  /// No description provided for @otpResend.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kodni qayta yuborish'**
+  String get otpResend;
+
+  /// No description provided for @otpResent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi kod yuborildi'**
+  String get otpResent;
+
+  /// No description provided for @otpVerify.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tasdiqlash'**
+  String get otpVerify;
+
+  /// No description provided for @otpCodeLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tasdiqlash kodi'**
+  String get otpCodeLabel;
+
+  /// No description provided for @otpCodeInvalid.
+  ///
+  /// In uz, this message translates to:
+  /// **'6 xonali kodni kiriting'**
+  String get otpCodeInvalid;
+
+  /// No description provided for @otpWrongAccount.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshqa ma’lumot kiritish'**
+  String get otpWrongAccount;
+
+  /// No description provided for @forgotTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Parolni tiklash'**
+  String get forgotTitle;
+
+  /// No description provided for @forgotSubtitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Email yoki telefoningizni kiriting — tasdiqlash kodini yuboramiz.'**
+  String get forgotSubtitle;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kod yuborish'**
+  String get sendCode;
+
+  /// No description provided for @resetTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi parol'**
+  String get resetTitle;
+
+  /// No description provided for @resetSubtitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'{target} ga yuborilgan kodni va yangi parolni kiriting'**
+  String resetSubtitle(String target);
+
+  /// No description provided for @newPasswordLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi parol'**
+  String get newPasswordLabel;
+
+  /// No description provided for @resetButton.
+  ///
+  /// In uz, this message translates to:
+  /// **'Parolni saqlash'**
+  String get resetButton;
+
+  /// No description provided for @resetDone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Parol yangilandi. Endi yangi parol bilan kiring.'**
+  String get resetDone;
+
+  /// No description provided for @back.
+  ///
+  /// In uz, this message translates to:
+  /// **'Orqaga'**
+  String get back;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

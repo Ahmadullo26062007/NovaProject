@@ -161,4 +161,138 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiAssistant => 'AI assistant';
+
+  @override
+  String get onboardingMoneyTitle => 'Your money, under control';
+
+  @override
+  String get onboardingMoneyBody => 'Income, expenses, debts and budgets — all in one place, accounted for exactly.';
+
+  @override
+  String get onboardingPlanTitle => 'Plan your day';
+
+  @override
+  String get onboardingPlanBody => 'Tasks, recurring to-dos and reminders that reach you at the right time.';
+
+  @override
+  String get onboardingGoalsTitle => 'Reach your goals';
+
+  @override
+  String get onboardingGoalsBody => 'Break big goals into milestones — the AI assistant helps at every step.';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboardingHaveAccount => 'I have an account';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get forgotPasswordLink => 'Forgot password?';
+
+  @override
+  String get noAccountPrompt => 'No account yet?';
+
+  @override
+  String get registerLink => 'Sign up';
+
+  @override
+  String get haveAccountPrompt => 'Already have an account?';
+
+  @override
+  String get registerTitle => 'Create account';
+
+  @override
+  String get registerSubtitle => 'Get started in seconds';
+
+  @override
+  String get nameLabel => 'Your name';
+
+  @override
+  String get passwordRulesHint => 'At least 8 characters, letters and numbers';
+
+  @override
+  String get passwordTooWeak => 'At least 8 characters with letters and numbers';
+
+  @override
+  String get identifierInvalid => 'Enter a valid email or a phone number with +998';
+
+  @override
+  String get nameTooShort => 'Name must be at least 2 letters';
+
+  @override
+  String get registerButton => 'Continue';
+
+  @override
+  String get termsNote => 'By continuing you agree to the Terms of Use and Privacy Policy.';
+
+  @override
+  String get otpTitle => 'Enter the code';
+
+  @override
+  String otpSentEmail(String target) {
+    return 'We sent a 6-digit code to $target';
+  }
+
+  @override
+  String otpSentSms(String target) {
+    return 'We texted a 6-digit code to $target';
+  }
+
+  @override
+  String otpResendIn(int seconds) {
+    return 'Resend in ${seconds}s';
+  }
+
+  @override
+  String get otpResend => 'Resend code';
+
+  @override
+  String get otpResent => 'A new code has been sent';
+
+  @override
+  String get otpVerify => 'Verify';
+
+  @override
+  String get otpCodeLabel => 'Verification code';
+
+  @override
+  String get otpCodeInvalid => 'Enter the 6-digit code';
+
+  @override
+  String get otpWrongAccount => 'Use different details';
+
+  @override
+  String get forgotTitle => 'Reset password';
+
+  @override
+  String get forgotSubtitle => 'Enter your email or phone — we\'ll send you a verification code.';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String get resetTitle => 'New password';
+
+  @override
+  String resetSubtitle(String target) {
+    return 'Enter the code sent to $target and a new password';
+  }
+
+  @override
+  String get newPasswordLabel => 'New password';
+
+  @override
+  String get resetButton => 'Save password';
+
+  @override
+  String get resetDone => 'Password updated. Sign in with your new password.';
+
+  @override
+  String get back => 'Back';
 }

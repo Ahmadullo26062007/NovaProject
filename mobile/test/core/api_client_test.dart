@@ -110,6 +110,21 @@ void main() {
     expect(fired, 1);
   });
 
+  test('wrong password (INVALID_CREDENTIALS, also 401) does not end the session', () async {
+    var fired = 0;
+    final adapter = FakeAdapter([
+      (
+        401,
+        {
+          'success': false,
+          'error': {'code': 'INVALID_CREDENTIALS', 'message': 'x'},
+        },
+      ),
+    ]);
+    await expectLater(client(adapter, onUnauthorized: () => fired++).post('/auth/login'), throwsA(isA<ApiException>()));
+    expect(fired, 0);
+  });
+
   test('connection failures are retried with the SAME idempotency key', () async {
     final adapter = FakeAdapter([
       DioExceptionType.connectionError,

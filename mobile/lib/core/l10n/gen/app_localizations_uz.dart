@@ -161,4 +161,138 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get aiAssistant => 'AI yordamchi';
+
+  @override
+  String get onboardingMoneyTitle => 'Pulingiz nazoratda';
+
+  @override
+  String get onboardingMoneyBody => 'Kirim, chiqim, qarzlar va byudjet — barchasi bir joyda, aniq hisob bilan.';
+
+  @override
+  String get onboardingPlanTitle => 'Kuningizni rejalang';
+
+  @override
+  String get onboardingPlanBody => 'Vazifalar, takrorlanuvchi ishlar va eslatmalar sizni kerakli vaqtda ogohlantiradi.';
+
+  @override
+  String get onboardingGoalsTitle => 'Maqsadlarga yeting';
+
+  @override
+  String get onboardingGoalsBody => 'Katta maqsadni bosqichlarga bo‘ling, AI yordamchi esa har qadamda maslahat beradi.';
+
+  @override
+  String get onboardingStart => 'Boshlash';
+
+  @override
+  String get onboardingHaveAccount => 'Hisobim bor';
+
+  @override
+  String get next => 'Keyingi';
+
+  @override
+  String get skip => 'O‘tkazib yuborish';
+
+  @override
+  String get forgotPasswordLink => 'Parolni unutdingizmi?';
+
+  @override
+  String get noAccountPrompt => 'Hisobingiz yo‘qmi?';
+
+  @override
+  String get registerLink => 'Ro‘yxatdan o‘tish';
+
+  @override
+  String get haveAccountPrompt => 'Hisobingiz bormi?';
+
+  @override
+  String get registerTitle => 'Hisob yaratish';
+
+  @override
+  String get registerSubtitle => 'Bir necha soniyada boshlang';
+
+  @override
+  String get nameLabel => 'Ismingiz';
+
+  @override
+  String get passwordRulesHint => 'Kamida 8 belgi, harf va raqam';
+
+  @override
+  String get passwordTooWeak => 'Kamida 8 belgi: harf va raqam bo‘lsin';
+
+  @override
+  String get identifierInvalid => 'To‘g‘ri email yoki +998 bilan telefon kiriting';
+
+  @override
+  String get nameTooShort => 'Ism kamida 2 harf bo‘lsin';
+
+  @override
+  String get registerButton => 'Davom etish';
+
+  @override
+  String get termsNote => 'Davom etish orqali foydalanish shartlari va maxfiylik siyosatiga rozilik bildirasiz.';
+
+  @override
+  String get otpTitle => 'Kodni kiriting';
+
+  @override
+  String otpSentEmail(String target) {
+    return '$target manziliga 6 xonali kod yubordik';
+  }
+
+  @override
+  String otpSentSms(String target) {
+    return '$target raqamiga SMS orqali 6 xonali kod yubordik';
+  }
+
+  @override
+  String otpResendIn(int seconds) {
+    return 'Qayta yuborish: $seconds s';
+  }
+
+  @override
+  String get otpResend => 'Kodni qayta yuborish';
+
+  @override
+  String get otpResent => 'Yangi kod yuborildi';
+
+  @override
+  String get otpVerify => 'Tasdiqlash';
+
+  @override
+  String get otpCodeLabel => 'Tasdiqlash kodi';
+
+  @override
+  String get otpCodeInvalid => '6 xonali kodni kiriting';
+
+  @override
+  String get otpWrongAccount => 'Boshqa ma’lumot kiritish';
+
+  @override
+  String get forgotTitle => 'Parolni tiklash';
+
+  @override
+  String get forgotSubtitle => 'Email yoki telefoningizni kiriting — tasdiqlash kodini yuboramiz.';
+
+  @override
+  String get sendCode => 'Kod yuborish';
+
+  @override
+  String get resetTitle => 'Yangi parol';
+
+  @override
+  String resetSubtitle(String target) {
+    return '$target ga yuborilgan kodni va yangi parolni kiriting';
+  }
+
+  @override
+  String get newPasswordLabel => 'Yangi parol';
+
+  @override
+  String get resetButton => 'Parolni saqlash';
+
+  @override
+  String get resetDone => 'Parol yangilandi. Endi yangi parol bilan kiring.';
+
+  @override
+  String get back => 'Orqaga';
 }

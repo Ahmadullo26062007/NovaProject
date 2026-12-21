@@ -6,6 +6,7 @@ import '../../../core/network/api_client.dart';
 import '../../../core/providers.dart';
 import '../../../core/storage/preferences.dart';
 import '../../../core/storage/token_storage.dart';
+import 'otp_ticket.dart';
 import 'user.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>(
@@ -35,9 +36,9 @@ class AuthRepository {
   }
 
   /// Registration step 1: the server sends an OTP to the email/phone.
-  Future<void> register({required String name, required String identifier, required String password, required String locale}) async {
+  Future<OtpTicket> register({required String name, required String identifier, required String password, required String locale}) async {
     final value = identifier.trim();
-    await _api.post(
+    final result = await _api.post(
       '/auth/register',
       body: {
         'name': name.trim(),
@@ -48,6 +49,7 @@ class AuthRepository {
         'locale': locale,
       },
     );
+    return OtpTicket.fromJson((result.map['otp']! as Map).cast<String, Object?>());
   }
 
   /// Registration step 2: the code from SMS/email → token.
@@ -59,8 +61,9 @@ class AuthRepository {
     return _signedIn(result.map);
   }
 
-  Future<void> resendOtp(String identifier, String purpose) async {
-    await _api.post('/auth/otp/send', body: {'identifier': identifier.trim(), 'purpose': purpose});
+  Future<OtpTicket> resendOtp(String identifier, OtpPurpose purpose) async {
+    final result = await _api.post('/auth/otp/send', body: {'identifier': identifier.trim(), 'purpose': purpose.api});
+    return OtpTicket.fromJson((result.map['otp']! as Map).cast<String, Object?>());
   }
 
   Future<void> forgotPassword(String identifier) async {

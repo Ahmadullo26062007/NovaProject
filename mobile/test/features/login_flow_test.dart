@@ -84,7 +84,7 @@ void main() {
 
     final backend = FakeBackend();
     final tokens = InMemoryTokenStorage();
-    final base = await testOverrides(tokens: tokens, prefs: {'nova.locale': 'uz'});
+    final base = await testOverrides(tokens: tokens, prefs: {'nova.locale': 'uz', 'nova.onboarded': true});
     await tester.pumpWidget(
       ProviderScope(
         overrides: [

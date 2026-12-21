@@ -168,4 +168,138 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get aiAssistant => 'AI-помощник';
+
+  @override
+  String get onboardingMoneyTitle => 'Деньги под контролем';
+
+  @override
+  String get onboardingMoneyBody => 'Доходы, расходы, долги и бюджет — всё в одном месте и с точным учётом.';
+
+  @override
+  String get onboardingPlanTitle => 'Планируйте свой день';
+
+  @override
+  String get onboardingPlanBody => 'Задачи, повторяющиеся дела и напоминания — вовремя.';
+
+  @override
+  String get onboardingGoalsTitle => 'Достигайте целей';
+
+  @override
+  String get onboardingGoalsBody => 'Разбейте большую цель на этапы — AI-помощник подскажет на каждом шаге.';
+
+  @override
+  String get onboardingStart => 'Начать';
+
+  @override
+  String get onboardingHaveAccount => 'У меня есть аккаунт';
+
+  @override
+  String get next => 'Далее';
+
+  @override
+  String get skip => 'Пропустить';
+
+  @override
+  String get forgotPasswordLink => 'Забыли пароль?';
+
+  @override
+  String get noAccountPrompt => 'Нет аккаунта?';
+
+  @override
+  String get registerLink => 'Зарегистрироваться';
+
+  @override
+  String get haveAccountPrompt => 'Уже есть аккаунт?';
+
+  @override
+  String get registerTitle => 'Создание аккаунта';
+
+  @override
+  String get registerSubtitle => 'Начните за несколько секунд';
+
+  @override
+  String get nameLabel => 'Ваше имя';
+
+  @override
+  String get passwordRulesHint => 'Минимум 8 символов, буквы и цифры';
+
+  @override
+  String get passwordTooWeak => 'Минимум 8 символов: буквы и цифры';
+
+  @override
+  String get identifierInvalid => 'Введите корректный email или телефон с +998';
+
+  @override
+  String get nameTooShort => 'Имя — минимум 2 буквы';
+
+  @override
+  String get registerButton => 'Продолжить';
+
+  @override
+  String get termsNote => 'Продолжая, вы соглашаетесь с условиями использования и политикой конфиденциальности.';
+
+  @override
+  String get otpTitle => 'Введите код';
+
+  @override
+  String otpSentEmail(String target) {
+    return 'Мы отправили 6-значный код на $target';
+  }
+
+  @override
+  String otpSentSms(String target) {
+    return 'Мы отправили SMS с 6-значным кодом на $target';
+  }
+
+  @override
+  String otpResendIn(int seconds) {
+    return 'Отправить снова через $seconds с';
+  }
+
+  @override
+  String get otpResend => 'Отправить код снова';
+
+  @override
+  String get otpResent => 'Новый код отправлен';
+
+  @override
+  String get otpVerify => 'Подтвердить';
+
+  @override
+  String get otpCodeLabel => 'Код подтверждения';
+
+  @override
+  String get otpCodeInvalid => 'Введите 6-значный код';
+
+  @override
+  String get otpWrongAccount => 'Указать другие данные';
+
+  @override
+  String get forgotTitle => 'Восстановление пароля';
+
+  @override
+  String get forgotSubtitle => 'Укажите email или телефон — мы отправим код подтверждения.';
+
+  @override
+  String get sendCode => 'Отправить код';
+
+  @override
+  String get resetTitle => 'Новый пароль';
+
+  @override
+  String resetSubtitle(String target) {
+    return 'Введите код, отправленный на $target, и новый пароль';
+  }
+
+  @override
+  String get newPasswordLabel => 'Новый пароль';
+
+  @override
+  String get resetButton => 'Сохранить пароль';
+
+  @override
+  String get resetDone => 'Пароль обновлён. Войдите с новым паролем.';
+
+  @override
+  String get back => 'Назад';
 }

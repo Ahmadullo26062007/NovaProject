@@ -1,0 +1,20 @@
+abstract final class Routes {
+  static const splash = '/splash';
+  static const onboarding = '/onboarding';
+  static const login = '/login';
+  static const register = '/register';
+  static const verify = '/verify';
+  static const forgot = '/forgot-password';
+  static const reset = '/reset-password';
+  static const home = '/home';
+  static const money = '/money';
+  static const planner = '/planner';
+  static const goals = '/goals';
+  static const gallery = '/gallery';
+
+  /// Reachable without signing in (splash is handled separately).
+  static const public = {onboarding, login, register, verify, forgot, reset, gallery};
+
+  /// Signed-in users are sent home from these.
+  static const authOnly = {splash, onboarding, login, register, verify, forgot, reset};
+}

@@ -56,7 +56,11 @@ class ApiClient {
           handler.next(options);
         },
         onError: (error, handler) {
-          if (error.response?.statusCode == 401 && onUnauthorized != null) onUnauthorized();
+          // Only a rejected token ends the session — not e.g. INVALID_CREDENTIALS (also 401)
+          // from a wrong password on login or password change.
+          final body = error.response?.data;
+          final code = body is Map && body['error'] is Map ? (body['error'] as Map)['code'] : null;
+          if (error.response?.statusCode == 401 && code == 'UNAUTHENTICATED' && onUnauthorized != null) onUnauthorized();
           handler.next(error);
         },
       ),

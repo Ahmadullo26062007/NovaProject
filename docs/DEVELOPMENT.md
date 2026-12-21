@@ -170,6 +170,16 @@ mobile/lib/
 - Ikonka: `assets/brand/app-icon-*.png` (SVG'dan headless Chrome bilan). Qayta generatsiya: `dart pub global activate flutter_launcher_icons && dart pub global run flutter_launcher_icons` (paket `flutter_svg` bilan versiya ziddiyati sabab dev-dependency emas).
 - Testlar: unit (Money, ApiClient, redirect, Drift), widget, golden (`test/widgets/goldens`, light/dark; yangilash: `flutter test --update-goldens`), login va navigatsiya oqimi (soxta backend adapter bilan).
 
+### 4.1.2. Bosqich 9 — autentifikatsiya oqimi
+
+- Onboarding (birinchi ishga tushirishda, `nova.onboarded`), 3 sahifa + til tanlash → Register yoki Login.
+- Register → `POST /auth/register` (`email` **yoki** `phone`) → OTP ekrani (`/verify`, 6 xona, avtomatik yuborish, qayta yuborish taymeri `resend_in`) → `POST /auth/otp/verify` → token → Home.
+- Login: `ACCOUNT_NOT_VERIFIED` bo‘lsa server yangi kod yuboradi (`details.otp`) → OTP ekrani.
+- Parolni tiklash: `/forgot-password` → `/reset-password` (kod + yangi parol) → Login + xabar. Server hisob bor-yo‘qligini oshkor qilmaydi, ilova ham har doim keyingi qadamga o‘tadi.
+- Kod ekranlari argumentlarni `extra` orqali oladi; web'da sahifa yangilansa — Login'ga qaytadi.
+- Sessiya faqat `401 UNAUTHENTICATED` da yopiladi (`INVALID_CREDENTIALS` ham 401, lekin bu chiqarib yubormaydi).
+- Lokal ishlab chiqishda OTP xati navbatda: `php artisan queue:work` (yoki `make backend-queue`) ishlab turishi kerak; kod `storage/logs/laravel.log` da (MAIL_MAILER=log, SMS driver=log).
+
 ### 4.2. Paketlar
 
 | Paket | Maqsad |

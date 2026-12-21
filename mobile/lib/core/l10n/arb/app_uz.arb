@@ -75,5 +75,75 @@
   "themeDark": "Qorong‘i",
   "languageLabel": "Til",
   "galleryTitle": "Komponentlar",
-  "aiAssistant": "AI yordamchi"
+  "aiAssistant": "AI yordamchi",
+  "onboardingMoneyTitle": "Pulingiz nazoratda",
+  "onboardingMoneyBody": "Kirim, chiqim, qarzlar va byudjet — barchasi bir joyda, aniq hisob bilan.",
+  "onboardingPlanTitle": "Kuningizni rejalang",
+  "onboardingPlanBody": "Vazifalar, takrorlanuvchi ishlar va eslatmalar sizni kerakli vaqtda ogohlantiradi.",
+  "onboardingGoalsTitle": "Maqsadlarga yeting",
+  "onboardingGoalsBody": "Katta maqsadni bosqichlarga bo‘ling, AI yordamchi esa har qadamda maslahat beradi.",
+  "onboardingStart": "Boshlash",
+  "onboardingHaveAccount": "Hisobim bor",
+  "next": "Keyingi",
+  "skip": "O‘tkazib yuborish",
+  "forgotPasswordLink": "Parolni unutdingizmi?",
+  "noAccountPrompt": "Hisobingiz yo‘qmi?",
+  "registerLink": "Ro‘yxatdan o‘tish",
+  "haveAccountPrompt": "Hisobingiz bormi?",
+  "registerTitle": "Hisob yaratish",
+  "registerSubtitle": "Bir necha soniyada boshlang",
+  "nameLabel": "Ismingiz",
+  "passwordRulesHint": "Kamida 8 belgi, harf va raqam",
+  "passwordTooWeak": "Kamida 8 belgi: harf va raqam bo‘lsin",
+  "identifierInvalid": "To‘g‘ri email yoki +998 bilan telefon kiriting",
+  "nameTooShort": "Ism kamida 2 harf bo‘lsin",
+  "registerButton": "Davom etish",
+  "termsNote": "Davom etish orqali foydalanish shartlari va maxfiylik siyosatiga rozilik bildirasiz.",
+  "otpTitle": "Kodni kiriting",
+  "otpSentEmail": "{target} manziliga 6 xonali kod yubordik",
+  "@otpSentEmail": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "otpSentSms": "{target} raqamiga SMS orqali 6 xonali kod yubordik",
+  "@otpSentSms": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "otpResendIn": "Qayta yuborish: {seconds} s",
+  "@otpResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "otpResend": "Kodni qayta yuborish",
+  "otpResent": "Yangi kod yuborildi",
+  "otpVerify": "Tasdiqlash",
+  "otpCodeLabel": "Tasdiqlash kodi",
+  "otpCodeInvalid": "6 xonali kodni kiriting",
+  "otpWrongAccount": "Boshqa ma’lumot kiritish",
+  "forgotTitle": "Parolni tiklash",
+  "forgotSubtitle": "Email yoki telefoningizni kiriting — tasdiqlash kodini yuboramiz.",
+  "sendCode": "Kod yuborish",
+  "resetTitle": "Yangi parol",
+  "resetSubtitle": "{target} ga yuborilgan kodni va yangi parolni kiriting",
+  "@resetSubtitle": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "newPasswordLabel": "Yangi parol",
+  "resetButton": "Parolni saqlash",
+  "resetDone": "Parol yangilandi. Endi yangi parol bilan kiring.",
+  "back": "Orqaga"
 }

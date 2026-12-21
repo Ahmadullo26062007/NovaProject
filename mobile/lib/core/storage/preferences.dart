@@ -12,6 +12,7 @@ class AppPreferences {
   static const _localeKey = 'nova.locale';
   static const _deviceKey = 'nova.device_id';
   static const _userKey = 'nova.cached_user';
+  static const _onboardedKey = 'nova.onboarded';
 
   ThemeMode get themeMode => ThemeMode.values.asNameMap()[_prefs.getString(_themeKey)] ?? ThemeMode.system;
 
@@ -29,6 +30,11 @@ class AppPreferences {
     _prefs.setString(_deviceKey, id);
     return id;
   }
+
+  /// Onboarding is shown once per install.
+  bool get onboarded => _prefs.getBool(_onboardedKey) ?? false;
+
+  Future<void> setOnboarded() => _prefs.setBool(_onboardedKey, true);
 
   /// Last known profile (no secrets) so the app can start offline.
   String? get cachedUser => _prefs.getString(_userKey);

@@ -3,41 +3,58 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/auth/data/otp_ticket.dart';
 import '../../features/auth/presentation/auth_controller.dart';
+import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
+import '../../features/auth/presentation/onboarding_screen.dart';
+import '../../features/auth/presentation/register_screen.dart';
+import '../../features/auth/presentation/reset_password_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
+import '../../features/auth/presentation/verify_screen.dart';
 import '../../features/gallery/gallery_screen.dart';
 import '../../features/goals/goals_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/money/money_screen.dart';
 import '../../features/planner/planner_screen.dart';
 import '../../features/shell/nova_shell.dart';
+import '../providers.dart';
+import 'routes.dart';
 
-abstract final class Routes {
-  static const splash = '/splash';
-  static const login = '/login';
-  static const home = '/home';
-  static const money = '/money';
-  static const planner = '/planner';
-  static const goals = '/goals';
-  static const gallery = '/gallery';
-
-  /// Reachable without signing in.
-  static const public = {splash, login, gallery};
-}
+export 'routes.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(authControllerProvider, (_, _) => refresh.value++);
   ref.onDispose(refresh.dispose);
 
+  // Code screens need their arguments; after a web refresh they are gone → back to login.
+  String? needsArgs(BuildContext _, GoRouterState state) => state.extra is VerifyArgs ? null : Routes.login;
+
   return GoRouter(
     initialLocation: Routes.home,
     refreshListenable: refresh,
-    redirect: (context, state) => authRedirect(ref.read(authControllerProvider), state.matchedLocation),
+    redirect: (context, state) =>
+        authRedirect(ref.read(authControllerProvider), state.matchedLocation, onboarded: ref.read(preferencesProvider).onboarded),
     routes: [
       GoRoute(path: Routes.splash, builder: (_, _) => const SplashScreen()),
-      GoRoute(path: Routes.login, builder: (_, _) => const LoginScreen()),
+      GoRoute(path: Routes.onboarding, builder: (_, _) => const OnboardingScreen()),
+      GoRoute(
+        path: Routes.login,
+        builder: (_, s) => LoginScreen(notice: s.extra is String ? s.extra! as String : null),
+      ),
+      GoRoute(path: Routes.register, builder: (_, _) => const RegisterScreen()),
+      GoRoute(
+        path: Routes.verify,
+        redirect: needsArgs,
+        builder: (_, s) => VerifyScreen(args: s.extra! as VerifyArgs),
+      ),
+      GoRoute(path: Routes.forgot, builder: (_, _) => const ForgotPasswordScreen()),
+      GoRoute(
+        path: Routes.reset,
+        redirect: needsArgs,
+        builder: (_, s) => ResetPasswordScreen(args: s.extra! as VerifyArgs),
+      ),
       if (kDebugMode) GoRoute(path: Routes.gallery, builder: (_, _) => const GalleryScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => NovaShell(shell: shell),
@@ -61,15 +78,16 @@ final routerProvider = Provider<GoRouter>((ref) {
 });
 
 /// Pure redirect rule (unit-tested):
-///  - auth unknown (first load or failed) → splash
-///  - signed out → login (public pages allowed)
-///  - signed in on splash/login → home
+///  - session unknown (first load or failed) → splash
+///  - signed out → public pages allowed; otherwise onboarding (first run) or login
+///  - signed in on splash/auth pages → home
 @visibleForTesting
-String? authRedirect(AsyncValue<AuthState> auth, String location) {
+String? authRedirect(AsyncValue<AuthState> auth, String location, {bool onboarded = true}) {
   if (!auth.hasValue) return location == Routes.splash ? null : Routes.splash;
 
   final signedIn = auth.requireValue is Authenticated;
-  if (!signedIn) return Routes.public.contains(location) && location != Routes.splash ? null : Routes.login;
-  if (location == Routes.splash || location == Routes.login) return Routes.home;
-  return null;
+  if (signedIn) return Routes.authOnly.contains(location) ? Routes.home : null;
+
+  if (Routes.public.contains(location)) return null;
+  return onboarded ? Routes.login : Routes.onboarding;
 }
