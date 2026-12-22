@@ -103,13 +103,33 @@ return [
     ],
 
     /*
+    | Push notifications (stage 16). Driver: fcm | none. Without a readable service-account
+    | file the app falls back to "none": notifications stay in the in-app history only.
+    */
+    'push' => [
+        'driver' => env('NOVA_PUSH_DRIVER', 'none'),
+        'fcm' => [
+            'credentials' => env('FCM_CREDENTIALS'), // absolute path to the service-account JSON
+            'timeout' => 10,
+            'android_channel' => 'nova_default',
+        ],
+    ],
+
+    'notifications' => [
+        // A reminder found later than this (scheduler was down) goes to history without a push.
+        'stale_after_minutes' => 360,
+        // Local hour from which "due today / tomorrow" notices go out.
+        'digest_hour' => 9,
+    ],
+
+    /*
     | Keys whose values are masked in logs and audit records.
     | Matching is case-insensitive and also applies to nested arrays.
     */
     'sensitive_keys' => [
         'password', 'password_confirmation', 'current_password', 'new_password',
         'token', 'access_token', 'refresh_token', 'api_key', 'secret',
-        'authorization', 'cookie', 'code', 'otp', 'fcm_token', 'card_number', 'cvv',
+        'authorization', 'cookie', 'code', 'otp', 'fcm_token', 'private_key', 'card_number', 'cvv',
     ],
 
 ];

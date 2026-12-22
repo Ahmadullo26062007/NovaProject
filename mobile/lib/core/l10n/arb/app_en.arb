@@ -329,5 +329,19 @@
   "actionToolCompleteTask": "Complete task",
   "actionToolContribute": "Goal contribution",
   "actionToolOther": "Action",
-  "actionNeedsConfirm": "Waiting for your confirmation"
+  "actionNeedsConfirm": "Waiting for your confirmation",
+  "notificationsTitle": "Notifications",
+  "notificationsMarkAllRead": "Mark all as read",
+  "notificationsEmptyTitle": "No notifications yet",
+  "notificationsEmptyBody": "Reminders, budget alerts and payment days will appear here.",
+  "notificationsUnread": "{count} unread",
+  "notificationsEnabledLabel": "Push notifications",
+  "notificationsEnabledHint": "History keeps them even when off",
+  "quietHoursLabel": "Quiet hours",
+  "quietHoursOff": "Off",
+  "quietHoursRange": "{start} – {end}",
+  "quietHoursHint": "No pushes during this time",
+  "quietHoursFrom": "Starts",
+  "quietHoursTo": "Ends",
+  "quietHoursClear": "Remove"
 }

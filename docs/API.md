@@ -324,11 +324,22 @@ qayta validatsiya — `422` (taklif `pending` qoladi); provayder javob bermadi �
 
 | Metod | Yo‘l | | Izoh |
 |---|---|---|---|
-| POST | `/devices` | 🔒 | `{id, platform, fcm_token, name, app_version}` (upsert) |
-| DELETE | `/devices/{id}` | 🔒 | |
-| GET | `/notifications` | 🔒 | cursor, `?filter[unread]=1` |
+| POST | `/devices` | 🔒 | `{id, platform, fcm_token, name?, app_version?, os_version?}` — shu qurilmaga push tokenini biriktiradi (upsert). `fcm_token: null` — push to‘xtaydi. Begona qurilma ID'si → `404`. Bir token faqat bitta qurilmada: boshqasida bo‘lsa, u yerdan olib tashlanadi. Javob: `{id, platform, push_enabled}` (token qaytarilmaydi) |
+| DELETE | `/devices/{id}` | 🔒 | Shu qurilmaga push yuborishni to‘xtatadi (`fcm_token = null`). Sessiyani tugatish — `DELETE /sessions/{id}` |
+| GET | `/notifications` | 🔒 | cursor, yangisi birinchi, `?filter[unread]=1`; `meta.unread_count` (qo‘ng‘iroqcha belgisi uchun `per_page=1` yetarli) |
 | POST | `/notifications/{id}/read` | 🔒 | |
-| POST | `/notifications/read-all` | 🔒 | |
+| POST | `/notifications/read-all` | 🔒 | `{updated}` |
+
+Bildirishnoma: `{id, type, title, body, data, read_at, created_at}`. `type` va `data` (ilova shu bo‘yicha kerakli ekranni ochadi):
+
+| `type` | Qachon | `data` |
+|---|---|---|
+| `reminder` | `reminders.remind_at` keldi (har daqiqa) | `reminder_id, remindable_type?, remindable_id?` |
+| `budget_threshold` | Oylik byudjet chegarasi (`alert_thresholds`, masalan 80/100 %) birinchi marta oshganda | `budget_id, threshold` |
+| `debt_due` | Qarz muddati bugun/ertaga (mahalliy soat 09:00 dan keyin) | `debt_id` |
+| `recurring_due` | Takroriy to‘lov ertaga; qo‘lda kiritiladiganlari bugun ham | `recurring_id` |
+
+Push faqat `notifications_enabled = true` va sokin soatlardan tashqarida yuboriladi. Aks holda xabar faqat tarixga yoziladi (`channel = in_app`). Bir hodisa ikki marta xabar bermaydi (`dedup_key`).
 
 ### 2.10. Sync (offline)
 

@@ -230,6 +230,16 @@ mobile/lib/
 - Limit: sarlavhada `Bugun N/limit`. `PLAN_LIMIT_REACHED` → banner, matn maydonga qaytadi, yozish bloklanadi. `503/429`/tarmoq → "qayta yuboring" banneri, matn qaytadi (server bu holda foydalanuvchi xabarini ham o‘chiradi — takror bo‘lmaydi).
 - Money ekranidagi "Bugun" sarlavhasi va forma sanasi `clock.now()` dan olinadi — golden testlar `withClock` bilan sanaga bog‘liq emas.
 
+### 4.1.8. Bosqich 16 — Flutter bildirishnomalar
+
+- `features/notifications`:
+  - `data/` — modellar, `NotificationsRepository`, `unreadCountProvider`, `notificationSettingsProvider`, `push_registration.dart`;
+  - `notifications_screen.dart` (`/notifications`, shell'dan tashqarida);
+  - `presentation/` — `NotificationBell`, `NotificationSettingsSection`.
+- Home sarlavhasida qo‘ng‘iroqcha va o‘qilmaganlar soni (`GET /notifications?per_page=1` → `meta.unread_count`). Xabarga bosilganda u o‘qilgan deb belgilanadi va tegishli ekran ochiladi: eslatma → Reja; byudjet, qarz va recurring → Pul.
+- Sozlamalarda push yoqish/o‘chirish va sokin soatlar (`PATCH /settings`).
+- **Push token**: `PushTokenSource` interfeysi, hozircha `NoPushTokenSource` (token yo‘q). Kirgandan keyin va token yangilanganda `pushRegistrationProvider` tokenni `POST /devices` ga yuboradi. Firebase loyihasi (`google-services.json`, `GoogleService-Info.plist`, `firebase_options.dart`) qo‘shilganda `firebase_messaging` shu interfeys orqali ulanadi. Unga qadar xabarlar ilova ichidagi tarixda ko‘rinadi.
+
 ### 4.2. Paketlar
 
 | Paket | Maqsad |
@@ -297,7 +307,7 @@ Har bir bosqich: **kod → testlar yashil → hujjat yangilangan → commit + ta
 | 13 | **Flutter Goals** | Ro‘yxat, detail, milestone, progress | |
 | 14 | **Central AI backend** | LlmProvider abstraction, tool registry, pending actions, limitlar | Fake provider bilan tool/confirm testlari, prompt-injection testlari |
 | 15 | **AI Flutter interface** | Chat, tarix, tasdiqlash kartalari | Chat/karta oqimi testlari, golden |
-| 16 | **Notifications** | FCM, scheduler (reminders, recurring, budget), tarix | Queue/scheduler testlari |
+| 16 | **Notifications** | FCM, scheduler (reminders, recurring, budget), tarix | Queue/scheduler testlari ✅ |
 | 17 | **Offline sync** | Drift kesh, outbox, `/sync/*`, konflikt UI | Offline→online e2e, takroriy push testlari |
 | 18 | **Habits** | Backend + Flutter | Streak testlari |
 | 19 | **Memory** | Backend + Flutter, pgvector | |
@@ -373,7 +383,20 @@ ikki marta tasdiqlash (409), limitlar, provider xatosi; izolyatsiya (har endpoin
 
 ---
 
-## 8. Offline sinxronlash va konflikt qoidalari
+### 7.2. Bildirishnomalar (bosqich 16)
+
+- **Yagona kirish nuqtasi** — `Notifications/Actions/NotifyUser`. U har doim tarixga yozadi; push esa faqat bildirishnomalar yoqilgan va sokin soatlardan tashqarida bo‘lsa yuboriladi (`Support/QuietHours`, mahalliy vaqt, yarim tundan o‘tishi mumkin). `dedup_key` bir hodisani bir martaga cheklaydi (`INSERT … ON CONFLICT DO NOTHING`).
+- **Push** — `Push/PushSender` interfeysi:
+  - `FcmSender` — HTTP v1, service-account JWT (RS256) → OAuth token, 55 daqiqa kesh. `401` bo‘lsa token bir marta yangilanadi. `404`/`UNREGISTERED` bo‘lgan token qurilmadan o‘chiriladi. `400/403` tokenni o‘chirmaydi. `429/5xx`/tarmoq → `PushUnavailable`, job qayta urinadi (30 s, 2 daq, 10 daq).
+  - `NullSender` — `NOVA_PUSH_DRIVER=none` yoki `FCM_CREDENTIALS` fayli yo‘q bo‘lsa: faqat ilova ichidagi tarix.
+  - Service-account fayli faqat serverda turadi va repoga qo‘shilmaydi. Log'ga token ham, xabar matni ham yozilmaydi.
+- **Navbat** — `Jobs/SendPushNotification`, `afterCommit`.
+- **Rejalashtiruvchi:**
+  - `nova:reminders:dispatch` — har daqiqa. `FOR UPDATE SKIP LOCKED` ishlatiladi. Vazifa yopilgan yoki o‘chirilgan bo‘lsa eslatma `cancelled` bo‘ladi. 6 soatdan ko‘p kechikkan eslatma push'siz, faqat tarixga yoziladi.
+  - `nova:notifications:upcoming` — har soat, :05 da; foydalanuvchining mahalliy soati 09:00 dan o‘tgach. Qarzlar: bugun va ertaga. Recurring: ertaga, qo‘lda kiritiladiganlari bugun ham.
+- **Byudjet** — `TransactionsChanged` → `CheckBudgetAlertsJob` (navbatda, foydalanuvchi bo‘yicha `ShouldBeUnique`). Foiz `BigInteger` bilan, butun son qilib hisoblanadi (float ishlatilmaydi). Faqat erishilgan eng yuqori chegara e’lon qilinadi.
+
+
 
 ### 8.1. Mexanizm
 1. Klient yangi yozuv ID'sini o‘zi yaratadi (UUID v7) → server shu ID bilan saqlaydi.

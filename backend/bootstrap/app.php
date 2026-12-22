@@ -55,5 +55,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $schedule->command('nova:wallets:reconcile')->dailyAt('04:00')->onOneServer();
         $schedule->command('nova:accounts:purge')->dailyAt('03:00')->onOneServer();
         $schedule->command('nova:ai:expire-actions')->hourly()->onOneServer();
+        $schedule->command('nova:reminders:dispatch')->everyMinute()->withoutOverlapping()->onOneServer();
+        $schedule->command('nova:notifications:upcoming')->hourlyAt(5)->withoutOverlapping()->onOneServer();
     })
     ->create();

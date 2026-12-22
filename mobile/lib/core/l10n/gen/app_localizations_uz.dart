@@ -1059,4 +1059,50 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get actionNeedsConfirm => 'Tasdiqlashingizni kutmoqda';
+
+  @override
+  String get notificationsTitle => 'Bildirishnomalar';
+
+  @override
+  String get notificationsMarkAllRead => 'Hammasini o‘qilgan deb belgilash';
+
+  @override
+  String get notificationsEmptyTitle => 'Hozircha bildirishnoma yo‘q';
+
+  @override
+  String get notificationsEmptyBody => 'Eslatmalar, byudjet ogohlantirishlari va to‘lov kunlari shu yerda chiqadi.';
+
+  @override
+  String notificationsUnread(int count) {
+    return '$count ta o‘qilmagan';
+  }
+
+  @override
+  String get notificationsEnabledLabel => 'Push bildirishnomalar';
+
+  @override
+  String get notificationsEnabledHint => 'O‘chirilsa ham xabarlar tarixda qoladi';
+
+  @override
+  String get quietHoursLabel => 'Sokin soatlar';
+
+  @override
+  String get quietHoursOff => 'O‘chiq';
+
+  @override
+  String quietHoursRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get quietHoursHint => 'Bu vaqtda push kelmaydi';
+
+  @override
+  String get quietHoursFrom => 'Boshlanishi';
+
+  @override
+  String get quietHoursTo => 'Tugashi';
+
+  @override
+  String get quietHoursClear => 'Olib tashlash';
 }

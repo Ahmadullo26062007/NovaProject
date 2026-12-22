@@ -415,7 +415,10 @@ revision, timestamps, deleted_at`. Keyin: `embedding vector(1024)` (pgvector, HN
 
 #### `notifications`
 `id uuid, user_id FK, type varchar(60), title, body, data jsonb, channel (push|in_app),
-read_at, sent_at, created_at` · **IX** `(user_id, read_at, created_at DESC)`.
+dedup_key varchar(150) NULL, read_at, sent_at, created_at` · **IX** `(user_id, read_at, created_at DESC)`,
+**U** `(user_id, dedup_key) WHERE dedup_key IS NOT NULL`. Kalit namunalari: `reminder:{id}:{remind_at}`, `budget:{id}:{YYYY-MM}:{foiz}`,
+`debt:{id}:{sana}:{today|tomorrow}`, `recurring:{id}:{sana}:{…}`. `channel = push` — yaratilganda push ruxsat etilgan;
+`sent_at` — kamida bitta qurilmaga yetkazilgan.
 
 ### 3.9. Billing
 

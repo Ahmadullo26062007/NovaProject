@@ -17,7 +17,11 @@ use Illuminate\Support\Carbon;
  * @property string $title
  * @property string|null $body
  * @property array<string, mixed>|null $data
+ * @property string $channel push|in_app (push = the person allowed it at creation time)
+ * @property string|null $dedup_key one notification per user and key
  * @property Carbon|null $read_at
+ * @property Carbon|null $sent_at delivered to at least one device
+ * @property Carbon|null $created_at
  */
 class Notification extends Model
 {

@@ -54,6 +54,19 @@ final class Amount
         return (string) BigDecimal::ofUnscaledValue($minor, self::scale($currency));
     }
 
+    /**
+     * Human-readable amount for notification texts: "150 000 UZS", "12.50 USD".
+     */
+    public static function format(int $minor, string $currency): string
+    {
+        $decimal = self::toDecimal(abs($minor), $currency);
+        [$int, $frac] = array_pad(explode('.', $decimal, 2), 2, '');
+        $grouped = strrev(implode(' ', str_split(strrev($int), 3)));
+        $frac = rtrim($frac, '0') === '' ? '' : '.'.$frac;
+
+        return ($minor < 0 ? '-' : '').$grouped.$frac.' '.strtoupper($currency);
+    }
+
     public static function isValid(string $amount, string $currency): bool
     {
         try {

@@ -2072,6 +2072,90 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Tasdiqlashingizni kutmoqda'**
   String get actionNeedsConfirm;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bildirishnomalar'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hammasini o‘qilgan deb belgilash'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hozircha bildirishnoma yo‘q'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptyBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eslatmalar, byudjet ogohlantirishlari va to‘lov kunlari shu yerda chiqadi.'**
+  String get notificationsEmptyBody;
+
+  /// No description provided for @notificationsUnread.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta o‘qilmagan'**
+  String notificationsUnread(int count);
+
+  /// No description provided for @notificationsEnabledLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Push bildirishnomalar'**
+  String get notificationsEnabledLabel;
+
+  /// No description provided for @notificationsEnabledHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘chirilsa ham xabarlar tarixda qoladi'**
+  String get notificationsEnabledHint;
+
+  /// No description provided for @quietHoursLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sokin soatlar'**
+  String get quietHoursLabel;
+
+  /// No description provided for @quietHoursOff.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘chiq'**
+  String get quietHoursOff;
+
+  /// No description provided for @quietHoursRange.
+  ///
+  /// In uz, this message translates to:
+  /// **'{start} – {end}'**
+  String quietHoursRange(String start, String end);
+
+  /// No description provided for @quietHoursHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu vaqtda push kelmaydi'**
+  String get quietHoursHint;
+
+  /// No description provided for @quietHoursFrom.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshlanishi'**
+  String get quietHoursFrom;
+
+  /// No description provided for @quietHoursTo.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tugashi'**
+  String get quietHoursTo;
+
+  /// No description provided for @quietHoursClear.
+  ///
+  /// In uz, this message translates to:
+  /// **'Olib tashlash'**
+  String get quietHoursClear;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

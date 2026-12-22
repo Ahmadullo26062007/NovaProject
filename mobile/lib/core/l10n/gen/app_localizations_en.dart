@@ -1058,4 +1058,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionNeedsConfirm => 'Waiting for your confirmation';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsMarkAllRead => 'Mark all as read';
+
+  @override
+  String get notificationsEmptyTitle => 'No notifications yet';
+
+  @override
+  String get notificationsEmptyBody => 'Reminders, budget alerts and payment days will appear here.';
+
+  @override
+  String notificationsUnread(int count) {
+    return '$count unread';
+  }
+
+  @override
+  String get notificationsEnabledLabel => 'Push notifications';
+
+  @override
+  String get notificationsEnabledHint => 'History keeps them even when off';
+
+  @override
+  String get quietHoursLabel => 'Quiet hours';
+
+  @override
+  String get quietHoursOff => 'Off';
+
+  @override
+  String quietHoursRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get quietHoursHint => 'No pushes during this time';
+
+  @override
+  String get quietHoursFrom => 'Starts';
+
+  @override
+  String get quietHoursTo => 'Ends';
+
+  @override
+  String get quietHoursClear => 'Remove';
 }

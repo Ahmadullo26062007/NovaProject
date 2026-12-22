@@ -25,3 +25,7 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Firebase service-account keys (FCM_CREDENTIALS) never go to git
+*firebase-adminsdk*.json
+fcm-credentials*.json

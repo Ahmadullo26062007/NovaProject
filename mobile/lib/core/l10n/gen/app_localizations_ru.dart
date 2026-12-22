@@ -1085,4 +1085,50 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get actionNeedsConfirm => 'Ждёт вашего подтверждения';
+
+  @override
+  String get notificationsTitle => 'Уведомления';
+
+  @override
+  String get notificationsMarkAllRead => 'Отметить все как прочитанные';
+
+  @override
+  String get notificationsEmptyTitle => 'Уведомлений пока нет';
+
+  @override
+  String get notificationsEmptyBody => 'Здесь появятся напоминания, предупреждения бюджета и дни платежей.';
+
+  @override
+  String notificationsUnread(int count) {
+    return 'Непрочитанных: $count';
+  }
+
+  @override
+  String get notificationsEnabledLabel => 'Push-уведомления';
+
+  @override
+  String get notificationsEnabledHint => 'Даже выключенные — остаются в истории';
+
+  @override
+  String get quietHoursLabel => 'Тихие часы';
+
+  @override
+  String get quietHoursOff => 'Выключены';
+
+  @override
+  String quietHoursRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get quietHoursHint => 'В это время push не приходят';
+
+  @override
+  String get quietHoursFrom => 'Начало';
+
+  @override
+  String get quietHoursTo => 'Конец';
+
+  @override
+  String get quietHoursClear => 'Убрать';
 }

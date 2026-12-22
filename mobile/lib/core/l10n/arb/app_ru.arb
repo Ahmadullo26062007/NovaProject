@@ -329,5 +329,19 @@
   "actionToolCompleteTask": "Завершить задачу",
   "actionToolContribute": "Вклад в цель",
   "actionToolOther": "Действие",
-  "actionNeedsConfirm": "Ждёт вашего подтверждения"
+  "actionNeedsConfirm": "Ждёт вашего подтверждения",
+  "notificationsTitle": "Уведомления",
+  "notificationsMarkAllRead": "Отметить все как прочитанные",
+  "notificationsEmptyTitle": "Уведомлений пока нет",
+  "notificationsEmptyBody": "Здесь появятся напоминания, предупреждения бюджета и дни платежей.",
+  "notificationsUnread": "Непрочитанных: {count}",
+  "notificationsEnabledLabel": "Push-уведомления",
+  "notificationsEnabledHint": "Даже выключенные — остаются в истории",
+  "quietHoursLabel": "Тихие часы",
+  "quietHoursOff": "Выключены",
+  "quietHoursRange": "{start} – {end}",
+  "quietHoursHint": "В это время push не приходят",
+  "quietHoursFrom": "Начало",
+  "quietHoursTo": "Конец",
+  "quietHoursClear": "Убрать"
 }

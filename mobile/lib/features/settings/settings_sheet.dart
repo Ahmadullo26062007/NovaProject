@@ -9,6 +9,7 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/nova_tokens.dart';
 import '../../core/widgets/nova_button.dart';
 import '../auth/presentation/auth_controller.dart';
+import '../notifications/presentation/notification_settings_section.dart';
 
 Future<void> showSettingsSheet(BuildContext context) {
   return showModalBottomSheet<void>(context: context, isScrollControlled: true, builder: (_) => const _SettingsSheet());
@@ -54,6 +55,9 @@ class _SettingsSheet extends ConsumerWidget {
               selected: {locale.languageCode},
               onSelectionChanged: (s) => ref.read(localeControllerProvider.notifier).set(Locale(s.first)),
             ),
+            const SizedBox(height: NovaSpace.xl),
+            Text(l10n.notificationsTitle, style: text.titleMedium),
+            const NotificationSettingsSection(),
             if (kDebugMode) ...[
               const SizedBox(height: NovaSpace.l),
               TextButton.icon(

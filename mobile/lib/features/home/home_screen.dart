@@ -8,6 +8,7 @@ import '../../core/theme/nova_colors.dart';
 import '../../core/theme/nova_tokens.dart';
 import '../../core/widgets/nova_card.dart';
 import '../../core/widgets/nova_states.dart';
+import '../notifications/presentation/notification_bell.dart';
 import '../settings/settings_sheet.dart';
 import 'dashboard_controller.dart';
 import 'data/dashboard.dart';
@@ -56,6 +57,7 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     onPressed: () => context.push(Routes.assistant),
                   ),
+                  const NotificationBell(),
                   if (data != null)
                     IconButton(
                       tooltip: l10n.customizeDashboard,
