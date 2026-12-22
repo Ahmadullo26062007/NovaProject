@@ -15,7 +15,7 @@ jobs:
         working-directory: backend
     services:
       postgres:
-        image: postgres:17-alpine
+        image: pgvector/pgvector:pg17 # same as production: runs the semantic-search tests
         env:
           POSTGRES_DB: nova_test
           POSTGRES_USER: nova
@@ -43,3 +43,11 @@ jobs:
       - run: ./vendor/bin/phpstan analyse --memory-limit=1G --no-progress
       - run: composer audit
       - run: php artisan test
+
+  image:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production image (not pushed)
+        run: docker build -t nova-api:${{ github.sha }} backend

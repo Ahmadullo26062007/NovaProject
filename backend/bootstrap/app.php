@@ -15,6 +15,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Sentry\Laravel\Integration;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -40,6 +41,9 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->dontReport([ApiException::class]);
+
+        // Sentry (off without SENTRY_LARAVEL_DSN). Payloads are scrubbed: App\Support\Observability\SentryScrubber.
+        Integration::handles($exceptions);
 
         $exceptions->context(fn () => ['request_id' => RequestId::current()]);
 

@@ -1,0 +1,70 @@
+name: release
+
+# Beta release (stage 21). Push a tag like v1.0.0-beta.1.
+# Android: signed AAB → artifact; uploaded to Play "internal" track when PLAY_SERVICE_ACCOUNT_JSON is set.
+# Required secrets: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD,
+#   NOVA_API_URL; optional: SENTRY_DSN, PLAY_SERVICE_ACCOUNT_JSON. iOS/TestFlight: docs/RELEASE.md §5 (needs macOS + Apple account).
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test
+      - name: Signing config
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/upload.jks"
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > android/key.properties
+      - name: Build AAB
+        env:
+          API_URL: ${{ secrets.NOVA_API_URL }}
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+        run: >
+          flutter build appbundle --release
+          --build-number=${{ github.run_number }}
+          --dart-define=NOVA_API_URL="$API_URL"
+          --dart-define=SENTRY_DSN="$SENTRY_DSN"
+          --dart-define=NOVA_ENV=beta
+          --obfuscate --split-debug-info=build/symbols
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nova-android-${{ github.ref_name }}
+          path: |
+            mobile/build/app/outputs/bundle/release/app-release.aab
+            mobile/build/symbols
+      - name: Upload to Play internal testing
+        if: env.PLAY_JSON != ''
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ env.PLAY_JSON }}
+          packageName: uz.nova.nova
+          releaseFiles: mobile/build/app/outputs/bundle/release/app-release.aab
+          track: internal
+          status: draft
