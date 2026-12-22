@@ -488,7 +488,13 @@ ikki marta tasdiqlash (409), limitlar, provider xatosi; izolyatsiya (har endpoin
   - Mutatsiyalar tartib bilan qo‘llanadi. Natijalar `sync_mutations` jadvalida saqlanadi (`nova:sync:prune` 30 kundan keyin o‘chiradi).
   - Eskirgan tahrirda klient o‘zgartirmagan maydonlar (`data == base`) tashlab yuboriladi. Qolgani §8.3 bo‘yicha: pul — `conflict`, Planner/Goals — LWW.
 - `InternalDispatcher` mutatsiyani shu foydalanuvchining tokeni bilan oddiy REST route orqali bajaradi: bir xil FormRequest, Action, audit va 404/izolyatsiya. Qo‘shimcha biznes logika yo‘q.
-- Offline'da faqat `transactions`, `tasks` (bitta takror), `goals` yoziladi. Qolganlar faqat o‘qiladi. Balans hech qachon klientdan kelmaydi.
+- Offline'da faqat `transactions`, `tasks` (bitta takror), `goals` va odat belgilari (`habit_logs`) yoziladi. Qolganlar faqat o‘qiladi. Balans hech qachon klientdan kelmaydi.
+- Odat belgilari (bosqich 23):
+  - `HabitsRepository.setCount` `onlineOrQueue` orqali ishlaydi va kunning mutlaq `count` qiymatini navbatga qo‘yadi.
+  - Odatlar ro‘yxatidagi `today` va hafta qatorini server hisoblaydi. Shu sabab oxirgi `GET /habits` javobi `sync_state` ga snapshot sifatida yoziladi.
+  - Aloqa bo‘lmasa ro‘yxat snapshotdan olinadi va ustiga outbox'dagi belgilar qo‘yiladi. Ekranda "oxirgi saqlangan holat" banneri chiqadi.
+  - Snapshot avvalgi kundan qolgan bo‘lsa, `today` qurilma sanasiga suriladi, shunda belgi to‘g‘ri kunga yoziladi.
+  - Streak'lar sinxronlashdan keyin server tomonidan qayta hisoblanadi.
 
 **Flutter — `core/sync`, `core/database`**
 - Drift v2 jadvallari: `outbox_entries`, `cached_records` (REST JSON), `sync_conflicts`, `sync_state` (kursor, egasi).

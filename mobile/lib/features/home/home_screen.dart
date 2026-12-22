@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/sync/sync_engine.dart';
 import '../account/profile_screen.dart';
 import '../auth/presentation/auth_controller.dart';
 
@@ -129,6 +130,8 @@ class HomeScreen extends ConsumerWidget {
                     try {
                       await ref.read(habitsRepositoryProvider).setCount(h.id, day, nextHabitCount(h));
                       ref.invalidate(dashboardProvider);
+                    } on SavedOffline {
+                      if (context.mounted) _snack(context, context.l10n.savedOffline);
                     } catch (e) {
                       if (context.mounted) _snack(context, NovaErrorState.messageFor(context, e));
                     }

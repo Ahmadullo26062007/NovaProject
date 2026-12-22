@@ -74,6 +74,17 @@ final class SyncEntities
     ];
 
     /**
+     * Day-keyed "set" entities. A mutation targets the parent (`record_id` = habit id) and a day
+     * (`data.date`), and carries an absolute value, so replaying or reordering them is harmless:
+     * the last one pushed wins. entity => [parent model, REST path with {id} and {date}].
+     *
+     * @var array<string, array{0: class-string<SyncableModel>, 1: string}>
+     */
+    public const DAY_VALUES = [
+        'habit_logs' => [Habit::class, 'habits/{id}/logs/{date}'],
+    ];
+
+    /**
      * Fields the client may never send (server-owned).
      */
     public const SERVER_FIELDS = ['id', 'user_id', 'revision', 'revision_xid', 'created_at', 'updated_at', 'deleted_at', 'base_revision', 'scope'];

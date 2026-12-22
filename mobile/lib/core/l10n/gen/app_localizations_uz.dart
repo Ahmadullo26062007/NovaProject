@@ -1525,4 +1525,10 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get recurringDeleteBody => 'Oldin yozilgan tranzaksiyalar o‘chirilmaydi.';
+
+  @override
+  String get habitsOfflineCopy => 'Internet yo‘q: oxirgi saqlangan holat. Belgilashlar aloqa tiklanganda yuboriladi.';
+
+  @override
+  String get syncEntityHabitLogs => 'Odat belgisi';
 }

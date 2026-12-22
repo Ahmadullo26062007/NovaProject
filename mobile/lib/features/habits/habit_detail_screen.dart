@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/sync/sync_engine.dart';
+
 import 'package:intl/intl.dart';
 
 import '../../core/l10n/l10n.dart';
@@ -59,6 +62,9 @@ class HabitDetailScreen extends ConsumerWidget {
     try {
       await ref.read(habitsRepositoryProvider).setCount(habit.id, day, nextHabitCount(habit));
       _refreshAll(ref);
+    } on SavedOffline {
+      _refreshAll(ref);
+      if (context.mounted) showSnack(context, context.l10n.savedOffline);
     } catch (e) {
       if (context.mounted) showSnack(context, NovaErrorState.messageFor(context, e));
     }

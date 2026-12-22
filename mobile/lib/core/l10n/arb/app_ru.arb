@@ -474,5 +474,7 @@
   "recurringPaused": "Приостановлен",
   "recurringPause": "Приостановить",
   "recurringResume": "Возобновить",
-  "recurringDeleteBody": "Уже записанные операции останутся."
+  "recurringDeleteBody": "Уже записанные операции останутся.",
+  "habitsOfflineCopy": "Нет интернета: последнее сохранённое состояние. Отметки отправятся, когда появится связь.",
+  "syncEntityHabitLogs": "Отметка привычки"
 }

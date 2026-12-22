@@ -2942,6 +2942,18 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Oldin yozilgan tranzaksiyalar o‘chirilmaydi.'**
   String get recurringDeleteBody;
+
+  /// No description provided for @habitsOfflineCopy.
+  ///
+  /// In uz, this message translates to:
+  /// **'Internet yo‘q: oxirgi saqlangan holat. Belgilashlar aloqa tiklanganda yuboriladi.'**
+  String get habitsOfflineCopy;
+
+  /// No description provided for @syncEntityHabitLogs.
+  ///
+  /// In uz, this message translates to:
+  /// **'Odat belgisi'**
+  String get syncEntityHabitLogs;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

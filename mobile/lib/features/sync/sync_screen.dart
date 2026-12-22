@@ -90,6 +90,7 @@ class ConflictCard extends ConsumerWidget {
       'transactions' => l10n.syncEntityTransactions,
       'tasks' => l10n.syncEntityTasks,
       'goals' => l10n.syncEntityGoals,
+      'habit_logs' => l10n.syncEntityHabitLogs,
       _ => conflict.entity,
     };
     final why = switch ((conflict.status, conflict.reason)) {

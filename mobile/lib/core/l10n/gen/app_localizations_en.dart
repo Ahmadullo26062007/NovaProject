@@ -1524,4 +1524,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recurringDeleteBody => 'Transactions already recorded stay.';
+
+  @override
+  String get habitsOfflineCopy => 'Offline: last saved state. Check-ins are sent when you\'re back online.';
+
+  @override
+  String get syncEntityHabitLogs => 'Habit check-in';
 }

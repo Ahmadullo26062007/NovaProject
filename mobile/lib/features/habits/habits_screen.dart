@@ -10,6 +10,7 @@ import '../../core/widgets/nova_banner.dart';
 import '../../core/widgets/nova_card.dart';
 import '../../core/widgets/nova_sheets.dart';
 import '../../core/widgets/nova_states.dart';
+import '../../core/sync/sync_engine.dart';
 import '../home/dashboard_controller.dart';
 import 'data/habit_models.dart';
 import 'data/habits_repository.dart';
@@ -42,6 +43,9 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
       ref
         ..invalidate(habitsProvider)
         ..invalidate(dashboardProvider);
+    } on SavedOffline {
+      // Queued: the optimistic copy is what the user will see after sync too.
+      if (mounted) showSnack(context, context.l10n.savedOffline);
     } catch (e) {
       if (!mounted) return;
       setState(() => _pending.remove(habit.id));
@@ -102,6 +106,7 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(NovaSpace.screen, NovaSpace.s, NovaSpace.screen, 96),
       children: [
+        if (data.offline) ...[NovaBanner(text: l10n.habitsOfflineCopy, tone: NovaBannerTone.info), const SizedBox(height: NovaSpace.l)],
         if (!data.planAllows) ...[
           NovaBanner(
             text: l10n.habitsUpgrade,

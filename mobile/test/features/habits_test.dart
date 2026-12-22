@@ -133,6 +133,22 @@ void main() {
     expect(find.text('2/3'), findsOneWidget);
   });
 
+  testWidgets('offline check-in is kept, queued and shown on the saved list', (tester) async {
+    final backend = await pumpHabits(tester, {
+      'GET /habits': (_) => _list([habitJson('h1', 'Kitob o‘qish', streak: 2)]),
+    });
+    backend.offline = true;
+    await tester.tap(find.bySemanticsLabel(RegExp('Bajarildi deb belgilash: Kitob')));
+    await tester.pumpAndSettle();
+    expect(find.text('Internet yo‘q — saqlandi, aloqa tiklanganda yuboriladi'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Kitob o‘qish, 1/1')), findsOneWidget, reason: 'stays checked');
+
+    await tester.fling(find.byType(ListView), const Offset(0, 400), 1000);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('oxirgi saqlangan holat'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Kitob o‘qish, 1/1')), findsOneWidget, reason: 'from the outbox');
+  });
+
   testWidgets('a failed check-in rolls back and says why', (tester) async {
     await pumpHabits(tester, {
       'GET /habits': (_) => _list([habitJson('h1', 'Kitob o‘qish', streak: 2)]),

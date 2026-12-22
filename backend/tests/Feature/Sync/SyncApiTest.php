@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Sync;
 
+use App\Modules\Billing\Models\Subscription;
+use App\Modules\Habits\Models\Habit;
+use App\Modules\Habits\Models\HabitLog;
 use App\Modules\Identity\Models\User;
 use App\Modules\Money\Models\Transaction;
 use App\Modules\Money\Models\Wallet;
@@ -216,6 +219,77 @@ final class SyncApiTest extends TestCase
         $this->push([$shared])->assertJsonPath('data.results.0.status', 'applied');
         $this->push([['record_id' => (string) Str::uuid7()] + $shared], $this->other)->assertJsonPath('data.results.0.status', 'applied');
         $this->assertSame(1, Task::query()->ownedBy($this->other)->count());
+    }
+
+    public function test_offline_habit_check_ins_set_the_day_count_and_replay_safely(): void
+    {
+        Subscription::query()->forceCreate(['user_id' => $this->user->id, 'plan_code' => 'plus', 'status' => 'active', 'provider' => 'system', 'current_period_start' => now()]);
+        $habit = Habit::factory()->for($this->user)->create(['target_per_day' => 2]);
+        $today = now('Asia/Tashkent')->toDateString();
+        $yesterday = now('Asia/Tashkent')->subDay()->toDateString();
+
+        $first = $this->mutation('habit_logs', 'update', $habit->id, ['date' => $today, 'count' => 1]);
+        $this->push([
+            $first,
+            $this->mutation('habit_logs', 'update', $habit->id, ['date' => $today, 'count' => 2]),
+            $this->mutation('habit_logs', 'update', $habit->id, ['date' => $yesterday, 'count' => 2]),
+        ])->assertOk()
+            ->assertJsonPath('data.results.0.status', 'applied')
+            ->assertJsonPath('data.results.1.status', 'applied')
+            ->assertJsonPath('data.results.1.record.habit_id', $habit->id)
+            ->assertJsonPath('data.results.1.record.date', $today)
+            ->assertJsonPath('data.results.1.record.count', 2)
+            ->assertJsonPath('data.results.2.record.date', $yesterday);
+
+        // A resent mutation is answered from the log, not applied again over the newer count.
+        $this->push([$first])->assertJsonPath('data.results.0.replayed', true);
+        $this->assertSame(2, HabitLog::query()->where('habit_id', $habit->id)->whereDate('logged_on', $today)->value('count'));
+        $this->assertSame(2, $habit->fresh()?->current_streak);
+
+        // 0 removes the day; the change feed then reports it as deleted.
+        $this->push([$this->mutation('habit_logs', 'update', $habit->id, ['date' => $yesterday, 'count' => 0])])
+            ->assertJsonPath('data.results.0.status', 'applied')
+            ->assertJsonPath('data.results.0.record', null);
+        $this->assertSame(1, HabitLog::query()->where('habit_id', $habit->id)->count());
+
+        // Out-of-range day and bad input are rejected like the REST endpoint does.
+        $this->push([
+            $this->mutation('habit_logs', 'update', $habit->id, ['date' => now('Asia/Tashkent')->addDays(2)->toDateString(), 'count' => 1]),
+            $this->mutation('habit_logs', 'update', $habit->id, ['date' => 'kecha', 'count' => 1]),
+            $this->mutation('habit_logs', 'update', $habit->id, ['date' => $today, 'count' => -1]),
+            $this->mutation('habit_logs', 'create', $habit->id, ['date' => $today, 'count' => 1]),
+        ])
+            ->assertJsonPath('data.results.0.status', 'rejected')
+            ->assertJsonPath('data.results.0.error.code', 'VALIDATION_FAILED')
+            ->assertJsonPath('data.results.1.error.code', 'INVALID_DATE')
+            ->assertJsonPath('data.results.2.error.code', 'VALIDATION_FAILED')
+            ->assertJsonPath('data.results.3.error.code', 'ENTITY_READ_ONLY');
+
+        // A habit deleted on another device: the check-in is a conflict, nothing is written.
+        $habit->delete();
+        $this->push([$this->mutation('habit_logs', 'update', $habit->id, ['date' => $today, 'count' => 1])])
+            ->assertJsonPath('data.results.0.status', 'conflict')
+            ->assertJsonPath('data.results.0.reason', 'deleted');
+    }
+
+    public function test_offline_habit_check_ins_respect_isolation_and_plan(): void
+    {
+        $foreign = Habit::factory()->for($this->other)->create();
+        Subscription::query()->forceCreate(['user_id' => $this->other->id, 'plan_code' => 'plus', 'status' => 'active', 'provider' => 'system', 'current_period_start' => now()]);
+        $mine = Habit::factory()->for($this->user)->create(); // user is on Free
+        $today = now('Asia/Tashkent')->toDateString();
+
+        $this->push([
+            $this->mutation('habit_logs', 'update', $foreign->id, ['date' => $today, 'count' => 1]),
+            $this->mutation('habit_logs', 'update', (string) Str::uuid7(), ['date' => $today, 'count' => 1]),
+            $this->mutation('habit_logs', 'update', $mine->id, ['date' => $today, 'count' => 1]),
+        ])->assertOk()
+            ->assertJsonPath('data.results.0.error.code', 'NOT_FOUND')
+            ->assertJsonPath('data.results.1.error.code', 'NOT_FOUND')
+            ->assertJsonPath('data.results.2.status', 'rejected')
+            ->assertJsonPath('data.results.2.error.code', 'UPGRADE_REQUIRED');
+
+        $this->assertSame(0, HabitLog::query()->withoutGlobalScopes()->count());
     }
 
     public function test_batch_validation(): void

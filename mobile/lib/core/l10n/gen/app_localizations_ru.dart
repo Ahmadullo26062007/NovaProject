@@ -1551,4 +1551,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get recurringDeleteBody => 'Уже записанные операции останутся.';
+
+  @override
+  String get habitsOfflineCopy => 'Нет интернета: последнее сохранённое состояние. Отметки отправятся, когда появится связь.';
+
+  @override
+  String get syncEntityHabitLogs => 'Отметка привычки';
 }

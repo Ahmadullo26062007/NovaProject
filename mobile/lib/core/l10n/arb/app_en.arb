@@ -474,5 +474,7 @@
   "recurringPaused": "Paused",
   "recurringPause": "Pause",
   "recurringResume": "Resume",
-  "recurringDeleteBody": "Transactions already recorded stay."
+  "recurringDeleteBody": "Transactions already recorded stay.",
+  "habitsOfflineCopy": "Offline: last saved state. Check-ins are sent when you're back online.",
+  "syncEntityHabitLogs": "Habit check-in"
 }

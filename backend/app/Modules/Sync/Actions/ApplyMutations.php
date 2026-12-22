@@ -66,6 +66,9 @@ final class ApplyMutations
      */
     private function apply(User $user, array $m, Request $request): array
     {
+        if (isset(SyncEntities::DAY_VALUES[$m['entity']])) {
+            return $this->applyDayValue($user, $m, $request);
+        }
         if (! isset(SyncEntities::WRITABLE[$m['entity']])) {
             return $this->rejected('ENTITY_READ_ONLY');
         }
@@ -142,6 +145,47 @@ final class ApplyMutations
 
                 return $discarded === [] ? $result : $result + ['discarded' => $discarded];
         }
+    }
+
+    /**
+     * Habit check-in made offline: PUT the absolute count for that day. The result record is the
+     * day's log as the change feed serialises it (null when the count was 0 and the day removed).
+     *
+     * @param  array<string, mixed>  $m
+     * @return array<string, mixed>
+     */
+    private function applyDayValue(User $user, array $m, Request $request): array
+    {
+        [$parentModel, $path] = SyncEntities::DAY_VALUES[$m['entity']];
+        [$model, $resource] = SyncEntities::READABLE[$m['entity']];
+        $data = (array) ($m['data'] ?? []);
+        $date = $data['date'] ?? null;
+
+        if ($m['op'] !== 'update') {
+            return $this->rejected('ENTITY_READ_ONLY');
+        }
+        if (! is_string($date) || preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) !== 1) {
+            return $this->rejected('INVALID_DATE');
+        }
+
+        /** @var SyncableModel|null $parent */
+        $parent = $parentModel::query()->withTrashed()->find($m['record_id']);
+        if ($parent === null || $parent->user_id !== $user->id) {
+            return $this->rejected('NOT_FOUND'); // someone else's habit looks the same as a missing one
+        }
+        if ($parent->trashed()) {
+            return ['status' => 'conflict', 'reason' => 'deleted', 'server_record' => null];
+        }
+
+        $body = array_intersect_key($data, array_flip(['count', 'note']));
+        $result = $this->send($request, 'PUT', strtr($path, ['{id}' => $parent->getKey(), '{date}' => $date]), $body);
+        if ($result['status'] !== 'applied') {
+            return $result;
+        }
+
+        $log = $model::query()->where('habit_id', $parent->getKey())->whereDate('logged_on', $date)->first();
+
+        return ['status' => 'applied', 'record' => $log === null ? null : (new $resource($log))->resolve($request)];
     }
 
     /**

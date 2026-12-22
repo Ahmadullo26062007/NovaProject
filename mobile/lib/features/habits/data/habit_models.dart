@@ -99,33 +99,57 @@ class Habit {
   /// Optimistic local change of today's count (the server answer replaces it).
   Habit withTodayCount(int count) {
     final t = today;
-    if (t == null) return this;
-    final updated = t.withCount(count, targetPerDay);
-    return Habit(
-      id: id,
-      name: name,
-      description: description,
-      icon: icon,
-      color: color,
-      frequency: frequency,
-      weekdays: weekdays,
-      targetPerDay: targetPerDay,
-      reminderTime: reminderTime,
-      isArchived: isArchived,
-      currentStreak: currentStreak,
-      longestStreak: longestStreak,
-      today: updated,
-      completionRate: completionRate,
-      days: [for (final d in days) d.date == t.date ? updated : d],
-      revision: revision,
+    return t == null ? this : withDayCount(t.date, count);
+  }
+
+  /// Local change of one day's count (optimistic, or a check-in still waiting in the outbox).
+  /// Streaks stay as the server last computed them until the next sync.
+  Habit withDayCount(DateTime day, int count) {
+    HabitDay apply(HabitDay d) => d.date == day ? d.withCount(count, targetPerDay) : d;
+    final t = today;
+    return _copy(today: t == null ? null : apply(t), days: [for (final d in days) apply(d)]);
+  }
+
+  /// A copy saved on an earlier day: "today" moves to [day] (nothing logged yet unless the
+  /// week strip already has it), so an offline check-in lands on the right date.
+  Habit rolledTo(DateTime day) {
+    final t = today;
+    if (t == null || t.date == day) return this;
+    final known = days.where((d) => d.date == day).firstOrNull;
+    final scheduled = frequency == HabitFrequency.daily || (weekdays ?? const []).contains(day.weekday);
+    return _copy(
+      today: known ?? HabitDay(date: day, count: 0, done: false, scheduled: scheduled),
+      days: days,
     );
   }
+
+  Habit _copy({required HabitDay? today, required List<HabitDay> days}) => Habit(
+    id: id,
+    name: name,
+    description: description,
+    icon: icon,
+    color: color,
+    frequency: frequency,
+    weekdays: weekdays,
+    targetPerDay: targetPerDay,
+    reminderTime: reminderTime,
+    isArchived: isArchived,
+    currentStreak: currentStreak,
+    longestStreak: longestStreak,
+    today: today,
+    completionRate: completionRate,
+    days: days,
+    revision: revision,
+  );
 }
 
 class HabitList {
-  const HabitList(this.items, {required this.planAllows});
+  const HabitList(this.items, {required this.planAllows, this.offline = false});
 
   final List<Habit> items;
+
+  /// Served from the last copy saved on this device (no connection).
+  final bool offline;
 
   /// false: the plan has no habits (read and delete only).
   final bool planAllows;

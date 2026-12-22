@@ -796,5 +796,7 @@
   "recurringPaused": "To‘xtatilgan",
   "recurringPause": "To‘xtatish",
   "recurringResume": "Davom ettirish",
-  "recurringDeleteBody": "Oldin yozilgan tranzaksiyalar o‘chirilmaydi."
+  "recurringDeleteBody": "Oldin yozilgan tranzaksiyalar o‘chirilmaydi.",
+  "habitsOfflineCopy": "Internet yo‘q: oxirgi saqlangan holat. Belgilashlar aloqa tiklanganda yuboriladi.",
+  "syncEntityHabitLogs": "Odat belgisi"
 }

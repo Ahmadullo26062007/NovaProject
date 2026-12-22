@@ -362,7 +362,7 @@ Limit: `throttle:sync` — 30 so‘rov/daqiqa (foydalanuvchi bo‘yicha). Ichki 
 | Maydon | | Izoh |
 |---|---|---|
 | `id` | uuid | mutation id. Takror kelsa → saqlangan natija + `replayed:true` (foydalanuvchi bo‘yicha, 30 kun) |
-| `entity` | | Yozish mumkin: `transactions, tasks, goals`. Qolganlari → `rejected` / `ENTITY_READ_ONLY` |
+| `entity` | | Yozish mumkin: `transactions, tasks, goals`, `habit_logs` (pastga qarang). Qolganlari → `rejected` / `ENTITY_READ_ONLY` |
 | `op` | `create\|update\|delete` | |
 | `record_id` | uuid | yozuv ID'si (yangi yozuvda klient UUID v7) |
 | `base_revision` | int? | tahrir boshlangan versiya |
@@ -381,6 +381,13 @@ Natija: `{id, record_id, status, record?, reason?, fields?, server_record?, disc
 | `error` | Vaqtinchalik server xatosi. Eslab qolinmaydi; klient shu joydan to‘xtaydi va keyin qayta yuboradi |
 
 Har bir mutatsiya REST bilan bir xil route, FormRequest va Action orqali o‘tadi: validatsiya, egalik, audit va balans bir xil.
+
+**Odat belgisi (`habit_logs`)** — kun bo‘yicha mutlaq qiymat:
+- Shakl: `{entity:"habit_logs", op:"update", record_id:<habit id>, data:{date:"Y-m-d", count, note?}}`.
+- Yuborilishi `PUT /habits/{id}/logs/{date}` bilan bir xil: tarif, sana oralig‘i va `count` validatsiyasi ham o‘sha.
+- Takrorlash yoki tartib o‘zgarishi zarar qilmaydi: oxirgi yuborilgan qiymat qoladi.
+- `record` — o‘sha kunning log'i, `count=0` bo‘lsa `null` (kun o‘chadi).
+- Xatolar: begona yoki yo‘q odat → `rejected/NOT_FOUND`; o‘chirilgan odat → `conflict/deleted`; noto‘g‘ri sana → `rejected/INVALID_DATE`; `update` dan boshqa op → `ENTITY_READ_ONLY`.
 
 Konflikt qoidalari: `DEVELOPMENT.md` §8.
 
