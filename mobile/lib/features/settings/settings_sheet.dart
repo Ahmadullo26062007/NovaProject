@@ -35,7 +35,18 @@ class _SettingsSheet extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(l10n.settingsTitle, style: text.headlineSmall),
-            const SizedBox(height: NovaSpace.xl),
+            const SizedBox(height: NovaSpace.m),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.person_outline_rounded),
+              title: Text(l10n.accountMenu),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () {
+                Navigator.of(context).pop();
+                context.push(Routes.profile);
+              },
+            ),
+            const SizedBox(height: NovaSpace.m),
             Text(l10n.themeLabel, style: text.titleMedium),
             const SizedBox(height: NovaSpace.s),
             SegmentedButton<ThemeMode>(

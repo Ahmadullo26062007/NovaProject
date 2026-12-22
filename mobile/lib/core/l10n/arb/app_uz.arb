@@ -677,5 +677,124 @@
   "noteEmptyError": "Sarlavha yoki matn kiriting",
   "noteUrlInvalid": "To‘g‘ri havola kiriting (https://…)",
   "noteDeleteTitle": "Qayd o‘chirilsinmi?",
-  "noteDeleteBody": "Qayd ro‘yxatdan va qidiruvdan olib tashlanadi."
+  "noteDeleteBody": "Qayd ro‘yxatdan va qidiruvdan olib tashlanadi.",
+  "accountMenu": "Hisob va tarif",
+  "accountTitle": "Hisob",
+  "profileEdit": "Profilni tahrirlash",
+  "profileCurrency": "Asosiy valyuta",
+  "profileTimezone": "Vaqt mintaqasi",
+  "profileSaved": "Saqlandi",
+  "passwordChange": "Parolni almashtirish",
+  "passwordCurrent": "Joriy parol",
+  "passwordNew": "Yangi parol",
+  "passwordChanged": "Parol o‘zgardi. Boshqa qurilmalardan chiqildi.",
+  "sessionsTitle": "Faol qurilmalar",
+  "sessionsCurrent": "Shu qurilma",
+  "sessionsRevoke": "Chiqarish",
+  "sessionsRevokeTitle": "Qurilma chiqarilsinmi?",
+  "sessionsRevokeBody": "{name} qayta kirishi kerak bo‘ladi.",
+  "@sessionsRevokeBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsLastSeen": "Oxirgi faollik: {date}",
+  "@sessionsLastSeen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsUnknownDevice": "Noma'lum qurilma",
+  "planTitle": "Tarif",
+  "plansTitle": "Tariflar",
+  "planCurrent": "Joriy tarif",
+  "planChoose": "Tanlash",
+  "planPerMonth": "{price} / oy",
+  "@planPerMonth": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "planFree": "Bepul",
+  "planUnlimited": "cheksiz",
+  "planFeatureHabits": "Odatlar va streak",
+  "planFeatureMemory": "Xotira: qaydlar va AI qidiruv",
+  "planFeatureVoice": "Ovozli yordamchi",
+  "planFeatureAnalytics": "Kengaytirilgan tahlil",
+  "planLimitGoals": "Faol maqsadlar: {count}",
+  "@planLimitGoals": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "planLimitAi": "AI xabarlar: kuniga {count}",
+  "@planLimitAi": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "planLimitAnalytics": "Tahlil tarixi: {count} oy",
+  "@planLimitAnalytics": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "planSeePlans": "Tariflarni ko‘rish",
+  "exportTitle": "Ma'lumotlarimni yuklab olish",
+  "exportBody": "Barcha ma'lumotlaringiz ZIP arxivda (JSON + CSV). Havola 24 soat amal qiladi.",
+  "exportStart": "Arxiv tayyorlash",
+  "exportPreparing": "Tayyorlanmoqda…",
+  "exportDownload": "Yuklab olish",
+  "exportFailed": "Arxivni tayyorlab bo‘lmadi. Qayta urinib ko‘ring.",
+  "deleteAccountTitle": "Hisobni o‘chirish",
+  "deleteAccountBody": "Hisob va barcha ma'lumotlar 30 kundan keyin butunlay o‘chiriladi. Shu muddat ichida bekor qilish mumkin. Boshqa qurilmalardan chiqiladi.",
+  "deletionPending": "Hisob {date} kuni o‘chiriladi.",
+  "@deletionPending": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionRestore": "O‘chirishni bekor qilish",
+  "deletionRestored": "Hisob tiklandi",
+  "recurringTitle": "Takroriy to‘lovlar",
+  "recurringNew": "Yangi takroriy to‘lov",
+  "recurringEdit": "Takroriy to‘lov",
+  "recurringEmptyTitle": "Takroriy to‘lov yo‘q",
+  "recurringEmptyBody": "Internet, ijara, maosh — bir marta kiriting, NOVA o‘zi yozib qo‘yadi yoki eslatadi.",
+  "recurringFrequency": "Takrorlanishi",
+  "recurringDaily": "Har kuni",
+  "recurringWeekly": "Har hafta",
+  "recurringMonthly": "Har oy",
+  "recurringYearly": "Har yil",
+  "recurringStarts": "Birinchi to‘lov sanasi",
+  "recurringEnds": "Tugash sanasi",
+  "recurringNoEnd": "Muddatsiz",
+  "recurringAuto": "Avtomatik yozib qo‘yish",
+  "recurringAutoHint": "O‘chiq bo‘lsa, faqat eslatma keladi",
+  "recurringNext": "Keyingisi: {date}",
+  "@recurringNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringPaused": "To‘xtatilgan",
+  "recurringPause": "To‘xtatish",
+  "recurringResume": "Davom ettirish",
+  "recurringDeleteBody": "Oldin yozilgan tranzaksiyalar o‘chirilmaydi."
 }

@@ -106,7 +106,15 @@ class _MemoryScreenState extends ConsumerState<MemoryScreen> {
       AsyncData(:final value) => ListView(
         padding: const EdgeInsets.fromLTRB(NovaSpace.screen, NovaSpace.s, NovaSpace.screen, 96),
         children: [
-          if (!value.planAllows) ...[NovaBanner(text: l10n.memoryUpgrade, tone: NovaBannerTone.info), const SizedBox(height: NovaSpace.l)],
+          if (!value.planAllows) ...[
+            NovaBanner(
+              text: l10n.memoryUpgrade,
+              tone: NovaBannerTone.info,
+              actionLabel: l10n.planSeePlans,
+              onAction: () => context.push(Routes.plans),
+            ),
+            const SizedBox(height: NovaSpace.l),
+          ],
           if (value.items.isEmpty)
             NovaEmptyState(icon: Icons.bookmark_outline_rounded, title: l10n.memoryEmptyTitle, message: l10n.memoryEmptyBody)
           else

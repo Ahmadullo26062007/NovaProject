@@ -102,7 +102,15 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(NovaSpace.screen, NovaSpace.s, NovaSpace.screen, 96),
       children: [
-        if (!data.planAllows) ...[NovaBanner(text: l10n.habitsUpgrade, tone: NovaBannerTone.info), const SizedBox(height: NovaSpace.l)],
+        if (!data.planAllows) ...[
+          NovaBanner(
+            text: l10n.habitsUpgrade,
+            tone: NovaBannerTone.info,
+            actionLabel: l10n.planSeePlans,
+            onAction: () => context.push(Routes.plans),
+          ),
+          const SizedBox(height: NovaSpace.l),
+        ],
         if (items.isEmpty)
           NovaEmptyState(icon: Icons.local_fire_department_outlined, title: l10n.habitsEmptyTitle, message: l10n.habitsEmptyBody)
         else

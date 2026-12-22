@@ -88,7 +88,8 @@ class ApiClient {
 
   Future<ApiResult> put(String path, {Object? body}) => _send(() => _dio.put<Object?>(path, data: body));
 
-  Future<ApiResult> delete(String path, {Map<String, Object?>? query}) => _send(() => _dio.delete<Object?>(path, queryParameters: query));
+  Future<ApiResult> delete(String path, {Map<String, Object?>? query, Object? body}) =>
+      _send(() => _dio.delete<Object?>(path, queryParameters: query, data: body));
 
   Future<ApiResult> _send(Future<Response<Object?>> Function() request) async {
     try {

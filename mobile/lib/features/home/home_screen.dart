@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../account/profile_screen.dart';
+import '../auth/presentation/auth_controller.dart';
+
 import '../../core/l10n/l10n.dart';
 import '../../core/router/routes.dart';
 import '../../core/theme/nova_colors.dart';
@@ -76,6 +79,14 @@ class HomeScreen extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: NovaSpace.xl),
+              if (switch (ref.watch(authControllerProvider).value) {
+                    Authenticated(:final user) => user.pendingDeletion ? user : null,
+                    _ => null,
+                  }
+                  case final user?) ...[
+                DeletionBanner(user: user),
+                const SizedBox(height: NovaSpace.l),
+              ],
               ...switch (state) {
                 AsyncValue(value: final Dashboard d) => _blocks(context, ref, d),
                 AsyncError(:final error) => [NovaErrorState(error: error, onRetry: () => ref.invalidate(dashboardProvider))],

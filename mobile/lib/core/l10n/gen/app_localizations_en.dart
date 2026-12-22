@@ -1318,4 +1318,210 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noteDeleteBody => 'The note will disappear from the list and search.';
+
+  @override
+  String get accountMenu => 'Account & plan';
+
+  @override
+  String get accountTitle => 'Account';
+
+  @override
+  String get profileEdit => 'Edit profile';
+
+  @override
+  String get profileCurrency => 'Main currency';
+
+  @override
+  String get profileTimezone => 'Time zone';
+
+  @override
+  String get profileSaved => 'Saved';
+
+  @override
+  String get passwordChange => 'Change password';
+
+  @override
+  String get passwordCurrent => 'Current password';
+
+  @override
+  String get passwordNew => 'New password';
+
+  @override
+  String get passwordChanged => 'Password changed. Other devices were signed out.';
+
+  @override
+  String get sessionsTitle => 'Active devices';
+
+  @override
+  String get sessionsCurrent => 'This device';
+
+  @override
+  String get sessionsRevoke => 'Sign out';
+
+  @override
+  String get sessionsRevokeTitle => 'Sign this device out?';
+
+  @override
+  String sessionsRevokeBody(String name) {
+    return '$name will have to sign in again.';
+  }
+
+  @override
+  String sessionsLastSeen(String date) {
+    return 'Last active: $date';
+  }
+
+  @override
+  String get sessionsUnknownDevice => 'Unknown device';
+
+  @override
+  String get planTitle => 'Plan';
+
+  @override
+  String get plansTitle => 'Plans';
+
+  @override
+  String get planCurrent => 'Current plan';
+
+  @override
+  String get planChoose => 'Choose';
+
+  @override
+  String planPerMonth(String price) {
+    return '$price / month';
+  }
+
+  @override
+  String get planFree => 'Free';
+
+  @override
+  String get planUnlimited => 'unlimited';
+
+  @override
+  String get planFeatureHabits => 'Habits & streaks';
+
+  @override
+  String get planFeatureMemory => 'Memory: notes & AI search';
+
+  @override
+  String get planFeatureVoice => 'Voice assistant';
+
+  @override
+  String get planFeatureAnalytics => 'Advanced analytics';
+
+  @override
+  String planLimitGoals(String count) {
+    return 'Active goals: $count';
+  }
+
+  @override
+  String planLimitAi(String count) {
+    return 'AI messages: $count a day';
+  }
+
+  @override
+  String planLimitAnalytics(String count) {
+    return 'Analytics history: $count months';
+  }
+
+  @override
+  String get planSeePlans => 'See plans';
+
+  @override
+  String get exportTitle => 'Download my data';
+
+  @override
+  String get exportBody => 'All your data in a ZIP archive (JSON + CSV). The link works for 24 hours.';
+
+  @override
+  String get exportStart => 'Prepare archive';
+
+  @override
+  String get exportPreparing => 'Preparing…';
+
+  @override
+  String get exportDownload => 'Download';
+
+  @override
+  String get exportFailed => 'Couldn\'t prepare the archive. Please try again.';
+
+  @override
+  String get deleteAccountTitle => 'Delete account';
+
+  @override
+  String get deleteAccountBody =>
+      'Your account and all data will be erased after 30 days. You can cancel until then. Other devices will be signed out.';
+
+  @override
+  String deletionPending(String date) {
+    return 'Your account will be erased on $date.';
+  }
+
+  @override
+  String get deletionRestore => 'Cancel deletion';
+
+  @override
+  String get deletionRestored => 'Account restored';
+
+  @override
+  String get recurringTitle => 'Recurring payments';
+
+  @override
+  String get recurringNew => 'New recurring payment';
+
+  @override
+  String get recurringEdit => 'Recurring payment';
+
+  @override
+  String get recurringEmptyTitle => 'No recurring payments';
+
+  @override
+  String get recurringEmptyBody => 'Internet, rent, salary — enter once and NOVA records it or reminds you.';
+
+  @override
+  String get recurringFrequency => 'Repeats';
+
+  @override
+  String get recurringDaily => 'Daily';
+
+  @override
+  String get recurringWeekly => 'Weekly';
+
+  @override
+  String get recurringMonthly => 'Monthly';
+
+  @override
+  String get recurringYearly => 'Yearly';
+
+  @override
+  String get recurringStarts => 'First payment date';
+
+  @override
+  String get recurringEnds => 'End date';
+
+  @override
+  String get recurringNoEnd => 'No end';
+
+  @override
+  String get recurringAuto => 'Record automatically';
+
+  @override
+  String get recurringAutoHint => 'When off, you only get a reminder';
+
+  @override
+  String recurringNext(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String get recurringPaused => 'Paused';
+
+  @override
+  String get recurringPause => 'Pause';
+
+  @override
+  String get recurringResume => 'Resume';
+
+  @override
+  String get recurringDeleteBody => 'Transactions already recorded stay.';
 }

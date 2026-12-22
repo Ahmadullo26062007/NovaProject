@@ -20,7 +20,11 @@ import '../../features/goals/goals_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/money/money_screen.dart';
 import '../../features/habits/habit_detail_screen.dart';
+import '../../features/account/plans_screen.dart';
+import '../../features/account/profile_screen.dart';
+import '../../features/account/sessions_screen.dart';
 import '../../features/habits/habits_screen.dart';
+import '../../features/money/recurring_screen.dart';
 import '../../features/memory/memory_screen.dart';
 import '../../features/memory/note_editor_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
@@ -99,6 +103,13 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+      GoRoute(
+        path: Routes.profile,
+        builder: (_, _) => const ProfileScreen(),
+        routes: [GoRoute(path: 'sessions', builder: (_, _) => const SessionsScreen())],
+      ),
+      GoRoute(path: Routes.plans, builder: (_, _) => const PlansScreen()),
+      GoRoute(path: Routes.recurring, builder: (_, _) => const RecurringScreen()),
       if (kDebugMode) GoRoute(path: Routes.gallery, builder: (_, _) => const GalleryScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => NovaShell(shell: shell),

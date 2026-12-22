@@ -21,6 +21,10 @@ abstract final class Routes {
   static const memory = '/memory';
   static const noteNew = '/memory/new';
   static String note(String id) => '$memory/$id';
+  static const profile = '/profile';
+  static const sessions = '/profile/sessions';
+  static const plans = '/plans';
+  static const recurring = '/recurring';
   static const gallery = '/gallery';
 
   /// Reachable without signing in (splash is handled separately).

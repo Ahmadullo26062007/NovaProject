@@ -60,6 +60,12 @@ class AuthController extends AsyncNotifier<AuthState> {
     state = AsyncData(Authenticated(user));
   }
 
+  /// After a profile change on the server (profile, deletion, restore): keep state and cache in step.
+  Future<void> setUser(User user) async {
+    await _repo.cacheUser(user);
+    state = AsyncData(Authenticated(user));
+  }
+
   Future<void> logout() async {
     await _repo.logout();
     state = const AsyncData(Unauthenticated());

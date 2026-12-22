@@ -2564,6 +2564,384 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Qayd ro‘yxatdan va qidiruvdan olib tashlanadi.'**
   String get noteDeleteBody;
+
+  /// No description provided for @accountMenu.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisob va tarif'**
+  String get accountMenu;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisob'**
+  String get accountTitle;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In uz, this message translates to:
+  /// **'Profilni tahrirlash'**
+  String get profileEdit;
+
+  /// No description provided for @profileCurrency.
+  ///
+  /// In uz, this message translates to:
+  /// **'Asosiy valyuta'**
+  String get profileCurrency;
+
+  /// No description provided for @profileTimezone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vaqt mintaqasi'**
+  String get profileTimezone;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In uz, this message translates to:
+  /// **'Saqlandi'**
+  String get profileSaved;
+
+  /// No description provided for @passwordChange.
+  ///
+  /// In uz, this message translates to:
+  /// **'Parolni almashtirish'**
+  String get passwordChange;
+
+  /// No description provided for @passwordCurrent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Joriy parol'**
+  String get passwordCurrent;
+
+  /// No description provided for @passwordNew.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi parol'**
+  String get passwordNew;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In uz, this message translates to:
+  /// **'Parol o‘zgardi. Boshqa qurilmalardan chiqildi.'**
+  String get passwordChanged;
+
+  /// No description provided for @sessionsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Faol qurilmalar'**
+  String get sessionsTitle;
+
+  /// No description provided for @sessionsCurrent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shu qurilma'**
+  String get sessionsCurrent;
+
+  /// No description provided for @sessionsRevoke.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chiqarish'**
+  String get sessionsRevoke;
+
+  /// No description provided for @sessionsRevokeTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qurilma chiqarilsinmi?'**
+  String get sessionsRevokeTitle;
+
+  /// No description provided for @sessionsRevokeBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'{name} qayta kirishi kerak bo‘ladi.'**
+  String sessionsRevokeBody(String name);
+
+  /// No description provided for @sessionsLastSeen.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oxirgi faollik: {date}'**
+  String sessionsLastSeen(String date);
+
+  /// No description provided for @sessionsUnknownDevice.
+  ///
+  /// In uz, this message translates to:
+  /// **'Noma\'lum qurilma'**
+  String get sessionsUnknownDevice;
+
+  /// No description provided for @planTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tarif'**
+  String get planTitle;
+
+  /// No description provided for @plansTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tariflar'**
+  String get plansTitle;
+
+  /// No description provided for @planCurrent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Joriy tarif'**
+  String get planCurrent;
+
+  /// No description provided for @planChoose.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tanlash'**
+  String get planChoose;
+
+  /// No description provided for @planPerMonth.
+  ///
+  /// In uz, this message translates to:
+  /// **'{price} / oy'**
+  String planPerMonth(String price);
+
+  /// No description provided for @planFree.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bepul'**
+  String get planFree;
+
+  /// No description provided for @planUnlimited.
+  ///
+  /// In uz, this message translates to:
+  /// **'cheksiz'**
+  String get planUnlimited;
+
+  /// No description provided for @planFeatureHabits.
+  ///
+  /// In uz, this message translates to:
+  /// **'Odatlar va streak'**
+  String get planFeatureHabits;
+
+  /// No description provided for @planFeatureMemory.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xotira: qaydlar va AI qidiruv'**
+  String get planFeatureMemory;
+
+  /// No description provided for @planFeatureVoice.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ovozli yordamchi'**
+  String get planFeatureVoice;
+
+  /// No description provided for @planFeatureAnalytics.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kengaytirilgan tahlil'**
+  String get planFeatureAnalytics;
+
+  /// No description provided for @planLimitGoals.
+  ///
+  /// In uz, this message translates to:
+  /// **'Faol maqsadlar: {count}'**
+  String planLimitGoals(String count);
+
+  /// No description provided for @planLimitAi.
+  ///
+  /// In uz, this message translates to:
+  /// **'AI xabarlar: kuniga {count}'**
+  String planLimitAi(String count);
+
+  /// No description provided for @planLimitAnalytics.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tahlil tarixi: {count} oy'**
+  String planLimitAnalytics(String count);
+
+  /// No description provided for @planSeePlans.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tariflarni ko‘rish'**
+  String get planSeePlans;
+
+  /// No description provided for @exportTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ma\'lumotlarimni yuklab olish'**
+  String get exportTitle;
+
+  /// No description provided for @exportBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Barcha ma\'lumotlaringiz ZIP arxivda (JSON + CSV). Havola 24 soat amal qiladi.'**
+  String get exportBody;
+
+  /// No description provided for @exportStart.
+  ///
+  /// In uz, this message translates to:
+  /// **'Arxiv tayyorlash'**
+  String get exportStart;
+
+  /// No description provided for @exportPreparing.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tayyorlanmoqda…'**
+  String get exportPreparing;
+
+  /// No description provided for @exportDownload.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuklab olish'**
+  String get exportDownload;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Arxivni tayyorlab bo‘lmadi. Qayta urinib ko‘ring.'**
+  String get exportFailed;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobni o‘chirish'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisob va barcha ma\'lumotlar 30 kundan keyin butunlay o‘chiriladi. Shu muddat ichida bekor qilish mumkin. Boshqa qurilmalardan chiqiladi.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deletionPending.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisob {date} kuni o‘chiriladi.'**
+  String deletionPending(String date);
+
+  /// No description provided for @deletionRestore.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘chirishni bekor qilish'**
+  String get deletionRestore;
+
+  /// No description provided for @deletionRestored.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisob tiklandi'**
+  String get deletionRestored;
+
+  /// No description provided for @recurringTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Takroriy to‘lovlar'**
+  String get recurringTitle;
+
+  /// No description provided for @recurringNew.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi takroriy to‘lov'**
+  String get recurringNew;
+
+  /// No description provided for @recurringEdit.
+  ///
+  /// In uz, this message translates to:
+  /// **'Takroriy to‘lov'**
+  String get recurringEdit;
+
+  /// No description provided for @recurringEmptyTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Takroriy to‘lov yo‘q'**
+  String get recurringEmptyTitle;
+
+  /// No description provided for @recurringEmptyBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Internet, ijara, maosh — bir marta kiriting, NOVA o‘zi yozib qo‘yadi yoki eslatadi.'**
+  String get recurringEmptyBody;
+
+  /// No description provided for @recurringFrequency.
+  ///
+  /// In uz, this message translates to:
+  /// **'Takrorlanishi'**
+  String get recurringFrequency;
+
+  /// No description provided for @recurringDaily.
+  ///
+  /// In uz, this message translates to:
+  /// **'Har kuni'**
+  String get recurringDaily;
+
+  /// No description provided for @recurringWeekly.
+  ///
+  /// In uz, this message translates to:
+  /// **'Har hafta'**
+  String get recurringWeekly;
+
+  /// No description provided for @recurringMonthly.
+  ///
+  /// In uz, this message translates to:
+  /// **'Har oy'**
+  String get recurringMonthly;
+
+  /// No description provided for @recurringYearly.
+  ///
+  /// In uz, this message translates to:
+  /// **'Har yil'**
+  String get recurringYearly;
+
+  /// No description provided for @recurringStarts.
+  ///
+  /// In uz, this message translates to:
+  /// **'Birinchi to‘lov sanasi'**
+  String get recurringStarts;
+
+  /// No description provided for @recurringEnds.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tugash sanasi'**
+  String get recurringEnds;
+
+  /// No description provided for @recurringNoEnd.
+  ///
+  /// In uz, this message translates to:
+  /// **'Muddatsiz'**
+  String get recurringNoEnd;
+
+  /// No description provided for @recurringAuto.
+  ///
+  /// In uz, this message translates to:
+  /// **'Avtomatik yozib qo‘yish'**
+  String get recurringAuto;
+
+  /// No description provided for @recurringAutoHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘chiq bo‘lsa, faqat eslatma keladi'**
+  String get recurringAutoHint;
+
+  /// No description provided for @recurringNext.
+  ///
+  /// In uz, this message translates to:
+  /// **'Keyingisi: {date}'**
+  String recurringNext(String date);
+
+  /// No description provided for @recurringPaused.
+  ///
+  /// In uz, this message translates to:
+  /// **'To‘xtatilgan'**
+  String get recurringPaused;
+
+  /// No description provided for @recurringPause.
+  ///
+  /// In uz, this message translates to:
+  /// **'To‘xtatish'**
+  String get recurringPause;
+
+  /// No description provided for @recurringResume.
+  ///
+  /// In uz, this message translates to:
+  /// **'Davom ettirish'**
+  String get recurringResume;
+
+  /// No description provided for @recurringDeleteBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oldin yozilgan tranzaksiyalar o‘chirilmaydi.'**
+  String get recurringDeleteBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -26,6 +26,8 @@ class ApiException implements Exception {
       (409, _) => ApiErrorKind.conflict,
       (403, _) => ApiErrorKind.forbidden,
       (429, _) => ApiErrorKind.rateLimited,
+      // A deliberate "not available yet" (e.g. payments): show the server's own, translated message.
+      (_, 'NOT_IMPLEMENTED') || (501, _) => ApiErrorKind.unknown,
       (final int s?, _) when s >= 500 => ApiErrorKind.server,
       _ => ApiErrorKind.unknown,
     };

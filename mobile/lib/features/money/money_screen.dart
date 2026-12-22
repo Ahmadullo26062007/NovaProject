@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/l10n.dart';
+import '../../core/router/routes.dart';
 import 'presentation/budget_form.dart';
 import 'presentation/debt_forms.dart';
 import 'presentation/money_tabs.dart';
@@ -38,6 +40,13 @@ class _MoneyScreenState extends ConsumerState<MoneyScreen> with SingleTickerProv
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.navMoney),
+        actions: [
+          IconButton(
+            tooltip: l10n.recurringTitle,
+            icon: const Icon(Icons.event_repeat_rounded),
+            onPressed: () => context.push(Routes.recurring),
+          ),
+        ],
         bottom: TabBar(
           controller: _tabs,
           isScrollable: true,

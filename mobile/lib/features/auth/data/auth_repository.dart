@@ -84,6 +84,8 @@ class AuthRepository {
     return user;
   }
 
+  Future<void> cacheUser(User user) => _prefs.setCachedUser(user.encode());
+
   Future<void> logout() async {
     try {
       await _api.post('/auth/logout');

@@ -1345,4 +1345,210 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get noteDeleteBody => 'Заметка исчезнет из списка и поиска.';
+
+  @override
+  String get accountMenu => 'Аккаунт и тариф';
+
+  @override
+  String get accountTitle => 'Аккаунт';
+
+  @override
+  String get profileEdit => 'Редактировать профиль';
+
+  @override
+  String get profileCurrency => 'Основная валюта';
+
+  @override
+  String get profileTimezone => 'Часовой пояс';
+
+  @override
+  String get profileSaved => 'Сохранено';
+
+  @override
+  String get passwordChange => 'Сменить пароль';
+
+  @override
+  String get passwordCurrent => 'Текущий пароль';
+
+  @override
+  String get passwordNew => 'Новый пароль';
+
+  @override
+  String get passwordChanged => 'Пароль изменён. Другие устройства вышли из аккаунта.';
+
+  @override
+  String get sessionsTitle => 'Активные устройства';
+
+  @override
+  String get sessionsCurrent => 'Это устройство';
+
+  @override
+  String get sessionsRevoke => 'Завершить';
+
+  @override
+  String get sessionsRevokeTitle => 'Завершить сеанс?';
+
+  @override
+  String sessionsRevokeBody(String name) {
+    return 'На устройстве $name придётся войти заново.';
+  }
+
+  @override
+  String sessionsLastSeen(String date) {
+    return 'Последняя активность: $date';
+  }
+
+  @override
+  String get sessionsUnknownDevice => 'Неизвестное устройство';
+
+  @override
+  String get planTitle => 'Тариф';
+
+  @override
+  String get plansTitle => 'Тарифы';
+
+  @override
+  String get planCurrent => 'Текущий тариф';
+
+  @override
+  String get planChoose => 'Выбрать';
+
+  @override
+  String planPerMonth(String price) {
+    return '$price / мес';
+  }
+
+  @override
+  String get planFree => 'Бесплатно';
+
+  @override
+  String get planUnlimited => 'без ограничений';
+
+  @override
+  String get planFeatureHabits => 'Привычки и серии';
+
+  @override
+  String get planFeatureMemory => 'Память: заметки и AI-поиск';
+
+  @override
+  String get planFeatureVoice => 'Голосовой ассистент';
+
+  @override
+  String get planFeatureAnalytics => 'Расширенная аналитика';
+
+  @override
+  String planLimitGoals(String count) {
+    return 'Активные цели: $count';
+  }
+
+  @override
+  String planLimitAi(String count) {
+    return 'AI-сообщения: $count в день';
+  }
+
+  @override
+  String planLimitAnalytics(String count) {
+    return 'История аналитики: $count мес.';
+  }
+
+  @override
+  String get planSeePlans => 'Посмотреть тарифы';
+
+  @override
+  String get exportTitle => 'Скачать мои данные';
+
+  @override
+  String get exportBody => 'Все ваши данные в ZIP-архиве (JSON + CSV). Ссылка действует 24 часа.';
+
+  @override
+  String get exportStart => 'Подготовить архив';
+
+  @override
+  String get exportPreparing => 'Готовится…';
+
+  @override
+  String get exportDownload => 'Скачать';
+
+  @override
+  String get exportFailed => 'Не удалось подготовить архив. Попробуйте ещё раз.';
+
+  @override
+  String get deleteAccountTitle => 'Удалить аккаунт';
+
+  @override
+  String get deleteAccountBody =>
+      'Аккаунт и все данные будут удалены через 30 дней. До этого удаление можно отменить. Другие устройства выйдут из аккаунта.';
+
+  @override
+  String deletionPending(String date) {
+    return 'Аккаунт будет удалён $date.';
+  }
+
+  @override
+  String get deletionRestore => 'Отменить удаление';
+
+  @override
+  String get deletionRestored => 'Аккаунт восстановлен';
+
+  @override
+  String get recurringTitle => 'Регулярные платежи';
+
+  @override
+  String get recurringNew => 'Новый регулярный платёж';
+
+  @override
+  String get recurringEdit => 'Регулярный платёж';
+
+  @override
+  String get recurringEmptyTitle => 'Регулярных платежей нет';
+
+  @override
+  String get recurringEmptyBody => 'Интернет, аренда, зарплата — внесите один раз, NOVA запишет сама или напомнит.';
+
+  @override
+  String get recurringFrequency => 'Повтор';
+
+  @override
+  String get recurringDaily => 'Каждый день';
+
+  @override
+  String get recurringWeekly => 'Каждую неделю';
+
+  @override
+  String get recurringMonthly => 'Каждый месяц';
+
+  @override
+  String get recurringYearly => 'Каждый год';
+
+  @override
+  String get recurringStarts => 'Дата первого платежа';
+
+  @override
+  String get recurringEnds => 'Дата окончания';
+
+  @override
+  String get recurringNoEnd => 'Бессрочно';
+
+  @override
+  String get recurringAuto => 'Записывать автоматически';
+
+  @override
+  String get recurringAutoHint => 'Если выключено — только напоминание';
+
+  @override
+  String recurringNext(String date) {
+    return 'Следующий: $date';
+  }
+
+  @override
+  String get recurringPaused => 'Приостановлен';
+
+  @override
+  String get recurringPause => 'Приостановить';
+
+  @override
+  String get recurringResume => 'Возобновить';
+
+  @override
+  String get recurringDeleteBody => 'Уже записанные операции останутся.';
 }

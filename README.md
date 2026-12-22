@@ -54,6 +54,7 @@ make help            # barcha buyruqlar
 | 19. Memory | ✅ (semantik qidiruv: pgvector + provayder kaliti kutilmoqda) |
 | 20. Test va xavfsizlik auditi | ✅ ([hisobot](docs/SECURITY_AUDIT.md)) |
 | 21. Beta release | ✅ kod tayyor — tashqi hisoblar kutilmoqda ([RELEASE.md](docs/RELEASE.md)) |
+| 22. Hisob, tarif, sessiyalar, takroriy to‘lovlar (Flutter) | ✅ (to‘lov provayderi kutilmoqda) |
 
 ### Mobil ilovani ishga tushirish
 

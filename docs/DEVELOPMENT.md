@@ -255,6 +255,25 @@ mobile/lib/
   - `NoteEditorScreen` (`/memory/new`, `/memory/:id`): matn yoki havola, teglar (server bilan bir xil normallashtiriladi), qadash, o‘chirish.
 - Pro bo‘lmasa: banner chiqadi, qaydlar faqat o‘qiladi, "Yangi qayd" yashiriladi; o‘chirish mumkin. Kirish nuqtasi — Quick add → "Xotira".
 
+### 4.1.11. Bosqich 22 — Hisob, tarif, sessiyalar, takroriy to‘lovlar
+
+- `features/account`. Kirish: Sozlamalar → "Hisob va tarif" (`/profile`).
+  - `ProfileScreen`:
+    - Profilni tahrirlash: ism, asosiy valyuta, vaqt mintaqasi (`PATCH /profile`).
+    - Parolni almashtirish (`PUT /profile/password`): boshqa qurilmalar chiqariladi.
+    - Ma'lumot eksporti: `POST /account/export`, so‘ng har 3 soniyada `GET /account/exports/{id}`; tayyor bo‘lgach imzolangan havola `url_launcher` bilan tashqarida ochiladi.
+    - Hisobni o‘chirish: parol so‘raladi → 30 kunlik `pending_deletion`.
+  - `DeletionBanner`: profil va Home tepasida turadi, "O‘chirishni bekor qilish" tugmasi bor (`POST /account/restore`).
+  - `SessionsScreen` (`/profile/sessions`): shu qurilma tepada turadi va chiqarilmaydi; boshqalari tasdiq bilan `DELETE /sessions/{id}`.
+  - `PlansScreen` (`/plans`):
+    - Limitlar va imkoniyatlar `GET /plans` dan olinadi. "Ovozli yordamchi" qurilgunicha ko‘rsatilmaydi.
+    - "Tanlash" → `POST /subscription/checkout`. To‘lov provayderi ulanmaguncha server 501 `NOT_IMPLEMENTED` va tarjima qilingan xabar qaytaradi. Ilova `NOT_IMPLEMENTED` ni server xatosi emas, biznes xatosi deb ko‘rsatadi. Soxta to‘lov yo‘q.
+  - Odatlar va Xotiradagi "Pro/Plus kerak" bannerlarida "Tariflarni ko‘rish" tugmasi bor.
+- `features/money/recurring_screen.dart` (`/recurring`; Pul ekranining app bar'idan ham ochiladi):
+  - Ro‘yxat: keyingi sana ko‘rinadi; to‘xtatish va davom ettirish (`PATCH {is_active}`).
+  - Forma: kirim/chiqim, summa, hamyon, kategoriya, takrorlanish, boshlanish va tugash sanasi, avtomatik yozish, izoh.
+  - Oylik qoidada `day_of_month` boshlanish sanasidan olinadi, haftalikda `weekdays` ham. `next_run_on` ni server hisoblaydi.
+
 ### 4.2. Paketlar
 
 | Paket | Maqsad |
@@ -267,6 +286,7 @@ mobile/lib/
 | `freezed`, `json_serializable` | Immutable modellar |
 | `intl`, `flutter_localizations` | i18n |
 | `decimal` | Pul |
+| `url_launcher` | Eksport arxivini tashqi brauzerda ochish |
 | `fl_chart` | Grafiklar |
 | `firebase_messaging` | Push (bosqich 16) |
 | `connectivity_plus` | Tarmoq holati |

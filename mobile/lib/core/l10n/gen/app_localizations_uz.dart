@@ -1319,4 +1319,210 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get noteDeleteBody => 'Qayd ro‘yxatdan va qidiruvdan olib tashlanadi.';
+
+  @override
+  String get accountMenu => 'Hisob va tarif';
+
+  @override
+  String get accountTitle => 'Hisob';
+
+  @override
+  String get profileEdit => 'Profilni tahrirlash';
+
+  @override
+  String get profileCurrency => 'Asosiy valyuta';
+
+  @override
+  String get profileTimezone => 'Vaqt mintaqasi';
+
+  @override
+  String get profileSaved => 'Saqlandi';
+
+  @override
+  String get passwordChange => 'Parolni almashtirish';
+
+  @override
+  String get passwordCurrent => 'Joriy parol';
+
+  @override
+  String get passwordNew => 'Yangi parol';
+
+  @override
+  String get passwordChanged => 'Parol o‘zgardi. Boshqa qurilmalardan chiqildi.';
+
+  @override
+  String get sessionsTitle => 'Faol qurilmalar';
+
+  @override
+  String get sessionsCurrent => 'Shu qurilma';
+
+  @override
+  String get sessionsRevoke => 'Chiqarish';
+
+  @override
+  String get sessionsRevokeTitle => 'Qurilma chiqarilsinmi?';
+
+  @override
+  String sessionsRevokeBody(String name) {
+    return '$name qayta kirishi kerak bo‘ladi.';
+  }
+
+  @override
+  String sessionsLastSeen(String date) {
+    return 'Oxirgi faollik: $date';
+  }
+
+  @override
+  String get sessionsUnknownDevice => 'Noma\'lum qurilma';
+
+  @override
+  String get planTitle => 'Tarif';
+
+  @override
+  String get plansTitle => 'Tariflar';
+
+  @override
+  String get planCurrent => 'Joriy tarif';
+
+  @override
+  String get planChoose => 'Tanlash';
+
+  @override
+  String planPerMonth(String price) {
+    return '$price / oy';
+  }
+
+  @override
+  String get planFree => 'Bepul';
+
+  @override
+  String get planUnlimited => 'cheksiz';
+
+  @override
+  String get planFeatureHabits => 'Odatlar va streak';
+
+  @override
+  String get planFeatureMemory => 'Xotira: qaydlar va AI qidiruv';
+
+  @override
+  String get planFeatureVoice => 'Ovozli yordamchi';
+
+  @override
+  String get planFeatureAnalytics => 'Kengaytirilgan tahlil';
+
+  @override
+  String planLimitGoals(String count) {
+    return 'Faol maqsadlar: $count';
+  }
+
+  @override
+  String planLimitAi(String count) {
+    return 'AI xabarlar: kuniga $count';
+  }
+
+  @override
+  String planLimitAnalytics(String count) {
+    return 'Tahlil tarixi: $count oy';
+  }
+
+  @override
+  String get planSeePlans => 'Tariflarni ko‘rish';
+
+  @override
+  String get exportTitle => 'Ma\'lumotlarimni yuklab olish';
+
+  @override
+  String get exportBody => 'Barcha ma\'lumotlaringiz ZIP arxivda (JSON + CSV). Havola 24 soat amal qiladi.';
+
+  @override
+  String get exportStart => 'Arxiv tayyorlash';
+
+  @override
+  String get exportPreparing => 'Tayyorlanmoqda…';
+
+  @override
+  String get exportDownload => 'Yuklab olish';
+
+  @override
+  String get exportFailed => 'Arxivni tayyorlab bo‘lmadi. Qayta urinib ko‘ring.';
+
+  @override
+  String get deleteAccountTitle => 'Hisobni o‘chirish';
+
+  @override
+  String get deleteAccountBody =>
+      'Hisob va barcha ma\'lumotlar 30 kundan keyin butunlay o‘chiriladi. Shu muddat ichida bekor qilish mumkin. Boshqa qurilmalardan chiqiladi.';
+
+  @override
+  String deletionPending(String date) {
+    return 'Hisob $date kuni o‘chiriladi.';
+  }
+
+  @override
+  String get deletionRestore => 'O‘chirishni bekor qilish';
+
+  @override
+  String get deletionRestored => 'Hisob tiklandi';
+
+  @override
+  String get recurringTitle => 'Takroriy to‘lovlar';
+
+  @override
+  String get recurringNew => 'Yangi takroriy to‘lov';
+
+  @override
+  String get recurringEdit => 'Takroriy to‘lov';
+
+  @override
+  String get recurringEmptyTitle => 'Takroriy to‘lov yo‘q';
+
+  @override
+  String get recurringEmptyBody => 'Internet, ijara, maosh — bir marta kiriting, NOVA o‘zi yozib qo‘yadi yoki eslatadi.';
+
+  @override
+  String get recurringFrequency => 'Takrorlanishi';
+
+  @override
+  String get recurringDaily => 'Har kuni';
+
+  @override
+  String get recurringWeekly => 'Har hafta';
+
+  @override
+  String get recurringMonthly => 'Har oy';
+
+  @override
+  String get recurringYearly => 'Har yil';
+
+  @override
+  String get recurringStarts => 'Birinchi to‘lov sanasi';
+
+  @override
+  String get recurringEnds => 'Tugash sanasi';
+
+  @override
+  String get recurringNoEnd => 'Muddatsiz';
+
+  @override
+  String get recurringAuto => 'Avtomatik yozib qo‘yish';
+
+  @override
+  String get recurringAutoHint => 'O‘chiq bo‘lsa, faqat eslatma keladi';
+
+  @override
+  String recurringNext(String date) {
+    return 'Keyingisi: $date';
+  }
+
+  @override
+  String get recurringPaused => 'To‘xtatilgan';
+
+  @override
+  String get recurringPause => 'To‘xtatish';
+
+  @override
+  String get recurringResume => 'Davom ettirish';
+
+  @override
+  String get recurringDeleteBody => 'Oldin yozilgan tranzaksiyalar o‘chirilmaydi.';
 }

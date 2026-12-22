@@ -7,10 +7,14 @@ enum NovaBannerTone { error, success, info }
 
 /// Inline message box (form-level errors, confirmations).
 class NovaBanner extends StatelessWidget {
-  const NovaBanner({super.key, required this.text, this.tone = NovaBannerTone.error});
+  const NovaBanner({super.key, required this.text, this.tone = NovaBannerTone.error, this.actionLabel, this.onAction});
 
   final String text;
   final NovaBannerTone tone;
+
+  /// Optional trailing button (e.g. "See plans").
+  final String? actionLabel;
+  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +36,12 @@ class NovaBanner extends StatelessWidget {
             Expanded(
               child: Text(text, style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: color)),
             ),
+            if (actionLabel != null && onAction != null)
+              TextButton(
+                style: TextButton.styleFrom(foregroundColor: color, visualDensity: VisualDensity.compact),
+                onPressed: onAction,
+                child: Text(actionLabel!),
+              ),
           ],
         ),
       ),
