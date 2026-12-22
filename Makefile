@@ -62,8 +62,11 @@ mobile-test: ## Run Flutter tests
 mobile-analyze: ## Static analysis
 	cd $(MOBILE) && flutter analyze
 
+web-build: ## Build the Flutter web app into infra/deploy/web (OUT=… to change)
+	scripts/build-web.sh
+
 # --- All ------------------------------------------------------------------
 test: backend-test mobile-test ## Run all tests
 check: backend-lint backend-stan mobile-analyze test ## Lint + analyze + test
 
-.PHONY: help up down ps db-shell backend-setup backend-serve backend-queue backend-test backend-lint backend-stan backend-fix mobile-setup mobile-run mobile-test mobile-analyze test check
+.PHONY: help up down ps db-shell backend-setup backend-serve backend-queue backend-test backend-lint backend-stan backend-fix mobile-setup mobile-run mobile-test mobile-analyze web-build test check

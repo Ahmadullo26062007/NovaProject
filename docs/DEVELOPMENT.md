@@ -320,6 +320,14 @@ mobile/lib/
 - Tarif: `plan.features.voice` (Pro), ovoz bilan yozish bilan bitta tekshiruv. Qurilmada ilova tili uchun ovoz bo‘lmasa, qurilma ovozi ishlatiladi va bir marta ogohlantiriladi.
 - Web build'da tugma yo‘q (`speechOutputSupportedProvider`). Android `<queries>` → `android.intent.action.TTS_SERVICE`; iOS'da ruxsat kerak emas.
 
+### 4.1.16. Bosqich 28 — Web ilovani joylash
+
+- Release web build API'ni o‘zi ochilgan domendagi `/api/v1` dan oladi (`Env.resolveApiUrl`); debug web — `127.0.0.1:8000`, `NOVA_API_URL` har doim ustun.
+- `make web-build` (`scripts/build-web.sh`): `--csp` (eval yo‘q), `--no-web-resources-cdn` (CanvasKit gstatic'dan emas, o‘zimizdan), source map'siz. Natija `infra/deploy/web/` (git'da yo‘q). Skript bo‘sh bo‘lmagan, eski build saqlamagan papkani tozalamaydi.
+- nginx: bitta domen — `/api/` → Laravel, qolgani → web ilova (`web-app.conf`: SPA fallback, gzip, `Cache-Control: no-cache` + ETag, qat'iy CSP, HSTS). API javoblari gzip qilinmaydi (BREACH).
+- CORS: `config/cors.php`, faqat `api/*`, credentials yo‘q, `X-Request-Id` va `Retry-After` ochiq. Production'da standart — begona origin yo‘q; `*` bo‘lsa `nova:security:check` ogohlantiradi. Lokal `flutter run -d chrome` uchun har qanday origin.
+- Tekshirildi: build nginx 1.27 da shu snippet bilan headless Chrome'da CSP xatosiz ochildi; prod `nova.conf` `nginx -t` dan o‘tdi.
+
 ### 4.2. Paketlar
 
 | Paket | Maqsad |
@@ -585,7 +593,7 @@ ikki marta tasdiqlash (409), limitlar, provider xatosi; izolyatsiya (har endpoin
 | Hisobni o‘chirish | 30 kun grace → job barcha ma'lumotni hard delete qiladi (cascade) + fayllar |
 | Data export | ZIP (JSON+CSV), signed URL, 24 soat amal qiladi |
 | Maxfiy maydonlar | `notes.content` — `encrypted` cast; qarz kontragent telefoni — encrypted |
-| Headerlar | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, CORS faqat ruxsat etilgan originlar |
+| Headerlar | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`. CORS: `config/cors.php`, `NOVA_CORS_ORIGINS` (production standarti — hech qaysi begona origin; credentials yo‘q). Web ilova: `infra/deploy/nginx/web-app.conf` dagi CSP |
 | Dependency | `composer audit`, `flutter pub outdated`, Dependabot |
 
 ---

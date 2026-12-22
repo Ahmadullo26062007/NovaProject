@@ -60,6 +60,7 @@ make help            # barcha buyruqlar
 | 25. Ovozli va hujjatli qaydlar | ✅ |
 | 26. AI yordamchiga ovoz bilan yozish | ✅ |
 | 27. Javobni ovoz chiqarib o‘qish | ✅ |
+| 28. Web ilovani joylash (nginx, CSP, CORS) | ✅ |
 
 ### Mobil ilovani ishga tushirish
 

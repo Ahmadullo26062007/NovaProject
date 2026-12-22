@@ -20,3 +20,6 @@ service-account*.json
 
 # Local tooling
 /tmp/
+
+# Flutter web build for nginx (scripts/build-web.sh)
+/infra/deploy/web/

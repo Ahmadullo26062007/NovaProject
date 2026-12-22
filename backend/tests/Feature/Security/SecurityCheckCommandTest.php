@@ -32,9 +32,13 @@ final class SecurityCheckCommandTest extends TestCase
             'nova.sms.driver' => 'eskiz',
             'nova.push.driver' => 'fcm',
             'nova.memory.embeddings.driver' => 'voyage',
+            'cors.allowed_origins' => [],
         ]);
 
         $this->artisan('nova:security:check')->expectsOutputToContain('Security configuration OK.')->assertSuccessful();
+
+        config(['cors.allowed_origins' => ['*']]);
+        $this->artisan('nova:security:check')->expectsOutputToContain('CORS: any website may call the API')->assertSuccessful();
 
         config(['mail.default' => 'log']);
         $this->artisan('nova:security:check')->expectsOutputToContain('MAIL_MAILER=log')->assertFailed();

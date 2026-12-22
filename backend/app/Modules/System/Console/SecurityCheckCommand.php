@@ -47,6 +47,7 @@ final class SecurityCheckCommand extends Command
 
         $origins = (array) config('cors.allowed_origins', []);
         $check(! (in_array('*', $origins, true) && config('cors.supports_credentials')), 'CORS: "*" together with credentials.');
+        $check(! in_array('*', $origins, true), 'CORS: any website may call the API (NOVA_CORS_ORIGINS=*); list the web app origins instead.', fatal: false);
 
         $check(config('nova.push.driver') === 'fcm', 'Push is off (NOVA_PUSH_DRIVER=none): reminders stay in-app only.', fatal: false);
         $check(config('nova.memory.embeddings.driver') !== 'none', 'Memory semantic search is off (keyword search only).', fatal: false);

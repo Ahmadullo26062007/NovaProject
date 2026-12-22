@@ -49,6 +49,16 @@ curl -fsS https://<api-domain>/api/v1/health
 
 Zaxira nusxa: `pg_dump` har kuni serverdan tashqariga olinadi (masalan, S3 ga). Tiklashni oyiga bir marta sinab ko‘rish kerak.
 
+### Web ilova
+
+```bash
+make web-build                     # yoki: OUT=/srv/nova-web NOVA_ENV=production SENTRY_DSN=… scripts/build-web.sh
+$C up -d web                       # nginx infra/deploy/web papkasini (NOVA_WEB_DIR) o‘qiydi
+curl -fsSI https://<domain>/ | grep -i content-security-policy
+```
+
+Web ilova API bilan bitta domenda ishlaydi, CORS kerak emas. Har deployda web ham qayta build qilinadi (API bilan bir xil commit).
+
 ## 4. Android — Google Play internal testing
 
 1. 🔑6 Upload keystore yaratish (bir marta, xavfsiz joyda saqlanadi):
