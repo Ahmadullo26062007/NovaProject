@@ -18,6 +18,7 @@ import '../data/money_models.dart';
 import '../data/money_providers.dart';
 import '../data/money_repository.dart';
 import '../widgets/money_visuals.dart';
+import '../../../core/sync/sync_engine.dart';
 
 /// Prefill text for an amount field: "150000.50" → "150 000,5".
 String amountToInput(Money m) =>
@@ -130,12 +131,17 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
     final repo = ref.read(moneyRepositoryProvider);
     try {
       if (_editing) {
-        await repo.updateTransaction(widget.existing!.id, input, baseRevision: widget.existing!.revision);
+        await repo.updateTransaction(widget.existing!.id, input, baseRevision: widget.existing!.revision, before: widget.existing);
       } else {
         await repo.createTransaction(input, id: _createId);
       }
       invalidateMoney(ref);
       if (mounted) Navigator.of(context).pop();
+    } on SavedOffline {
+      invalidateMoney(ref);
+      if (!mounted) return;
+      Navigator.of(context).pop();
+      showSnack(context, context.l10n.savedOffline);
     } on ApiException catch (e) {
       if (!mounted) return;
       if (e.kind == ApiErrorKind.conflict && e.details.containsKey('server_record')) {
@@ -161,6 +167,12 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
       if (mounted) {
         Navigator.of(context).pop();
         showSnack(context, l10n.deleted);
+      }
+    } on SavedOffline {
+      invalidateMoney(ref);
+      if (mounted) {
+        Navigator.of(context).pop();
+        showSnack(context, l10n.savedOffline);
       }
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e);

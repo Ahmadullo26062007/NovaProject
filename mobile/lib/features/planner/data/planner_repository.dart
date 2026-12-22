@@ -1,12 +1,20 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../core/database/app_database.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/network/api_exception.dart';
 import '../../../core/providers.dart';
+import '../../../core/sync/sync_engine.dart';
+import '../../../core/sync/sync_providers.dart';
 import '../../../core/utils/date_time.dart';
 import 'planner_models.dart';
 
-final plannerRepositoryProvider = Provider<PlannerRepository>((ref) => PlannerRepository(ref.watch(apiClientProvider)));
+final plannerRepositoryProvider = Provider<PlannerRepository>(
+  (ref) => PlannerRepository(ref.watch(apiClientProvider), ref.watch(appDatabaseProvider), ref.watch(syncEngineProvider)),
+);
 
 enum EditScope { single, series }
 
@@ -56,13 +64,34 @@ class TaskInput {
 }
 
 class PlannerRepository {
-  PlannerRepository(this._api);
+  PlannerRepository(this._api, [this._db, this._sync]);
 
   final ApiClient _api;
+  final AppDatabase? _db;
+  final SyncEngine? _sync;
   static const _uuid = Uuid();
 
-  Future<PlannerDay> day(DateTime date) async =>
-      PlannerDay.fromJson((await _api.get('/planner/day', query: {'date': formatDay(date)})).map);
+  Future<PlannerDay> day(DateTime date) async {
+    try {
+      return PlannerDay.fromJson((await _api.get('/planner/day', query: {'date': formatDay(date)})).map);
+    } on ApiException catch (e) {
+      if (e.kind != ApiErrorKind.network || _db == null) rethrow;
+      return _cachedDay(date);
+    }
+  }
+
+  /// Offline view of a day from the synced copy (planned payments need the server).
+  Future<PlannerDay> _cachedDay(DateTime date) async {
+    final day = DateTime(date.year, date.month, date.day);
+    final tasks = (await _db!.records('tasks')).map((r) => Task.fromJson((jsonDecode(r.json) as Map).cast<String, Object?>())).toList();
+    bool open(Task t) => t.status == TaskStatus.pending || t.status == TaskStatus.inProgress;
+    return PlannerDay(
+      date: day,
+      tasks: tasks.where((t) => t.scheduledFor == day && t.status != TaskStatus.cancelled).toList(),
+      overdue: tasks.where((t) => open(t) && t.scheduledFor != null && t.scheduledFor!.isBefore(day)).toList(),
+      payments: const [],
+    );
+  }
 
   /// [anyDay] may be any day of the week: the server moves it to the user's week start.
   Future<PlannerWeek> week(DateTime anyDay) async =>
@@ -74,17 +103,47 @@ class PlannerRepository {
     return ((data['days'] as List?) ?? const []).map((e) => CalendarDay.fromJson((e as Map).cast<String, Object?>())).toList();
   }
 
-  Future<Task> createTask(TaskInput input, {required String id}) async =>
-      Task.fromJson((await _api.post('/tasks', body: {'id': id, ...input.toJson()})).map);
+  Future<Task> createTask(TaskInput input, {required String id}) => onlineOrQueue(
+    _sync,
+    () async => Task.fromJson((await _api.post('/tasks', body: {'id': id, ...input.toJson()})).map),
+    (sync) => sync.enqueue(entity: 'tasks', op: 'create', recordId: id, data: input.toJson()),
+  );
 
-  Future<Task> updateTask(String id, TaskInput input, {required int baseRevision, EditScope scope = EditScope.single}) async =>
-      Task.fromJson((await _api.patch('/tasks/$id', body: {...input.toJson(), 'base_revision': baseRevision, 'scope': scope.name})).map);
+  /// Offline only a single occurrence can be edited (series edits need the server).
+  Future<Task> updateTask(String id, TaskInput input, {required int baseRevision, EditScope scope = EditScope.single, Task? before}) =>
+      onlineOrQueue(
+        scope == EditScope.single ? _sync : null,
+        () async => Task.fromJson(
+          (await _api.patch('/tasks/$id', body: {...input.toJson(), 'base_revision': baseRevision, 'scope': scope.name})).map,
+        ),
+        (sync) => sync.enqueue(
+          entity: 'tasks',
+          op: 'update',
+          recordId: id,
+          data: input.toJson(),
+          baseRevision: baseRevision,
+          base: before?.syncBase(),
+        ),
+      );
 
-  Future<void> deleteTask(String id, {required int baseRevision, EditScope scope = EditScope.single}) =>
-      _api.delete('/tasks/$id', query: {'base_revision': baseRevision, 'scope': scope.name});
+  Future<void> deleteTask(String id, {required int baseRevision, EditScope scope = EditScope.single}) => onlineOrQueue(
+    scope == EditScope.single ? _sync : null,
+    () => _api.delete('/tasks/$id', query: {'base_revision': baseRevision, 'scope': scope.name}),
+    (sync) => sync.enqueue(entity: 'tasks', op: 'delete', recordId: id, baseRevision: baseRevision),
+  );
 
-  Future<Task> setDone(String id, {required bool done}) async =>
-      Task.fromJson((await _api.post('/tasks/$id/${done ? 'complete' : 'reopen'}')).map);
+  Future<Task> setDone(Task task, {required bool done}) => onlineOrQueue(
+    _sync,
+    () async => Task.fromJson((await _api.post('/tasks/${task.id}/${done ? 'complete' : 'reopen'}')).map),
+    (sync) => sync.enqueue(
+      entity: 'tasks',
+      op: 'update',
+      recordId: task.id,
+      data: {'status': done ? 'completed' : 'pending'},
+      baseRevision: task.revision,
+      base: {'status': task.status.wire},
+    ),
+  );
 
   // ---- reminders attached to a task
   Future<List<Reminder>> reminders(String taskId) async => (await _api.get(

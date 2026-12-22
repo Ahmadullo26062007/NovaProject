@@ -1,13 +1,21 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../core/database/app_database.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/network/api_exception.dart';
 import '../../../core/providers.dart';
+import '../../../core/sync/sync_engine.dart';
+import '../../../core/sync/sync_providers.dart';
 import '../../../core/utils/date_time.dart';
 import 'money_models.dart';
 
-final moneyRepositoryProvider = Provider<MoneyRepository>((ref) => MoneyRepository(ref.watch(apiClientProvider)));
+final moneyRepositoryProvider = Provider<MoneyRepository>(
+  (ref) => MoneyRepository(ref.watch(apiClientProvider), ref.watch(appDatabaseProvider), ref.watch(syncEngineProvider)),
+);
 
 /// Filters for GET /transactions.
 class TxFilter {
@@ -76,9 +84,11 @@ class TxInput {
 }
 
 class MoneyRepository {
-  MoneyRepository(this._api);
+  MoneyRepository(this._api, [this._db, this._sync]);
 
   final ApiClient _api;
+  final AppDatabase? _db;
+  final SyncEngine? _sync;
   static const _uuid = Uuid();
 
   static String _day(DateTime d) => DateFormat('yyyy-MM-dd').format(d);
@@ -125,20 +135,52 @@ class MoneyRepository {
 
   // ---- transactions
   Future<PageOf<Transaction>> transactions(TxFilter filter, {String? cursor, int perPage = 30}) async {
-    final r = await _api.get('/transactions', query: {...filter.toQuery(), 'per_page': perPage, 'cursor': ?cursor});
-    final pagination = r.meta['pagination'] is Map ? asJson(r.meta['pagination']) : const <String, Object?>{};
-    return PageOf(r.list.map(Transaction.fromJson).toList(), nextCursor: pagination['next_cursor'] as String?);
+    try {
+      final r = await _api.get('/transactions', query: {...filter.toQuery(), 'per_page': perPage, 'cursor': ?cursor});
+      final pagination = r.meta['pagination'] is Map ? asJson(r.meta['pagination']) : const <String, Object?>{};
+      return PageOf(r.list.map(Transaction.fromJson).toList(), nextCursor: pagination['next_cursor'] as String?);
+    } on ApiException catch (e) {
+      // Offline: the synced copy (first page only; search needs the server).
+      if (e.kind != ApiErrorKind.network || _db == null || cursor != null || (filter.query?.trim().isNotEmpty ?? false)) rethrow;
+      final cached = (await _db.records('transactions')).map((r) => asJson(jsonDecode(r.json))).map(Transaction.fromJson).where((t) {
+        if (filter.type != null && t.type != filter.type) return false;
+        if (filter.walletId != null && t.walletId != filter.walletId && t.transferWalletId != filter.walletId) return false;
+        return filter.categoryId == null || t.categoryId == filter.categoryId;
+      }).toList()..sort((a, b) => b.occurredAt.compareTo(a.occurredAt));
+      return PageOf(cached.take(perPage).toList());
+    }
   }
 
   /// The client picks the id (UUID v7): a retried create returns the same record (idempotent).
-  Future<Transaction> createTransaction(TxInput input, {String? id}) async =>
-      Transaction.fromJson((await _api.post('/transactions', body: {'id': id ?? _uuid.v7(), ...input.toJson()})).map);
+  /// Offline, the create is queued and [SavedOffline] is thrown.
+  Future<Transaction> createTransaction(TxInput input, {String? id}) {
+    final recordId = id ?? _uuid.v7();
+    final body = {'id': recordId, ...input.toJson()};
+    return onlineOrQueue(
+      _sync,
+      () async => Transaction.fromJson((await _api.post('/transactions', body: body)).map),
+      (sync) => sync.enqueue(entity: 'transactions', op: 'create', recordId: recordId, data: input.toJson()),
+    );
+  }
 
-  Future<Transaction> updateTransaction(String id, TxInput input, {required int baseRevision}) async =>
-      Transaction.fromJson((await _api.patch('/transactions/$id', body: {...input.toJson(), 'base_revision': baseRevision})).map);
+  Future<Transaction> updateTransaction(String id, TxInput input, {required int baseRevision, Transaction? before}) => onlineOrQueue(
+    _sync,
+    () async => Transaction.fromJson((await _api.patch('/transactions/$id', body: {...input.toJson(), 'base_revision': baseRevision})).map),
+    (sync) => sync.enqueue(
+      entity: 'transactions',
+      op: 'update',
+      recordId: id,
+      data: input.toJson(),
+      baseRevision: baseRevision,
+      base: before?.syncBase(),
+    ),
+  );
 
-  Future<void> deleteTransaction(String id, {required int baseRevision}) =>
-      _api.delete('/transactions/$id', query: {'base_revision': baseRevision});
+  Future<void> deleteTransaction(String id, {required int baseRevision}) => onlineOrQueue(
+    _sync,
+    () => _api.delete('/transactions/$id', query: {'base_revision': baseRevision}),
+    (sync) => sync.enqueue(entity: 'transactions', op: 'delete', recordId: id, baseRevision: baseRevision),
+  );
 
   // ---- budgets
   Future<List<Budget>> budgets() async => (await _api.get('/budgets')).list.map(Budget.fromJson).toList();

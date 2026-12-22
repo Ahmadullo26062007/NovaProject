@@ -37,7 +37,7 @@ abstract class SyncableModel extends Model
     /**
      * @var list<string>
      */
-    protected $guarded = ['revision', 'user_id', 'created_at', 'updated_at', 'deleted_at'];
+    protected $guarded = ['revision', 'revision_xid', 'user_id', 'created_at', 'updated_at', 'deleted_at'];
 
     protected static function booted(): void
     {

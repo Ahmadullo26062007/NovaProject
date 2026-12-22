@@ -8,50 +8,77 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $OutboxEntriesTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  static const VerificationMeta _mutationIdMeta = const VerificationMeta('mutationId');
   @override
-  late final GeneratedColumn<String> id = GeneratedColumn<String>(
-    'id',
+  late final GeneratedColumn<String> mutationId = GeneratedColumn<String>(
+    'mutation_id',
     aliasedName,
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _methodMeta = const VerificationMeta('method');
+  static const VerificationMeta _entityMeta = const VerificationMeta('entity');
   @override
-  late final GeneratedColumn<String> method = GeneratedColumn<String>(
-    'method',
-    aliasedName,
-    false,
-    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 3, maxTextLength: 6),
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _pathMeta = const VerificationMeta('path');
-  @override
-  late final GeneratedColumn<String> path = GeneratedColumn<String>(
-    'path',
+  late final GeneratedColumn<String> entity = GeneratedColumn<String>(
+    'entity',
     aliasedName,
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _bodyMeta = const VerificationMeta('body');
+  static const VerificationMeta _opMeta = const VerificationMeta('op');
   @override
-  late final GeneratedColumn<String> body = GeneratedColumn<String>(
-    'body',
+  late final GeneratedColumn<String> op = GeneratedColumn<String>(
+    'op',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordIdMeta = const VerificationMeta('recordId');
+  @override
+  late final GeneratedColumn<String> recordId = GeneratedColumn<String>(
+    'record_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _baseRevisionMeta = const VerificationMeta('baseRevision');
+  @override
+  late final GeneratedColumn<int> baseRevision = GeneratedColumn<int>(
+    'base_revision',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _dataMeta = const VerificationMeta('data');
+  @override
+  late final GeneratedColumn<String> data = GeneratedColumn<String>(
+    'data',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  static const VerificationMeta _baseMeta = const VerificationMeta('base');
+  @override
+  late final GeneratedColumn<String> base = GeneratedColumn<String>(
+    'base',
     aliasedName,
     true,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta('idempotencyKey');
+  static const VerificationMeta _clientUpdatedAtMeta = const VerificationMeta('clientUpdatedAt');
   @override
-  late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
-    'idempotency_key',
+  late final GeneratedColumn<DateTime> clientUpdatedAt = GeneratedColumn<DateTime>(
+    'client_updated_at',
     aliasedName,
     false,
-    type: DriftSqlType.string,
+    type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
   static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
@@ -63,18 +90,8 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _attemptsMeta = const VerificationMeta('attempts');
   @override
-  late final GeneratedColumn<int> attempts = GeneratedColumn<int>(
-    'attempts',
-    aliasedName,
-    false,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-    defaultValue: const Constant(0),
-  );
-  @override
-  List<GeneratedColumn> get $columns => [id, method, path, body, idempotencyKey, createdAt, attempts];
+  List<GeneratedColumn> get $columns => [mutationId, entity, op, recordId, baseRevision, data, base, clientUpdatedAt, createdAt];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -84,53 +101,63 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
   VerificationContext validateIntegrity(Insertable<OutboxEntry> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
-    if (data.containsKey('id')) {
-      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    if (data.containsKey('mutation_id')) {
+      context.handle(_mutationIdMeta, mutationId.isAcceptableOrUnknown(data['mutation_id']!, _mutationIdMeta));
     } else if (isInserting) {
-      context.missing(_idMeta);
+      context.missing(_mutationIdMeta);
     }
-    if (data.containsKey('method')) {
-      context.handle(_methodMeta, method.isAcceptableOrUnknown(data['method']!, _methodMeta));
+    if (data.containsKey('entity')) {
+      context.handle(_entityMeta, entity.isAcceptableOrUnknown(data['entity']!, _entityMeta));
     } else if (isInserting) {
-      context.missing(_methodMeta);
+      context.missing(_entityMeta);
     }
-    if (data.containsKey('path')) {
-      context.handle(_pathMeta, path.isAcceptableOrUnknown(data['path']!, _pathMeta));
+    if (data.containsKey('op')) {
+      context.handle(_opMeta, op.isAcceptableOrUnknown(data['op']!, _opMeta));
     } else if (isInserting) {
-      context.missing(_pathMeta);
+      context.missing(_opMeta);
     }
-    if (data.containsKey('body')) {
-      context.handle(_bodyMeta, body.isAcceptableOrUnknown(data['body']!, _bodyMeta));
-    }
-    if (data.containsKey('idempotency_key')) {
-      context.handle(_idempotencyKeyMeta, idempotencyKey.isAcceptableOrUnknown(data['idempotency_key']!, _idempotencyKeyMeta));
+    if (data.containsKey('record_id')) {
+      context.handle(_recordIdMeta, recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta));
     } else if (isInserting) {
-      context.missing(_idempotencyKeyMeta);
+      context.missing(_recordIdMeta);
+    }
+    if (data.containsKey('base_revision')) {
+      context.handle(_baseRevisionMeta, baseRevision.isAcceptableOrUnknown(data['base_revision']!, _baseRevisionMeta));
+    }
+    if (data.containsKey('data')) {
+      context.handle(_dataMeta, this.data.isAcceptableOrUnknown(data['data']!, _dataMeta));
+    }
+    if (data.containsKey('base')) {
+      context.handle(_baseMeta, base.isAcceptableOrUnknown(data['base']!, _baseMeta));
+    }
+    if (data.containsKey('client_updated_at')) {
+      context.handle(_clientUpdatedAtMeta, clientUpdatedAt.isAcceptableOrUnknown(data['client_updated_at']!, _clientUpdatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_clientUpdatedAtMeta);
     }
     if (data.containsKey('created_at')) {
       context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
-    if (data.containsKey('attempts')) {
-      context.handle(_attemptsMeta, attempts.isAcceptableOrUnknown(data['attempts']!, _attemptsMeta));
-    }
     return context;
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {id};
+  Set<GeneratedColumn> get $primaryKey => {mutationId};
   @override
   OutboxEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return OutboxEntry(
-      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
-      method: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}method'])!,
-      path: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}path'])!,
-      body: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}body']),
-      idempotencyKey: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}idempotency_key'])!,
+      mutationId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}mutation_id'])!,
+      entity: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}entity'])!,
+      op: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}op'])!,
+      recordId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}record_id'])!,
+      baseRevision: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}base_revision']),
+      data: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}data'])!,
+      base: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}base']),
+      clientUpdatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}client_updated_at'])!,
       createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
-      attempts: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}attempts'])!,
     );
   }
 
@@ -141,206 +168,249 @@ class $OutboxEntriesTable extends OutboxEntries with TableInfo<$OutboxEntriesTab
 }
 
 class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
-  final String id;
-  final String method;
-  final String path;
-  final String? body;
-  final String idempotencyKey;
+  final String mutationId;
+  final String entity;
+  final String op;
+  final String recordId;
+  final int? baseRevision;
+
+  /// JSON: the fields being written (REST shape).
+  final String data;
+
+  /// JSON: the values the edit started from, for field-level merge on the server.
+  final String? base;
+  final DateTime clientUpdatedAt;
   final DateTime createdAt;
-  final int attempts;
   const OutboxEntry({
-    required this.id,
-    required this.method,
-    required this.path,
-    this.body,
-    required this.idempotencyKey,
+    required this.mutationId,
+    required this.entity,
+    required this.op,
+    required this.recordId,
+    this.baseRevision,
+    required this.data,
+    this.base,
+    required this.clientUpdatedAt,
     required this.createdAt,
-    required this.attempts,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
-    map['id'] = Variable<String>(id);
-    map['method'] = Variable<String>(method);
-    map['path'] = Variable<String>(path);
-    if (!nullToAbsent || body != null) {
-      map['body'] = Variable<String>(body);
+    map['mutation_id'] = Variable<String>(mutationId);
+    map['entity'] = Variable<String>(entity);
+    map['op'] = Variable<String>(op);
+    map['record_id'] = Variable<String>(recordId);
+    if (!nullToAbsent || baseRevision != null) {
+      map['base_revision'] = Variable<int>(baseRevision);
     }
-    map['idempotency_key'] = Variable<String>(idempotencyKey);
+    map['data'] = Variable<String>(data);
+    if (!nullToAbsent || base != null) {
+      map['base'] = Variable<String>(base);
+    }
+    map['client_updated_at'] = Variable<DateTime>(clientUpdatedAt);
     map['created_at'] = Variable<DateTime>(createdAt);
-    map['attempts'] = Variable<int>(attempts);
     return map;
   }
 
   OutboxEntriesCompanion toCompanion(bool nullToAbsent) {
     return OutboxEntriesCompanion(
-      id: Value(id),
-      method: Value(method),
-      path: Value(path),
-      body: body == null && nullToAbsent ? const Value.absent() : Value(body),
-      idempotencyKey: Value(idempotencyKey),
+      mutationId: Value(mutationId),
+      entity: Value(entity),
+      op: Value(op),
+      recordId: Value(recordId),
+      baseRevision: baseRevision == null && nullToAbsent ? const Value.absent() : Value(baseRevision),
+      data: Value(data),
+      base: base == null && nullToAbsent ? const Value.absent() : Value(base),
+      clientUpdatedAt: Value(clientUpdatedAt),
       createdAt: Value(createdAt),
-      attempts: Value(attempts),
     );
   }
 
   factory OutboxEntry.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return OutboxEntry(
-      id: serializer.fromJson<String>(json['id']),
-      method: serializer.fromJson<String>(json['method']),
-      path: serializer.fromJson<String>(json['path']),
-      body: serializer.fromJson<String?>(json['body']),
-      idempotencyKey: serializer.fromJson<String>(json['idempotencyKey']),
+      mutationId: serializer.fromJson<String>(json['mutationId']),
+      entity: serializer.fromJson<String>(json['entity']),
+      op: serializer.fromJson<String>(json['op']),
+      recordId: serializer.fromJson<String>(json['recordId']),
+      baseRevision: serializer.fromJson<int?>(json['baseRevision']),
+      data: serializer.fromJson<String>(json['data']),
+      base: serializer.fromJson<String?>(json['base']),
+      clientUpdatedAt: serializer.fromJson<DateTime>(json['clientUpdatedAt']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
-      attempts: serializer.fromJson<int>(json['attempts']),
     );
   }
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
-      'id': serializer.toJson<String>(id),
-      'method': serializer.toJson<String>(method),
-      'path': serializer.toJson<String>(path),
-      'body': serializer.toJson<String?>(body),
-      'idempotencyKey': serializer.toJson<String>(idempotencyKey),
+      'mutationId': serializer.toJson<String>(mutationId),
+      'entity': serializer.toJson<String>(entity),
+      'op': serializer.toJson<String>(op),
+      'recordId': serializer.toJson<String>(recordId),
+      'baseRevision': serializer.toJson<int?>(baseRevision),
+      'data': serializer.toJson<String>(data),
+      'base': serializer.toJson<String?>(base),
+      'clientUpdatedAt': serializer.toJson<DateTime>(clientUpdatedAt),
       'createdAt': serializer.toJson<DateTime>(createdAt),
-      'attempts': serializer.toJson<int>(attempts),
     };
   }
 
   OutboxEntry copyWith({
-    String? id,
-    String? method,
-    String? path,
-    Value<String?> body = const Value.absent(),
-    String? idempotencyKey,
+    String? mutationId,
+    String? entity,
+    String? op,
+    String? recordId,
+    Value<int?> baseRevision = const Value.absent(),
+    String? data,
+    Value<String?> base = const Value.absent(),
+    DateTime? clientUpdatedAt,
     DateTime? createdAt,
-    int? attempts,
   }) => OutboxEntry(
-    id: id ?? this.id,
-    method: method ?? this.method,
-    path: path ?? this.path,
-    body: body.present ? body.value : this.body,
-    idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+    mutationId: mutationId ?? this.mutationId,
+    entity: entity ?? this.entity,
+    op: op ?? this.op,
+    recordId: recordId ?? this.recordId,
+    baseRevision: baseRevision.present ? baseRevision.value : this.baseRevision,
+    data: data ?? this.data,
+    base: base.present ? base.value : this.base,
+    clientUpdatedAt: clientUpdatedAt ?? this.clientUpdatedAt,
     createdAt: createdAt ?? this.createdAt,
-    attempts: attempts ?? this.attempts,
   );
   OutboxEntry copyWithCompanion(OutboxEntriesCompanion data) {
     return OutboxEntry(
-      id: data.id.present ? data.id.value : this.id,
-      method: data.method.present ? data.method.value : this.method,
-      path: data.path.present ? data.path.value : this.path,
-      body: data.body.present ? data.body.value : this.body,
-      idempotencyKey: data.idempotencyKey.present ? data.idempotencyKey.value : this.idempotencyKey,
+      mutationId: data.mutationId.present ? data.mutationId.value : this.mutationId,
+      entity: data.entity.present ? data.entity.value : this.entity,
+      op: data.op.present ? data.op.value : this.op,
+      recordId: data.recordId.present ? data.recordId.value : this.recordId,
+      baseRevision: data.baseRevision.present ? data.baseRevision.value : this.baseRevision,
+      data: data.data.present ? data.data.value : this.data,
+      base: data.base.present ? data.base.value : this.base,
+      clientUpdatedAt: data.clientUpdatedAt.present ? data.clientUpdatedAt.value : this.clientUpdatedAt,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
-      attempts: data.attempts.present ? data.attempts.value : this.attempts,
     );
   }
 
   @override
   String toString() {
     return (StringBuffer('OutboxEntry(')
-          ..write('id: $id, ')
-          ..write('method: $method, ')
-          ..write('path: $path, ')
-          ..write('body: $body, ')
-          ..write('idempotencyKey: $idempotencyKey, ')
-          ..write('createdAt: $createdAt, ')
-          ..write('attempts: $attempts')
+          ..write('mutationId: $mutationId, ')
+          ..write('entity: $entity, ')
+          ..write('op: $op, ')
+          ..write('recordId: $recordId, ')
+          ..write('baseRevision: $baseRevision, ')
+          ..write('data: $data, ')
+          ..write('base: $base, ')
+          ..write('clientUpdatedAt: $clientUpdatedAt, ')
+          ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, method, path, body, idempotencyKey, createdAt, attempts);
+  int get hashCode => Object.hash(mutationId, entity, op, recordId, baseRevision, data, base, clientUpdatedAt, createdAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is OutboxEntry &&
-          other.id == this.id &&
-          other.method == this.method &&
-          other.path == this.path &&
-          other.body == this.body &&
-          other.idempotencyKey == this.idempotencyKey &&
-          other.createdAt == this.createdAt &&
-          other.attempts == this.attempts);
+          other.mutationId == this.mutationId &&
+          other.entity == this.entity &&
+          other.op == this.op &&
+          other.recordId == this.recordId &&
+          other.baseRevision == this.baseRevision &&
+          other.data == this.data &&
+          other.base == this.base &&
+          other.clientUpdatedAt == this.clientUpdatedAt &&
+          other.createdAt == this.createdAt);
 }
 
 class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
-  final Value<String> id;
-  final Value<String> method;
-  final Value<String> path;
-  final Value<String?> body;
-  final Value<String> idempotencyKey;
+  final Value<String> mutationId;
+  final Value<String> entity;
+  final Value<String> op;
+  final Value<String> recordId;
+  final Value<int?> baseRevision;
+  final Value<String> data;
+  final Value<String?> base;
+  final Value<DateTime> clientUpdatedAt;
   final Value<DateTime> createdAt;
-  final Value<int> attempts;
   final Value<int> rowid;
   const OutboxEntriesCompanion({
-    this.id = const Value.absent(),
-    this.method = const Value.absent(),
-    this.path = const Value.absent(),
-    this.body = const Value.absent(),
-    this.idempotencyKey = const Value.absent(),
+    this.mutationId = const Value.absent(),
+    this.entity = const Value.absent(),
+    this.op = const Value.absent(),
+    this.recordId = const Value.absent(),
+    this.baseRevision = const Value.absent(),
+    this.data = const Value.absent(),
+    this.base = const Value.absent(),
+    this.clientUpdatedAt = const Value.absent(),
     this.createdAt = const Value.absent(),
-    this.attempts = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   OutboxEntriesCompanion.insert({
-    required String id,
-    required String method,
-    required String path,
-    this.body = const Value.absent(),
-    required String idempotencyKey,
+    required String mutationId,
+    required String entity,
+    required String op,
+    required String recordId,
+    this.baseRevision = const Value.absent(),
+    this.data = const Value.absent(),
+    this.base = const Value.absent(),
+    required DateTime clientUpdatedAt,
     required DateTime createdAt,
-    this.attempts = const Value.absent(),
     this.rowid = const Value.absent(),
-  }) : id = Value(id),
-       method = Value(method),
-       path = Value(path),
-       idempotencyKey = Value(idempotencyKey),
+  }) : mutationId = Value(mutationId),
+       entity = Value(entity),
+       op = Value(op),
+       recordId = Value(recordId),
+       clientUpdatedAt = Value(clientUpdatedAt),
        createdAt = Value(createdAt);
   static Insertable<OutboxEntry> custom({
-    Expression<String>? id,
-    Expression<String>? method,
-    Expression<String>? path,
-    Expression<String>? body,
-    Expression<String>? idempotencyKey,
+    Expression<String>? mutationId,
+    Expression<String>? entity,
+    Expression<String>? op,
+    Expression<String>? recordId,
+    Expression<int>? baseRevision,
+    Expression<String>? data,
+    Expression<String>? base,
+    Expression<DateTime>? clientUpdatedAt,
     Expression<DateTime>? createdAt,
-    Expression<int>? attempts,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
-      if (id != null) 'id': id,
-      if (method != null) 'method': method,
-      if (path != null) 'path': path,
-      if (body != null) 'body': body,
-      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
+      if (mutationId != null) 'mutation_id': mutationId,
+      if (entity != null) 'entity': entity,
+      if (op != null) 'op': op,
+      if (recordId != null) 'record_id': recordId,
+      if (baseRevision != null) 'base_revision': baseRevision,
+      if (data != null) 'data': data,
+      if (base != null) 'base': base,
+      if (clientUpdatedAt != null) 'client_updated_at': clientUpdatedAt,
       if (createdAt != null) 'created_at': createdAt,
-      if (attempts != null) 'attempts': attempts,
       if (rowid != null) 'rowid': rowid,
     });
   }
 
   OutboxEntriesCompanion copyWith({
-    Value<String>? id,
-    Value<String>? method,
-    Value<String>? path,
-    Value<String?>? body,
-    Value<String>? idempotencyKey,
+    Value<String>? mutationId,
+    Value<String>? entity,
+    Value<String>? op,
+    Value<String>? recordId,
+    Value<int?>? baseRevision,
+    Value<String>? data,
+    Value<String?>? base,
+    Value<DateTime>? clientUpdatedAt,
     Value<DateTime>? createdAt,
-    Value<int>? attempts,
     Value<int>? rowid,
   }) {
     return OutboxEntriesCompanion(
-      id: id ?? this.id,
-      method: method ?? this.method,
-      path: path ?? this.path,
-      body: body ?? this.body,
-      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+      mutationId: mutationId ?? this.mutationId,
+      entity: entity ?? this.entity,
+      op: op ?? this.op,
+      recordId: recordId ?? this.recordId,
+      baseRevision: baseRevision ?? this.baseRevision,
+      data: data ?? this.data,
+      base: base ?? this.base,
+      clientUpdatedAt: clientUpdatedAt ?? this.clientUpdatedAt,
       createdAt: createdAt ?? this.createdAt,
-      attempts: attempts ?? this.attempts,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -348,26 +418,32 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
-    if (id.present) {
-      map['id'] = Variable<String>(id.value);
+    if (mutationId.present) {
+      map['mutation_id'] = Variable<String>(mutationId.value);
     }
-    if (method.present) {
-      map['method'] = Variable<String>(method.value);
+    if (entity.present) {
+      map['entity'] = Variable<String>(entity.value);
     }
-    if (path.present) {
-      map['path'] = Variable<String>(path.value);
+    if (op.present) {
+      map['op'] = Variable<String>(op.value);
     }
-    if (body.present) {
-      map['body'] = Variable<String>(body.value);
+    if (recordId.present) {
+      map['record_id'] = Variable<String>(recordId.value);
     }
-    if (idempotencyKey.present) {
-      map['idempotency_key'] = Variable<String>(idempotencyKey.value);
+    if (baseRevision.present) {
+      map['base_revision'] = Variable<int>(baseRevision.value);
+    }
+    if (data.present) {
+      map['data'] = Variable<String>(data.value);
+    }
+    if (base.present) {
+      map['base'] = Variable<String>(base.value);
+    }
+    if (clientUpdatedAt.present) {
+      map['client_updated_at'] = Variable<DateTime>(clientUpdatedAt.value);
     }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
-    }
-    if (attempts.present) {
-      map['attempts'] = Variable<int>(attempts.value);
     }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
@@ -378,13 +454,821 @@ class OutboxEntriesCompanion extends UpdateCompanion<OutboxEntry> {
   @override
   String toString() {
     return (StringBuffer('OutboxEntriesCompanion(')
-          ..write('id: $id, ')
-          ..write('method: $method, ')
-          ..write('path: $path, ')
-          ..write('body: $body, ')
-          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('mutationId: $mutationId, ')
+          ..write('entity: $entity, ')
+          ..write('op: $op, ')
+          ..write('recordId: $recordId, ')
+          ..write('baseRevision: $baseRevision, ')
+          ..write('data: $data, ')
+          ..write('base: $base, ')
+          ..write('clientUpdatedAt: $clientUpdatedAt, ')
           ..write('createdAt: $createdAt, ')
-          ..write('attempts: $attempts, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CachedRecordsTable extends CachedRecords with TableInfo<$CachedRecordsTable, CachedRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CachedRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _entityMeta = const VerificationMeta('entity');
+  @override
+  late final GeneratedColumn<String> entity = GeneratedColumn<String>(
+    'entity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _jsonMeta = const VerificationMeta('json');
+  @override
+  late final GeneratedColumn<String> json = GeneratedColumn<String>(
+    'json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionMeta = const VerificationMeta('revision');
+  @override
+  late final GeneratedColumn<int> revision = GeneratedColumn<int>(
+    'revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [entity, id, json, revision];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cached_records';
+  @override
+  VerificationContext validateIntegrity(Insertable<CachedRecord> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('entity')) {
+      context.handle(_entityMeta, entity.isAcceptableOrUnknown(data['entity']!, _entityMeta));
+    } else if (isInserting) {
+      context.missing(_entityMeta);
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('json')) {
+      context.handle(_jsonMeta, json.isAcceptableOrUnknown(data['json']!, _jsonMeta));
+    } else if (isInserting) {
+      context.missing(_jsonMeta);
+    }
+    if (data.containsKey('revision')) {
+      context.handle(_revisionMeta, revision.isAcceptableOrUnknown(data['revision']!, _revisionMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {entity, id};
+  @override
+  CachedRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CachedRecord(
+      entity: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}entity'])!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      json: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}json'])!,
+      revision: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}revision'])!,
+    );
+  }
+
+  @override
+  $CachedRecordsTable createAlias(String alias) {
+    return $CachedRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class CachedRecord extends DataClass implements Insertable<CachedRecord> {
+  final String entity;
+  final String id;
+  final String json;
+  final int revision;
+  const CachedRecord({required this.entity, required this.id, required this.json, required this.revision});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['entity'] = Variable<String>(entity);
+    map['id'] = Variable<String>(id);
+    map['json'] = Variable<String>(json);
+    map['revision'] = Variable<int>(revision);
+    return map;
+  }
+
+  CachedRecordsCompanion toCompanion(bool nullToAbsent) {
+    return CachedRecordsCompanion(entity: Value(entity), id: Value(id), json: Value(json), revision: Value(revision));
+  }
+
+  factory CachedRecord.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CachedRecord(
+      entity: serializer.fromJson<String>(json['entity']),
+      id: serializer.fromJson<String>(json['id']),
+      json: serializer.fromJson<String>(json['json']),
+      revision: serializer.fromJson<int>(json['revision']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'entity': serializer.toJson<String>(entity),
+      'id': serializer.toJson<String>(id),
+      'json': serializer.toJson<String>(json),
+      'revision': serializer.toJson<int>(revision),
+    };
+  }
+
+  CachedRecord copyWith({String? entity, String? id, String? json, int? revision}) =>
+      CachedRecord(entity: entity ?? this.entity, id: id ?? this.id, json: json ?? this.json, revision: revision ?? this.revision);
+  CachedRecord copyWithCompanion(CachedRecordsCompanion data) {
+    return CachedRecord(
+      entity: data.entity.present ? data.entity.value : this.entity,
+      id: data.id.present ? data.id.value : this.id,
+      json: data.json.present ? data.json.value : this.json,
+      revision: data.revision.present ? data.revision.value : this.revision,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedRecord(')
+          ..write('entity: $entity, ')
+          ..write('id: $id, ')
+          ..write('json: $json, ')
+          ..write('revision: $revision')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(entity, id, json, revision);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CachedRecord &&
+          other.entity == this.entity &&
+          other.id == this.id &&
+          other.json == this.json &&
+          other.revision == this.revision);
+}
+
+class CachedRecordsCompanion extends UpdateCompanion<CachedRecord> {
+  final Value<String> entity;
+  final Value<String> id;
+  final Value<String> json;
+  final Value<int> revision;
+  final Value<int> rowid;
+  const CachedRecordsCompanion({
+    this.entity = const Value.absent(),
+    this.id = const Value.absent(),
+    this.json = const Value.absent(),
+    this.revision = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CachedRecordsCompanion.insert({
+    required String entity,
+    required String id,
+    required String json,
+    this.revision = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : entity = Value(entity),
+       id = Value(id),
+       json = Value(json);
+  static Insertable<CachedRecord> custom({
+    Expression<String>? entity,
+    Expression<String>? id,
+    Expression<String>? json,
+    Expression<int>? revision,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (entity != null) 'entity': entity,
+      if (id != null) 'id': id,
+      if (json != null) 'json': json,
+      if (revision != null) 'revision': revision,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CachedRecordsCompanion copyWith({
+    Value<String>? entity,
+    Value<String>? id,
+    Value<String>? json,
+    Value<int>? revision,
+    Value<int>? rowid,
+  }) {
+    return CachedRecordsCompanion(
+      entity: entity ?? this.entity,
+      id: id ?? this.id,
+      json: json ?? this.json,
+      revision: revision ?? this.revision,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (entity.present) {
+      map['entity'] = Variable<String>(entity.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (json.present) {
+      map['json'] = Variable<String>(json.value);
+    }
+    if (revision.present) {
+      map['revision'] = Variable<int>(revision.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedRecordsCompanion(')
+          ..write('entity: $entity, ')
+          ..write('id: $id, ')
+          ..write('json: $json, ')
+          ..write('revision: $revision, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncConflictsTable extends SyncConflicts with TableInfo<$SyncConflictsTable, SyncConflict> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncConflictsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _mutationIdMeta = const VerificationMeta('mutationId');
+  @override
+  late final GeneratedColumn<String> mutationId = GeneratedColumn<String>(
+    'mutation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityMeta = const VerificationMeta('entity');
+  @override
+  late final GeneratedColumn<String> entity = GeneratedColumn<String>(
+    'entity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _opMeta = const VerificationMeta('op');
+  @override
+  late final GeneratedColumn<String> op = GeneratedColumn<String>(
+    'op',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordIdMeta = const VerificationMeta('recordId');
+  @override
+  late final GeneratedColumn<String> recordId = GeneratedColumn<String>(
+    'record_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+    'reason',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _messageMeta = const VerificationMeta('message');
+  @override
+  late final GeneratedColumn<String> message = GeneratedColumn<String>(
+    'message',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fieldsMeta = const VerificationMeta('fields');
+  @override
+  late final GeneratedColumn<String> fields = GeneratedColumn<String>(
+    'fields',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  static const VerificationMeta _localDataMeta = const VerificationMeta('localData');
+  @override
+  late final GeneratedColumn<String> localData = GeneratedColumn<String>(
+    'local_data',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  static const VerificationMeta _serverRecordMeta = const VerificationMeta('serverRecord');
+  @override
+  late final GeneratedColumn<String> serverRecord = GeneratedColumn<String>(
+    'server_record',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    mutationId,
+    entity,
+    op,
+    recordId,
+    status,
+    reason,
+    message,
+    fields,
+    localData,
+    serverRecord,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_conflicts';
+  @override
+  VerificationContext validateIntegrity(Insertable<SyncConflict> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('mutation_id')) {
+      context.handle(_mutationIdMeta, mutationId.isAcceptableOrUnknown(data['mutation_id']!, _mutationIdMeta));
+    } else if (isInserting) {
+      context.missing(_mutationIdMeta);
+    }
+    if (data.containsKey('entity')) {
+      context.handle(_entityMeta, entity.isAcceptableOrUnknown(data['entity']!, _entityMeta));
+    } else if (isInserting) {
+      context.missing(_entityMeta);
+    }
+    if (data.containsKey('op')) {
+      context.handle(_opMeta, op.isAcceptableOrUnknown(data['op']!, _opMeta));
+    } else if (isInserting) {
+      context.missing(_opMeta);
+    }
+    if (data.containsKey('record_id')) {
+      context.handle(_recordIdMeta, recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta));
+    } else if (isInserting) {
+      context.missing(_recordIdMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(_statusMeta, status.isAcceptableOrUnknown(data['status']!, _statusMeta));
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('reason')) {
+      context.handle(_reasonMeta, reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta));
+    }
+    if (data.containsKey('message')) {
+      context.handle(_messageMeta, message.isAcceptableOrUnknown(data['message']!, _messageMeta));
+    }
+    if (data.containsKey('fields')) {
+      context.handle(_fieldsMeta, fields.isAcceptableOrUnknown(data['fields']!, _fieldsMeta));
+    }
+    if (data.containsKey('local_data')) {
+      context.handle(_localDataMeta, localData.isAcceptableOrUnknown(data['local_data']!, _localDataMeta));
+    }
+    if (data.containsKey('server_record')) {
+      context.handle(_serverRecordMeta, serverRecord.isAcceptableOrUnknown(data['server_record']!, _serverRecordMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {mutationId};
+  @override
+  SyncConflict map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncConflict(
+      mutationId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}mutation_id'])!,
+      entity: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}entity'])!,
+      op: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}op'])!,
+      recordId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}record_id'])!,
+      status: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}status'])!,
+      reason: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}reason']),
+      message: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}message']),
+      fields: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}fields'])!,
+      localData: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}local_data'])!,
+      serverRecord: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}server_record']),
+      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+    );
+  }
+
+  @override
+  $SyncConflictsTable createAlias(String alias) {
+    return $SyncConflictsTable(attachedDatabase, alias);
+  }
+}
+
+class SyncConflict extends DataClass implements Insertable<SyncConflict> {
+  final String mutationId;
+  final String entity;
+  final String op;
+  final String recordId;
+
+  /// conflict | rejected
+  final String status;
+  final String? reason;
+  final String? message;
+
+  /// JSON list of field names both sides changed.
+  final String fields;
+  final String localData;
+  final String? serverRecord;
+  final DateTime createdAt;
+  const SyncConflict({
+    required this.mutationId,
+    required this.entity,
+    required this.op,
+    required this.recordId,
+    required this.status,
+    this.reason,
+    this.message,
+    required this.fields,
+    required this.localData,
+    this.serverRecord,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['mutation_id'] = Variable<String>(mutationId);
+    map['entity'] = Variable<String>(entity);
+    map['op'] = Variable<String>(op);
+    map['record_id'] = Variable<String>(recordId);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || reason != null) {
+      map['reason'] = Variable<String>(reason);
+    }
+    if (!nullToAbsent || message != null) {
+      map['message'] = Variable<String>(message);
+    }
+    map['fields'] = Variable<String>(fields);
+    map['local_data'] = Variable<String>(localData);
+    if (!nullToAbsent || serverRecord != null) {
+      map['server_record'] = Variable<String>(serverRecord);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  SyncConflictsCompanion toCompanion(bool nullToAbsent) {
+    return SyncConflictsCompanion(
+      mutationId: Value(mutationId),
+      entity: Value(entity),
+      op: Value(op),
+      recordId: Value(recordId),
+      status: Value(status),
+      reason: reason == null && nullToAbsent ? const Value.absent() : Value(reason),
+      message: message == null && nullToAbsent ? const Value.absent() : Value(message),
+      fields: Value(fields),
+      localData: Value(localData),
+      serverRecord: serverRecord == null && nullToAbsent ? const Value.absent() : Value(serverRecord),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory SyncConflict.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncConflict(
+      mutationId: serializer.fromJson<String>(json['mutationId']),
+      entity: serializer.fromJson<String>(json['entity']),
+      op: serializer.fromJson<String>(json['op']),
+      recordId: serializer.fromJson<String>(json['recordId']),
+      status: serializer.fromJson<String>(json['status']),
+      reason: serializer.fromJson<String?>(json['reason']),
+      message: serializer.fromJson<String?>(json['message']),
+      fields: serializer.fromJson<String>(json['fields']),
+      localData: serializer.fromJson<String>(json['localData']),
+      serverRecord: serializer.fromJson<String?>(json['serverRecord']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'mutationId': serializer.toJson<String>(mutationId),
+      'entity': serializer.toJson<String>(entity),
+      'op': serializer.toJson<String>(op),
+      'recordId': serializer.toJson<String>(recordId),
+      'status': serializer.toJson<String>(status),
+      'reason': serializer.toJson<String?>(reason),
+      'message': serializer.toJson<String?>(message),
+      'fields': serializer.toJson<String>(fields),
+      'localData': serializer.toJson<String>(localData),
+      'serverRecord': serializer.toJson<String?>(serverRecord),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  SyncConflict copyWith({
+    String? mutationId,
+    String? entity,
+    String? op,
+    String? recordId,
+    String? status,
+    Value<String?> reason = const Value.absent(),
+    Value<String?> message = const Value.absent(),
+    String? fields,
+    String? localData,
+    Value<String?> serverRecord = const Value.absent(),
+    DateTime? createdAt,
+  }) => SyncConflict(
+    mutationId: mutationId ?? this.mutationId,
+    entity: entity ?? this.entity,
+    op: op ?? this.op,
+    recordId: recordId ?? this.recordId,
+    status: status ?? this.status,
+    reason: reason.present ? reason.value : this.reason,
+    message: message.present ? message.value : this.message,
+    fields: fields ?? this.fields,
+    localData: localData ?? this.localData,
+    serverRecord: serverRecord.present ? serverRecord.value : this.serverRecord,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  SyncConflict copyWithCompanion(SyncConflictsCompanion data) {
+    return SyncConflict(
+      mutationId: data.mutationId.present ? data.mutationId.value : this.mutationId,
+      entity: data.entity.present ? data.entity.value : this.entity,
+      op: data.op.present ? data.op.value : this.op,
+      recordId: data.recordId.present ? data.recordId.value : this.recordId,
+      status: data.status.present ? data.status.value : this.status,
+      reason: data.reason.present ? data.reason.value : this.reason,
+      message: data.message.present ? data.message.value : this.message,
+      fields: data.fields.present ? data.fields.value : this.fields,
+      localData: data.localData.present ? data.localData.value : this.localData,
+      serverRecord: data.serverRecord.present ? data.serverRecord.value : this.serverRecord,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncConflict(')
+          ..write('mutationId: $mutationId, ')
+          ..write('entity: $entity, ')
+          ..write('op: $op, ')
+          ..write('recordId: $recordId, ')
+          ..write('status: $status, ')
+          ..write('reason: $reason, ')
+          ..write('message: $message, ')
+          ..write('fields: $fields, ')
+          ..write('localData: $localData, ')
+          ..write('serverRecord: $serverRecord, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(mutationId, entity, op, recordId, status, reason, message, fields, localData, serverRecord, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncConflict &&
+          other.mutationId == this.mutationId &&
+          other.entity == this.entity &&
+          other.op == this.op &&
+          other.recordId == this.recordId &&
+          other.status == this.status &&
+          other.reason == this.reason &&
+          other.message == this.message &&
+          other.fields == this.fields &&
+          other.localData == this.localData &&
+          other.serverRecord == this.serverRecord &&
+          other.createdAt == this.createdAt);
+}
+
+class SyncConflictsCompanion extends UpdateCompanion<SyncConflict> {
+  final Value<String> mutationId;
+  final Value<String> entity;
+  final Value<String> op;
+  final Value<String> recordId;
+  final Value<String> status;
+  final Value<String?> reason;
+  final Value<String?> message;
+  final Value<String> fields;
+  final Value<String> localData;
+  final Value<String?> serverRecord;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const SyncConflictsCompanion({
+    this.mutationId = const Value.absent(),
+    this.entity = const Value.absent(),
+    this.op = const Value.absent(),
+    this.recordId = const Value.absent(),
+    this.status = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.message = const Value.absent(),
+    this.fields = const Value.absent(),
+    this.localData = const Value.absent(),
+    this.serverRecord = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncConflictsCompanion.insert({
+    required String mutationId,
+    required String entity,
+    required String op,
+    required String recordId,
+    required String status,
+    this.reason = const Value.absent(),
+    this.message = const Value.absent(),
+    this.fields = const Value.absent(),
+    this.localData = const Value.absent(),
+    this.serverRecord = const Value.absent(),
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : mutationId = Value(mutationId),
+       entity = Value(entity),
+       op = Value(op),
+       recordId = Value(recordId),
+       status = Value(status),
+       createdAt = Value(createdAt);
+  static Insertable<SyncConflict> custom({
+    Expression<String>? mutationId,
+    Expression<String>? entity,
+    Expression<String>? op,
+    Expression<String>? recordId,
+    Expression<String>? status,
+    Expression<String>? reason,
+    Expression<String>? message,
+    Expression<String>? fields,
+    Expression<String>? localData,
+    Expression<String>? serverRecord,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (mutationId != null) 'mutation_id': mutationId,
+      if (entity != null) 'entity': entity,
+      if (op != null) 'op': op,
+      if (recordId != null) 'record_id': recordId,
+      if (status != null) 'status': status,
+      if (reason != null) 'reason': reason,
+      if (message != null) 'message': message,
+      if (fields != null) 'fields': fields,
+      if (localData != null) 'local_data': localData,
+      if (serverRecord != null) 'server_record': serverRecord,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncConflictsCompanion copyWith({
+    Value<String>? mutationId,
+    Value<String>? entity,
+    Value<String>? op,
+    Value<String>? recordId,
+    Value<String>? status,
+    Value<String?>? reason,
+    Value<String?>? message,
+    Value<String>? fields,
+    Value<String>? localData,
+    Value<String?>? serverRecord,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return SyncConflictsCompanion(
+      mutationId: mutationId ?? this.mutationId,
+      entity: entity ?? this.entity,
+      op: op ?? this.op,
+      recordId: recordId ?? this.recordId,
+      status: status ?? this.status,
+      reason: reason ?? this.reason,
+      message: message ?? this.message,
+      fields: fields ?? this.fields,
+      localData: localData ?? this.localData,
+      serverRecord: serverRecord ?? this.serverRecord,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (mutationId.present) {
+      map['mutation_id'] = Variable<String>(mutationId.value);
+    }
+    if (entity.present) {
+      map['entity'] = Variable<String>(entity.value);
+    }
+    if (op.present) {
+      map['op'] = Variable<String>(op.value);
+    }
+    if (recordId.present) {
+      map['record_id'] = Variable<String>(recordId.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (message.present) {
+      map['message'] = Variable<String>(message.value);
+    }
+    if (fields.present) {
+      map['fields'] = Variable<String>(fields.value);
+    }
+    if (localData.present) {
+      map['local_data'] = Variable<String>(localData.value);
+    }
+    if (serverRecord.present) {
+      map['server_record'] = Variable<String>(serverRecord.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncConflictsCompanion(')
+          ..write('mutationId: $mutationId, ')
+          ..write('entity: $entity, ')
+          ..write('op: $op, ')
+          ..write('recordId: $recordId, ')
+          ..write('status: $status, ')
+          ..write('reason: $reason, ')
+          ..write('message: $message, ')
+          ..write('fields: $fields, ')
+          ..write('localData: $localData, ')
+          ..write('serverRecord: $serverRecord, ')
+          ..write('createdAt: $createdAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -548,31 +1432,37 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $OutboxEntriesTable outboxEntries = $OutboxEntriesTable(this);
+  late final $CachedRecordsTable cachedRecords = $CachedRecordsTable(this);
+  late final $SyncConflictsTable syncConflicts = $SyncConflictsTable(this);
   late final $SyncStateTable syncState = $SyncStateTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [outboxEntries, syncState];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [outboxEntries, cachedRecords, syncConflicts, syncState];
 }
 
 typedef $$OutboxEntriesTableCreateCompanionBuilder = OutboxEntriesCompanion Function({
-  required String id,
-  required String method,
-  required String path,
-  Value<String?> body,
-  required String idempotencyKey,
+  required String mutationId,
+  required String entity,
+  required String op,
+  required String recordId,
+  Value<int?> baseRevision,
+  Value<String> data,
+  Value<String?> base,
+  required DateTime clientUpdatedAt,
   required DateTime createdAt,
-  Value<int> attempts,
   Value<int> rowid,
 });
 typedef $$OutboxEntriesTableUpdateCompanionBuilder = OutboxEntriesCompanion Function({
-  Value<String> id,
-  Value<String> method,
-  Value<String> path,
-  Value<String?> body,
-  Value<String> idempotencyKey,
+  Value<String> mutationId,
+  Value<String> entity,
+  Value<String> op,
+  Value<String> recordId,
+  Value<int?> baseRevision,
+  Value<String> data,
+  Value<String?> base,
+  Value<DateTime> clientUpdatedAt,
   Value<DateTime> createdAt,
-  Value<int> attempts,
   Value<int> rowid,
 });
 
@@ -584,19 +1474,24 @@ class $$OutboxEntriesTableFilterComposer extends Composer<_$AppDatabase, $Outbox
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get mutationId => $composableBuilder(column: $table.mutationId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get method => $composableBuilder(column: $table.method, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get entity => $composableBuilder(column: $table.entity, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get path => $composableBuilder(column: $table.path, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get op => $composableBuilder(column: $table.op, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get body => $composableBuilder(column: $table.body, builder: (column) => ColumnFilters(column));
+  ColumnFilters<String> get recordId => $composableBuilder(column: $table.recordId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get idempotencyKey => $composableBuilder(column: $table.idempotencyKey, builder: (column) => ColumnFilters(column));
+  ColumnFilters<int> get baseRevision => $composableBuilder(column: $table.baseRevision, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get data => $composableBuilder(column: $table.data, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get base => $composableBuilder(column: $table.base, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get clientUpdatedAt =>
+      $composableBuilder(column: $table.clientUpdatedAt, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<int> get attempts => $composableBuilder(column: $table.attempts, builder: (column) => ColumnFilters(column));
 }
 
 class $$OutboxEntriesTableOrderingComposer extends Composer<_$AppDatabase, $OutboxEntriesTable> {
@@ -607,20 +1502,24 @@ class $$OutboxEntriesTableOrderingComposer extends Composer<_$AppDatabase, $Outb
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get mutationId => $composableBuilder(column: $table.mutationId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get method => $composableBuilder(column: $table.method, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get entity => $composableBuilder(column: $table.entity, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get path => $composableBuilder(column: $table.path, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get op => $composableBuilder(column: $table.op, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get body => $composableBuilder(column: $table.body, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<String> get recordId => $composableBuilder(column: $table.recordId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get idempotencyKey =>
-      $composableBuilder(column: $table.idempotencyKey, builder: (column) => ColumnOrderings(column));
+  ColumnOrderings<int> get baseRevision => $composableBuilder(column: $table.baseRevision, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get data => $composableBuilder(column: $table.data, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get base => $composableBuilder(column: $table.base, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get clientUpdatedAt =>
+      $composableBuilder(column: $table.clientUpdatedAt, builder: (column) => ColumnOrderings(column));
 
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
-
-  ColumnOrderings<int> get attempts => $composableBuilder(column: $table.attempts, builder: (column) => ColumnOrderings(column));
 }
 
 class $$OutboxEntriesTableAnnotationComposer extends Composer<_$AppDatabase, $OutboxEntriesTable> {
@@ -631,19 +1530,23 @@ class $$OutboxEntriesTableAnnotationComposer extends Composer<_$AppDatabase, $Ou
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get mutationId => $composableBuilder(column: $table.mutationId, builder: (column) => column);
 
-  GeneratedColumn<String> get method => $composableBuilder(column: $table.method, builder: (column) => column);
+  GeneratedColumn<String> get entity => $composableBuilder(column: $table.entity, builder: (column) => column);
 
-  GeneratedColumn<String> get path => $composableBuilder(column: $table.path, builder: (column) => column);
+  GeneratedColumn<String> get op => $composableBuilder(column: $table.op, builder: (column) => column);
 
-  GeneratedColumn<String> get body => $composableBuilder(column: $table.body, builder: (column) => column);
+  GeneratedColumn<String> get recordId => $composableBuilder(column: $table.recordId, builder: (column) => column);
 
-  GeneratedColumn<String> get idempotencyKey => $composableBuilder(column: $table.idempotencyKey, builder: (column) => column);
+  GeneratedColumn<int> get baseRevision => $composableBuilder(column: $table.baseRevision, builder: (column) => column);
+
+  GeneratedColumn<String> get data => $composableBuilder(column: $table.data, builder: (column) => column);
+
+  GeneratedColumn<String> get base => $composableBuilder(column: $table.base, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get clientUpdatedAt => $composableBuilder(column: $table.clientUpdatedAt, builder: (column) => column);
 
   GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
-
-  GeneratedColumn<int> get attempts => $composableBuilder(column: $table.attempts, builder: (column) => column);
 }
 
 class $$OutboxEntriesTableTableManager
@@ -671,42 +1574,50 @@ class $$OutboxEntriesTableTableManager
           createComputedFieldComposer: () => $$OutboxEntriesTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
-                Value<String> id = const Value.absent(),
-                Value<String> method = const Value.absent(),
-                Value<String> path = const Value.absent(),
-                Value<String?> body = const Value.absent(),
-                Value<String> idempotencyKey = const Value.absent(),
+                Value<String> mutationId = const Value.absent(),
+                Value<String> entity = const Value.absent(),
+                Value<String> op = const Value.absent(),
+                Value<String> recordId = const Value.absent(),
+                Value<int?> baseRevision = const Value.absent(),
+                Value<String> data = const Value.absent(),
+                Value<String?> base = const Value.absent(),
+                Value<DateTime> clientUpdatedAt = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
-                Value<int> attempts = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => OutboxEntriesCompanion(
-                id: id,
-                method: method,
-                path: path,
-                body: body,
-                idempotencyKey: idempotencyKey,
+                mutationId: mutationId,
+                entity: entity,
+                op: op,
+                recordId: recordId,
+                baseRevision: baseRevision,
+                data: data,
+                base: base,
+                clientUpdatedAt: clientUpdatedAt,
                 createdAt: createdAt,
-                attempts: attempts,
                 rowid: rowid,
               ),
           createCompanionCallback:
               ({
-                required String id,
-                required String method,
-                required String path,
-                Value<String?> body = const Value.absent(),
-                required String idempotencyKey,
+                required String mutationId,
+                required String entity,
+                required String op,
+                required String recordId,
+                Value<int?> baseRevision = const Value.absent(),
+                Value<String> data = const Value.absent(),
+                Value<String?> base = const Value.absent(),
+                required DateTime clientUpdatedAt,
                 required DateTime createdAt,
-                Value<int> attempts = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => OutboxEntriesCompanion.insert(
-                id: id,
-                method: method,
-                path: path,
-                body: body,
-                idempotencyKey: idempotencyKey,
+                mutationId: mutationId,
+                entity: entity,
+                op: op,
+                recordId: recordId,
+                baseRevision: baseRevision,
+                data: data,
+                base: base,
+                clientUpdatedAt: clientUpdatedAt,
                 createdAt: createdAt,
-                attempts: attempts,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -734,6 +1645,364 @@ typedef $$OutboxEntriesTableProcessedTableManager =
       $$OutboxEntriesTableUpdateCompanionBuilder,
       (OutboxEntry, BaseReferences<_$AppDatabase, $OutboxEntriesTable, OutboxEntry>),
       OutboxEntry,
+      PrefetchHooks Function()
+    >;
+typedef $$CachedRecordsTableCreateCompanionBuilder = CachedRecordsCompanion Function({
+  required String entity,
+  required String id,
+  required String json,
+  Value<int> revision,
+  Value<int> rowid,
+});
+typedef $$CachedRecordsTableUpdateCompanionBuilder = CachedRecordsCompanion Function({
+  Value<String> entity,
+  Value<String> id,
+  Value<String> json,
+  Value<int> revision,
+  Value<int> rowid,
+});
+
+class $$CachedRecordsTableFilterComposer extends Composer<_$AppDatabase, $CachedRecordsTable> {
+  $$CachedRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get entity => $composableBuilder(column: $table.entity, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get json => $composableBuilder(column: $table.json, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get revision => $composableBuilder(column: $table.revision, builder: (column) => ColumnFilters(column));
+}
+
+class $$CachedRecordsTableOrderingComposer extends Composer<_$AppDatabase, $CachedRecordsTable> {
+  $$CachedRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get entity => $composableBuilder(column: $table.entity, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get json => $composableBuilder(column: $table.json, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get revision => $composableBuilder(column: $table.revision, builder: (column) => ColumnOrderings(column));
+}
+
+class $$CachedRecordsTableAnnotationComposer extends Composer<_$AppDatabase, $CachedRecordsTable> {
+  $$CachedRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get entity => $composableBuilder(column: $table.entity, builder: (column) => column);
+
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get json => $composableBuilder(column: $table.json, builder: (column) => column);
+
+  GeneratedColumn<int> get revision => $composableBuilder(column: $table.revision, builder: (column) => column);
+}
+
+class $$CachedRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CachedRecordsTable,
+          CachedRecord,
+          $$CachedRecordsTableFilterComposer,
+          $$CachedRecordsTableOrderingComposer,
+          $$CachedRecordsTableAnnotationComposer,
+          $$CachedRecordsTableCreateCompanionBuilder,
+          $$CachedRecordsTableUpdateCompanionBuilder,
+          (CachedRecord, BaseReferences<_$AppDatabase, $CachedRecordsTable, CachedRecord>),
+          CachedRecord,
+          PrefetchHooks Function()
+        > {
+  $$CachedRecordsTableTableManager(_$AppDatabase db, $CachedRecordsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$CachedRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$CachedRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$CachedRecordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> entity = const Value.absent(),
+            Value<String> id = const Value.absent(),
+            Value<String> json = const Value.absent(),
+            Value<int> revision = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => CachedRecordsCompanion(entity: entity, id: id, json: json, revision: revision, rowid: rowid),
+          createCompanionCallback: ({
+            required String entity,
+            required String id,
+            required String json,
+            Value<int> revision = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => CachedRecordsCompanion.insert(entity: entity, id: id, json: json, revision: revision, rowid: rowid),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CachedRecordsTable, CachedRecord>(table),
+                  BaseReferences<_$AppDatabase, $CachedRecordsTable, CachedRecord>(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CachedRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CachedRecordsTable,
+      CachedRecord,
+      $$CachedRecordsTableFilterComposer,
+      $$CachedRecordsTableOrderingComposer,
+      $$CachedRecordsTableAnnotationComposer,
+      $$CachedRecordsTableCreateCompanionBuilder,
+      $$CachedRecordsTableUpdateCompanionBuilder,
+      (CachedRecord, BaseReferences<_$AppDatabase, $CachedRecordsTable, CachedRecord>),
+      CachedRecord,
+      PrefetchHooks Function()
+    >;
+typedef $$SyncConflictsTableCreateCompanionBuilder = SyncConflictsCompanion Function({
+  required String mutationId,
+  required String entity,
+  required String op,
+  required String recordId,
+  required String status,
+  Value<String?> reason,
+  Value<String?> message,
+  Value<String> fields,
+  Value<String> localData,
+  Value<String?> serverRecord,
+  required DateTime createdAt,
+  Value<int> rowid,
+});
+typedef $$SyncConflictsTableUpdateCompanionBuilder = SyncConflictsCompanion Function({
+  Value<String> mutationId,
+  Value<String> entity,
+  Value<String> op,
+  Value<String> recordId,
+  Value<String> status,
+  Value<String?> reason,
+  Value<String?> message,
+  Value<String> fields,
+  Value<String> localData,
+  Value<String?> serverRecord,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+class $$SyncConflictsTableFilterComposer extends Composer<_$AppDatabase, $SyncConflictsTable> {
+  $$SyncConflictsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get mutationId => $composableBuilder(column: $table.mutationId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get entity => $composableBuilder(column: $table.entity, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get op => $composableBuilder(column: $table.op, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get recordId => $composableBuilder(column: $table.recordId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get status => $composableBuilder(column: $table.status, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get reason => $composableBuilder(column: $table.reason, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get message => $composableBuilder(column: $table.message, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get fields => $composableBuilder(column: $table.fields, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get localData => $composableBuilder(column: $table.localData, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get serverRecord => $composableBuilder(column: $table.serverRecord, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$SyncConflictsTableOrderingComposer extends Composer<_$AppDatabase, $SyncConflictsTable> {
+  $$SyncConflictsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get mutationId => $composableBuilder(column: $table.mutationId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get entity => $composableBuilder(column: $table.entity, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get op => $composableBuilder(column: $table.op, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get recordId => $composableBuilder(column: $table.recordId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get status => $composableBuilder(column: $table.status, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get reason => $composableBuilder(column: $table.reason, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get message => $composableBuilder(column: $table.message, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get fields => $composableBuilder(column: $table.fields, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get localData => $composableBuilder(column: $table.localData, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get serverRecord => $composableBuilder(column: $table.serverRecord, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$SyncConflictsTableAnnotationComposer extends Composer<_$AppDatabase, $SyncConflictsTable> {
+  $$SyncConflictsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get mutationId => $composableBuilder(column: $table.mutationId, builder: (column) => column);
+
+  GeneratedColumn<String> get entity => $composableBuilder(column: $table.entity, builder: (column) => column);
+
+  GeneratedColumn<String> get op => $composableBuilder(column: $table.op, builder: (column) => column);
+
+  GeneratedColumn<String> get recordId => $composableBuilder(column: $table.recordId, builder: (column) => column);
+
+  GeneratedColumn<String> get status => $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get reason => $composableBuilder(column: $table.reason, builder: (column) => column);
+
+  GeneratedColumn<String> get message => $composableBuilder(column: $table.message, builder: (column) => column);
+
+  GeneratedColumn<String> get fields => $composableBuilder(column: $table.fields, builder: (column) => column);
+
+  GeneratedColumn<String> get localData => $composableBuilder(column: $table.localData, builder: (column) => column);
+
+  GeneratedColumn<String> get serverRecord => $composableBuilder(column: $table.serverRecord, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$SyncConflictsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncConflictsTable,
+          SyncConflict,
+          $$SyncConflictsTableFilterComposer,
+          $$SyncConflictsTableOrderingComposer,
+          $$SyncConflictsTableAnnotationComposer,
+          $$SyncConflictsTableCreateCompanionBuilder,
+          $$SyncConflictsTableUpdateCompanionBuilder,
+          (SyncConflict, BaseReferences<_$AppDatabase, $SyncConflictsTable, SyncConflict>),
+          SyncConflict,
+          PrefetchHooks Function()
+        > {
+  $$SyncConflictsTableTableManager(_$AppDatabase db, $SyncConflictsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$SyncConflictsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$SyncConflictsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$SyncConflictsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> mutationId = const Value.absent(),
+                Value<String> entity = const Value.absent(),
+                Value<String> op = const Value.absent(),
+                Value<String> recordId = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> reason = const Value.absent(),
+                Value<String?> message = const Value.absent(),
+                Value<String> fields = const Value.absent(),
+                Value<String> localData = const Value.absent(),
+                Value<String?> serverRecord = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncConflictsCompanion(
+                mutationId: mutationId,
+                entity: entity,
+                op: op,
+                recordId: recordId,
+                status: status,
+                reason: reason,
+                message: message,
+                fields: fields,
+                localData: localData,
+                serverRecord: serverRecord,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String mutationId,
+                required String entity,
+                required String op,
+                required String recordId,
+                required String status,
+                Value<String?> reason = const Value.absent(),
+                Value<String?> message = const Value.absent(),
+                Value<String> fields = const Value.absent(),
+                Value<String> localData = const Value.absent(),
+                Value<String?> serverRecord = const Value.absent(),
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SyncConflictsCompanion.insert(
+                mutationId: mutationId,
+                entity: entity,
+                op: op,
+                recordId: recordId,
+                status: status,
+                reason: reason,
+                message: message,
+                fields: fields,
+                localData: localData,
+                serverRecord: serverRecord,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncConflictsTable, SyncConflict>(table),
+                  BaseReferences<_$AppDatabase, $SyncConflictsTable, SyncConflict>(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncConflictsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncConflictsTable,
+      SyncConflict,
+      $$SyncConflictsTableFilterComposer,
+      $$SyncConflictsTableOrderingComposer,
+      $$SyncConflictsTableAnnotationComposer,
+      $$SyncConflictsTableCreateCompanionBuilder,
+      $$SyncConflictsTableUpdateCompanionBuilder,
+      (SyncConflict, BaseReferences<_$AppDatabase, $SyncConflictsTable, SyncConflict>),
+      SyncConflict,
       PrefetchHooks Function()
     >;
 typedef $$SyncStateTableCreateCompanionBuilder = SyncStateCompanion Function({
@@ -844,5 +2113,7 @@ class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
   $$OutboxEntriesTableTableManager get outboxEntries => $$OutboxEntriesTableTableManager(_db, _db.outboxEntries);
+  $$CachedRecordsTableTableManager get cachedRecords => $$CachedRecordsTableTableManager(_db, _db.cachedRecords);
+  $$SyncConflictsTableTableManager get syncConflicts => $$SyncConflictsTableTableManager(_db, _db.syncConflicts);
   $$SyncStateTableTableManager get syncState => $$SyncStateTableTableManager(_db, _db.syncState);
 }

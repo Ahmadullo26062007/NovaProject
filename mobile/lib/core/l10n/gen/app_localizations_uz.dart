@@ -1105,4 +1105,65 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get quietHoursClear => 'Olib tashlash';
+
+  @override
+  String get savedOffline => 'Internet yo‘q — saqlandi, aloqa tiklanganda yuboriladi';
+
+  @override
+  String get syncTitle => 'Sinxronlash';
+
+  @override
+  String syncPending(int count) {
+    return 'Yuborilishi kutilmoqda: $count';
+  }
+
+  @override
+  String get syncAllSynced => 'Hammasi sinxronlangan';
+
+  @override
+  String syncLastSynced(String time) {
+    return 'Oxirgi sinxronlash: $time';
+  }
+
+  @override
+  String get syncOffline => 'Server bilan aloqa yo‘q. O‘zgarishlar qurilmada saqlanadi.';
+
+  @override
+  String get syncNow => 'Hozir sinxronlash';
+
+  @override
+  String get syncConflictsTitle => 'Hal qilinishi kerak';
+
+  @override
+  String get syncConflictChanged => 'Bu yozuv boshqa qurilmada ham o‘zgartirilgan';
+
+  @override
+  String get syncConflictDeleted => 'Bu yozuv boshqa qurilmada o‘chirilgan';
+
+  @override
+  String get syncConflictRejected => 'Server bu o‘zgarishni qabul qilmadi';
+
+  @override
+  String get syncMine => 'Mening versiyam';
+
+  @override
+  String get syncServer => 'Serverdagi';
+
+  @override
+  String get syncKeepServer => 'Serverdagisi qolsin';
+
+  @override
+  String get syncKeepMine => 'Meniki qolsin';
+
+  @override
+  String get syncDiscard => 'Bekor qilish';
+
+  @override
+  String get syncEntityTransactions => 'Tranzaksiya';
+
+  @override
+  String get syncEntityTasks => 'Vazifa';
+
+  @override
+  String get syncEntityGoals => 'Maqsad';
 }

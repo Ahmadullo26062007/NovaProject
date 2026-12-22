@@ -19,7 +19,17 @@ DateTime dayOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 
 enum TaskPriority { low, medium, high, urgent }
 
-enum TaskStatus { pending, inProgress, completed, cancelled }
+enum TaskStatus {
+  pending('pending'),
+  inProgress('in_progress'),
+  completed('completed'),
+  cancelled('cancelled');
+
+  const TaskStatus(this.wire);
+
+  /// Name in the API.
+  final String wire;
+}
 
 TaskStatus _status(String s) => switch (s) {
   'in_progress' => TaskStatus.inProgress,
@@ -78,6 +88,20 @@ class Task {
   final int revision;
 
   bool get done => status == TaskStatus.completed;
+
+  /// The editable fields as the API returned them: the starting point of an offline edit,
+  /// so the server can merge it field by field (docs/DEVELOPMENT.md §8.3).
+  Map<String, Object?> syncBase() => {
+    'title': title,
+    'description': description,
+    'priority': priority.name,
+    'scheduled_for': scheduledFor == null ? null : formatDay(scheduledFor!),
+    'due_at': dueAt?.toUtc().toIso8601String(),
+    'all_day': allDay,
+    'goal_id': goalId,
+    'recurrence_rule': recurrenceRule,
+    'status': status.wire,
+  };
   bool get isSeriesMaster => recurrenceRule != null && recurrenceParentId == null;
   bool get isOccurrence => recurrenceParentId != null;
   bool get isRecurring => recurrenceRule != null || recurrenceParentId != null;

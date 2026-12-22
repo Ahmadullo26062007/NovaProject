@@ -165,7 +165,7 @@ mobile/lib/
 - `core/money` — `Money` (Decimal, float yo‘q), `MoneyFormat`: uz `150 000 so‘m`, ru `150 000 сум`, en `UZS 150,000`.
 - `core/network` — `ApiClient` (Dio): Bearer, `Accept-Language`, GET bo‘lmagan har bir so‘rovga `Idempotency-Key` (UUID v7); ulanish xatosida 2 marta qayta urinish **o‘sha kalit bilan** (ikki marta yozilmaydi); xato konverti → `ApiException(kind, code, message, fields)`; 401 → avtomatik chiqish.
 - `core/storage` — `SecureTokenStorage` (token faqat shu yerda), `AppPreferences` (tema, til, device id, keshlangan profil — sirsiz).
-- `core/database` — Drift `AppDatabase` skeleti (`outbox_entries`, `sync_state`); to‘liq sync — bosqich 17. Web'da ishlatishdan oldin `web/` ga `sqlite3.wasm` va `drift_worker.js` qo‘shiladi.
+- `core/database` — Drift `AppDatabase` (bosqich 17 da to‘liq: §8.4). Web'da ishlatishdan oldin `web/` ga `sqlite3.wasm` va `drift_worker.js` qo‘shiladi.
 - `core/router` — go_router: splash → login → `StatefulShellRoute` (Asosiy/Pul/Reja/Maqsadlar + markaziy (+)); keng ekranda NavigationRail. Guard — sof funksiya `authRedirect` (unit-test).
 - `core/widgets` — NovaButton, NovaCard/NovaStatCard, NovaInput (summa va telefon maskasi), NovaAmountText, empty/error/skeleton, NovaLogo; `/gallery` (debug).
 - Ikonka: `assets/brand/app-icon-*.png` (SVG'dan headless Chrome bilan). Qayta generatsiya: `dart pub global activate flutter_launcher_icons && dart pub global run flutter_launcher_icons` (paket `flutter_svg` bilan versiya ziddiyati sabab dev-dependency emas).
@@ -397,6 +397,9 @@ ikki marta tasdiqlash (409), limitlar, provider xatosi; izolyatsiya (har endpoin
 - **Byudjet** — `TransactionsChanged` → `CheckBudgetAlertsJob` (navbatda, foydalanuvchi bo‘yicha `ShouldBeUnique`). Foiz `BigInteger` bilan, butun son qilib hisoblanadi (float ishlatilmaydi). Faqat erishilgan eng yuqori chegara e’lon qilinadi.
 
 
+---
+
+## 8. Offline sinxronlash va konflikt qoidalari
 
 ### 8.1. Mexanizm
 1. Klient yangi yozuv ID'sini o‘zi yaratadi (UUID v7) → server shu ID bilan saqlaydi.
@@ -420,6 +423,37 @@ ikki marta tasdiqlash (409), limitlar, provider xatosi; izolyatsiya (har endpoin
 | Balans | **Hech qachon sinxronlanmaydi** — har doim serverda tranzaksiyalardan hisoblanadi |
 
 **Asosiy tamoyil: ma'lumot hech qachon jim yo‘qolmaydi.** Rad etilgan/konfliktli mutatsiyalar lokal "conflicts" jadvalida qoladi.
+
+### 8.4. Amalga oshirilishi (bosqich 17)
+
+**Backend — `app/Modules/Sync`**
+- `BuildChangeFeed`:
+  - Kursor `(revision_xid, revision)` bo‘yicha. Faqat `pg_snapshot_xmin` dan eski (yakunlangan) tranzaksiyalar qatorlari beriladi: sekin tranzaksiya o‘tkazib yuborilmaydi (ADR-004).
+  - Joriy tranzaksiyaning o‘z yozuvlari ham kiradi.
+  - Bitta ochiq qolgan ulanish feed'ni vaqtincha ushlab turadi, lekin ma'lumot yo‘qotmaydi.
+- `ApplyMutations`:
+  - Mutatsiyalar tartib bilan qo‘llanadi. Natijalar `sync_mutations` jadvalida saqlanadi (`nova:sync:prune` 30 kundan keyin o‘chiradi).
+  - Eskirgan tahrirda klient o‘zgartirmagan maydonlar (`data == base`) tashlab yuboriladi. Qolgani §8.3 bo‘yicha: pul — `conflict`, Planner/Goals — LWW.
+- `InternalDispatcher` mutatsiyani shu foydalanuvchining tokeni bilan oddiy REST route orqali bajaradi: bir xil FormRequest, Action, audit va 404/izolyatsiya. Qo‘shimcha biznes logika yo‘q.
+- Offline'da faqat `transactions`, `tasks` (bitta takror), `goals` yoziladi. Qolganlar faqat o‘qiladi. Balans hech qachon klientdan kelmaydi.
+
+**Flutter — `core/sync`, `core/database`**
+- Drift v2 jadvallari: `outbox_entries`, `cached_records` (REST JSON), `sync_conflicts`, `sync_state` (kursor, egasi).
+- `SyncEngine.run()`:
+  - Outbox 100 talik batch bilan yuboriladi.
+  - `error` yoki tarmoq xatosi bo‘lsa to‘xtaydi: tartib buzilmaydi. Keyin feed tortiladi.
+  - Bir vaqtda faqat bitta run ishlaydi.
+- Repository yozuvi (`createTransaction`, `updateTransaction`, `deleteTransaction`, `createTask`, `updateTask`, `deleteTask`, `setDone`):
+  - Tarmoq xatosida `onlineOrQueue` mutatsiyani outbox'ga yozadi va `SavedOffline` tashlaydi.
+  - Ekran buni muvaffaqiyat deb qabul qiladi: "Internet yo‘q — saqlandi".
+- Offline o‘qish keshdan: Reja kuni (vazifalar, muddati o‘tganlar) va tranzaksiyalar ro‘yxatining birinchi sahifasi (qidiruv serverda).
+- `syncSchedulerProvider`: kirgandan keyin, ilovaga qaytganda va har 2 daqiqada ishga tushadi.
+  - Boshqa foydalanuvchi kirsa, lokal baza tozalanadi.
+  - Token muddati tugaganda (401) yuborilmagan o‘zgarishlar o‘chirilmaydi.
+- `/sync` ekrani (Home'dagi indikator orqali): kutilayotganlar soni, "Hozir sinxronlash" va konfliktlar.
+  - Konflikt kartasida "Mening versiyam" va "Serverdagi" ko‘rsatiladi.
+  - "Meniki qolsin" mutatsiyani server versiyasi ustidan qayta yuboradi; "Serverdagisi qolsin" yoki "Bekor qilish" uni tashlaydi.
+- Web: Drift'ga `web/sqlite3.wasm` va `web/drift_worker.js` kerak (hali qo‘shilmagan). Ular bo‘lmasa web'da sync o‘chiq ishlaydi, ilova yiqilmaydi.
 
 ---
 

@@ -16,6 +16,7 @@ import '../../../core/widgets/nova_states.dart';
 import '../data/planner_models.dart';
 import '../data/planner_providers.dart';
 import '../data/planner_repository.dart';
+import '../../../core/sync/sync_engine.dart';
 
 String priorityLabel(AppLocalizations l10n, TaskPriority p) => switch (p) {
   TaskPriority.low => l10n.priorityLow,
@@ -168,13 +169,25 @@ class _TaskFormState extends ConsumerState<TaskForm> {
     final input = _input();
     try {
       final task = _editing
-          ? await repo.updateTask(widget.existing!.id, input, baseRevision: widget.existing!.revision, scope: scope)
+          ? await repo.updateTask(
+              widget.existing!.id,
+              input,
+              baseRevision: widget.existing!.revision,
+              scope: scope,
+              before: widget.existing,
+            )
           : await repo.createTask(input, id: _createId);
       final reminderOk = await _syncReminder(task, input.dueAt);
       invalidatePlanner(ref);
       if (!mounted) return;
       Navigator.of(context).pop();
       if (!reminderOk) showSnack(context, l10n.reminderFailed);
+    } on SavedOffline {
+      // Reminders need the server; the task itself is queued.
+      invalidatePlanner(ref);
+      if (!mounted) return;
+      Navigator.of(context).pop();
+      showSnack(context, l10n.savedOffline);
     } on ApiException catch (e) {
       if (!mounted) return;
       if (e.kind == ApiErrorKind.conflict && e.details.containsKey('server_record')) {
@@ -229,6 +242,12 @@ class _TaskFormState extends ConsumerState<TaskForm> {
       if (mounted) {
         Navigator.of(context).pop();
         showSnack(context, l10n.deleted);
+      }
+    } on SavedOffline {
+      invalidatePlanner(ref);
+      if (mounted) {
+        Navigator.of(context).pop();
+        showSnack(context, l10n.savedOffline);
       }
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e);

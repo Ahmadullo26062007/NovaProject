@@ -8,6 +8,7 @@ import '../../core/theme/nova_colors.dart';
 import '../../core/theme/nova_tokens.dart';
 import '../../core/widgets/nova_card.dart';
 import '../../core/widgets/nova_states.dart';
+import '../sync/sync_indicator.dart';
 import '../notifications/presentation/notification_bell.dart';
 import '../settings/settings_sheet.dart';
 import 'dashboard_controller.dart';
@@ -57,6 +58,7 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     onPressed: () => context.push(Routes.assistant),
                   ),
+                  const SyncIndicator(),
                   const NotificationBell(),
                   if (data != null)
                     IconButton(

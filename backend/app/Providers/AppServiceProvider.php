@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Modules\Sync\Support\InternalDispatcher;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
@@ -45,8 +46,10 @@ class AppServiceProvider extends ServiceProvider
 
     private function configureRateLimiting(): void
     {
-        RateLimiter::for('api', fn (Request $request) => Limit::perMinute((int) config('nova.rate_limits.api'))
-            ->by($request->user()?->getAuthIdentifier() ?? $request->ip()));
+        // Mutations replayed by /sync/push are already counted by the `sync` limiter.
+        RateLimiter::for('api', fn (Request $request) => $request->attributes->get(InternalDispatcher::ATTRIBUTE) === true
+            ? Limit::none()
+            : Limit::perMinute((int) config('nova.rate_limits.api'))->by($request->user()?->getAuthIdentifier() ?? $request->ip()));
 
         RateLimiter::for('health', fn (Request $request) => Limit::perMinute(60)->by($request->ip()));
     }

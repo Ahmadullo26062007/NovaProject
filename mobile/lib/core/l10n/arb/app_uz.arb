@@ -568,5 +568,38 @@
   "quietHoursHint": "Bu vaqtda push kelmaydi",
   "quietHoursFrom": "Boshlanishi",
   "quietHoursTo": "Tugashi",
-  "quietHoursClear": "Olib tashlash"
+  "quietHoursClear": "Olib tashlash",
+  "savedOffline": "Internet yo‘q — saqlandi, aloqa tiklanganda yuboriladi",
+  "syncTitle": "Sinxronlash",
+  "syncPending": "Yuborilishi kutilmoqda: {count}",
+  "@syncPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncAllSynced": "Hammasi sinxronlangan",
+  "syncLastSynced": "Oxirgi sinxronlash: {time}",
+  "@syncLastSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncOffline": "Server bilan aloqa yo‘q. O‘zgarishlar qurilmada saqlanadi.",
+  "syncNow": "Hozir sinxronlash",
+  "syncConflictsTitle": "Hal qilinishi kerak",
+  "syncConflictChanged": "Bu yozuv boshqa qurilmada ham o‘zgartirilgan",
+  "syncConflictDeleted": "Bu yozuv boshqa qurilmada o‘chirilgan",
+  "syncConflictRejected": "Server bu o‘zgarishni qabul qilmadi",
+  "syncMine": "Mening versiyam",
+  "syncServer": "Serverdagi",
+  "syncKeepServer": "Serverdagisi qolsin",
+  "syncKeepMine": "Meniki qolsin",
+  "syncDiscard": "Bekor qilish",
+  "syncEntityTransactions": "Tranzaksiya",
+  "syncEntityTasks": "Vazifa",
+  "syncEntityGoals": "Maqsad"
 }

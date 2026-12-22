@@ -20,11 +20,22 @@ final class Syncable
     public const FUNCTION = 'nova_set_revision';
 
     /**
+     * Every table with a revision trigger (the sync feed reads these). New syncable tables
+     * must use columns() + attachRevisionTrigger() and be added here.
+     */
+    public const TABLES = [
+        'wallets', 'categories', 'transactions', 'budgets', 'debts', 'debt_payments', 'recurring_transactions',
+        'tasks', 'reminders', 'goals', 'goal_milestones', 'habits', 'habit_logs', 'notes',
+    ];
+
+    /**
      * Adds revision, timestamps (timestamptz) and soft-delete columns plus the change-feed index.
      */
     public static function columns(Blueprint $table): void
     {
         $table->bigInteger('revision');
+        // Writing transaction id (set by the trigger): the change feed's safe cursor (ADR-004).
+        $table->bigInteger('revision_xid')->default(0);
         $table->timestampsTz();
         $table->softDeletesTz();
         $table->index(['user_id', 'revision']);

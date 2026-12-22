@@ -10,6 +10,7 @@ use App\Modules\Memory\MemoryServiceProvider;
 use App\Modules\Money\MoneyServiceProvider;
 use App\Modules\Notifications\NotificationsServiceProvider;
 use App\Modules\Planner\PlannerServiceProvider;
+use App\Modules\Sync\SyncServiceProvider;
 use App\Modules\System\SystemServiceProvider;
 use App\Providers\AppServiceProvider;
 
@@ -28,4 +29,5 @@ return [
     MemoryServiceProvider::class,
     AssistantServiceProvider::class,
     NotificationsServiceProvider::class,
+    SyncServiceProvider::class,
 ];

@@ -14,6 +14,7 @@ import 'data/planner_models.dart';
 import 'data/planner_providers.dart';
 import 'data/planner_repository.dart';
 import 'presentation/task_form.dart';
+import '../../core/sync/sync_engine.dart';
 
 const _pad = EdgeInsets.fromLTRB(NovaSpace.screen, NovaSpace.m, NovaSpace.screen, 96);
 
@@ -325,7 +326,9 @@ class _WeekView extends ConsumerWidget {
 
   Future<void> _toggle(BuildContext context, WidgetRef ref, Task task) async {
     try {
-      await ref.read(plannerRepositoryProvider).setDone(task.id, done: !task.done);
+      await ref.read(plannerRepositoryProvider).setDone(task, done: !task.done);
+    } on SavedOffline {
+      if (context.mounted) showSnack(context, context.l10n.savedOffline);
     } on Object {
       if (context.mounted) showSnack(context, context.l10n.taskUpdateFailed);
     }

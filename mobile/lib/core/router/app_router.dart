@@ -20,6 +20,7 @@ import '../../features/goals/goals_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/money/money_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
+import '../../features/sync/sync_screen.dart';
 import '../../features/planner/planner_screen.dart';
 import '../../features/shell/nova_shell.dart';
 import '../providers.dart';
@@ -72,6 +73,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(path: Routes.notifications, builder: (_, _) => const NotificationsScreen()),
+      GoRoute(path: Routes.sync, builder: (_, _) => const SyncScreen()),
       if (kDebugMode) GoRoute(path: Routes.gallery, builder: (_, _) => const GalleryScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => NovaShell(shell: shell),

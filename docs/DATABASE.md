@@ -24,7 +24,9 @@
 `wallets, categories, transactions, budgets, debts, debt_payments, recurring_transactions,
 tasks, goals, goal_milestones, reminders, habits, habit_logs, notes`
 
-Ularning barchasida: `id, user_id, revision, created_at, updated_at, deleted_at`.
+Ularning barchasida: `id, user_id, revision, revision_xid, created_at, updated_at, deleted_at`.
+
+`revision_xid bigint` — qatorni oxirgi yozgan tranzaksiya ID'si. Uni o‘sha trigger qo‘yadi (bosqich 17). Change feed kursori `(revision_xid, revision)` bo‘yicha ishlaydi. **IX** `(user_id, revision_xid, revision)`. Ro‘yxat kodda: `Syncable::TABLES`.
 
 ---
 
@@ -462,6 +464,9 @@ Kelajakda: `payments` (provider tranzaksiyalari, webhook idempotency).
 #### `idempotency_keys`
 `user_id, key varchar(100), request_hash char(64), status_code smallint, response text, created_at, expires_at`
 · **PK** `(user_id, key)` · 24 soat saqlanadi. `response` — `text` (jsonb emas: replay baytma-bayt bir xil bo‘lishi uchun).
+
+#### `sync_mutations` (bosqich 17)
+`id uuid` (mutation id), `user_id` FK CASCADE, `entity varchar(40)`, `op varchar(10)`, `record_id uuid`, `status varchar(12)` (`applied|duplicate|conflict|rejected`), `result jsonb`, `created_at` · **PK** `(user_id, id)` · 30 kun saqlanadi (`nova:sync:prune`, har kuni 03:30).
 
 #### `data_exports`
 `id, user_id, status (queued|processing|ready|failed|expired), file_path, expires_at, timestamps`.

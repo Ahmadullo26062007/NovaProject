@@ -22,6 +22,9 @@ class FakeBackend implements HttpClientAdapter {
   final Map<String, Object?> Function(String path)? fallbackGet;
   final requests = <RequestOptions>[];
 
+  /// While true every request fails like a dropped connection (the request is still recorded).
+  bool offline = false;
+
   List<RequestOptions> called(String key) => requests.where((r) => '${r.method} ${r.path}' == key).toList();
 
   Map<String, Object?> body(String key, [int index = -1]) {
@@ -32,6 +35,7 @@ class FakeBackend implements HttpClientAdapter {
   @override
   Future<ResponseBody> fetch(RequestOptions o, Stream<Uint8List>? requestStream, Future<void>? cancelFuture) async {
     requests.add(o);
+    if (offline) throw DioException(requestOptions: o, type: DioExceptionType.connectionError);
     final handler = handlers['${o.method} ${o.path}'];
     final (status, json) = handler != null
         ? handler(o)

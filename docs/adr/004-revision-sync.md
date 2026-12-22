@@ -14,5 +14,8 @@ Sinxronlanadigan jadvallarda `revision BIGINT NOT NULL`, qiymati global `nova_re
 - Bitta ustun ikkita vazifani bajaradi (alohida `version` kerak emas).
 - Trigger — ilova kodi unutib qo'yishi mumkin emas (bulk update'lar ham qamrab olinadi).
 
-## Ma'lum cheklov
-Uzoq tranzaksiyalarda kichikroq revision kattaroqdan keyin commit bo'lishi mumkin. Yechim: change feed `next_since` ni `pg_snapshot_xmin` dan oldingi revision bilan cheklaydi (bosqich 17 da amalga oshiriladi va test qilinadi).
+## Ma'lum cheklov va yechim (bosqich 17)
+Uzoq tranzaksiyalarda kichikroq revision kattaroqdan keyin commit bo'lishi mumkin. Shuning uchun trigger qatorga uni yozgan tranzaksiya ID'sini ham qo'yadi (`revision_xid = pg_current_xact_id()`). Feed qatorlarni `(revision_xid, revision)` tartibida beradi va faqat `revision_xid < pg_snapshot_xmin(pg_current_snapshot())` bo'lganlarini oladi, ya'ni faqat yakunlangan tranzaksiyalarnikini. O'sha paytda ochiq bo'lgan har qanday tranzaksiyaning xid'i kursordan katta bo'ladi va keyinroq albatta keladi.
+- Kursor: `"{xid}.{revision}"` (klient uchun shaffof).
+- Test: `tests/Feature/Sync/ChangeFeedConcurrencyTest` — ikkinchi ulanishda ochiq tranzaksiya. Shart olib tashlansa, test yiqiladi.
+- Narxi: ochiq qolgan (idle in transaction) ulanish feed'ni o'sha tranzaksiya tugagunicha to'xtatib turadi. Ma'lumot yo'qolmaydi. Prod'da `idle_in_transaction_session_timeout` qo'yiladi.

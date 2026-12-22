@@ -4,6 +4,7 @@ import '../../goals/data/goals_providers.dart';
 import '../../home/dashboard_controller.dart';
 import 'planner_models.dart';
 import 'planner_repository.dart';
+import '../../../core/sync/sync_engine.dart';
 
 enum PlannerView { day, week, month }
 
@@ -58,10 +59,12 @@ class PlannerDayController extends AsyncNotifier<PlannerDay> {
     final target = task.done ? TaskStatus.pending : TaskStatus.completed;
     state = AsyncData(before.replace(task.withStatus(target)));
     try {
-      final saved = await ref.read(plannerRepositoryProvider).setDone(task.id, done: !task.done);
+      final saved = await ref.read(plannerRepositoryProvider).setDone(task, done: !task.done);
       if (ref.mounted) state = AsyncData(state.requireValue.replace(saved));
       ref.invalidate(dashboardProvider);
       return true;
+    } on SavedOffline {
+      return true; // keeps the optimistic state; synced later
     } on Object {
       if (ref.mounted) state = AsyncData(before);
       return false;

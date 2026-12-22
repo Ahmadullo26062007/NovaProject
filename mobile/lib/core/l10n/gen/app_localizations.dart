@@ -2156,6 +2156,120 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Olib tashlash'**
   String get quietHoursClear;
+
+  /// No description provided for @savedOffline.
+  ///
+  /// In uz, this message translates to:
+  /// **'Internet yo‘q — saqlandi, aloqa tiklanganda yuboriladi'**
+  String get savedOffline;
+
+  /// No description provided for @syncTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sinxronlash'**
+  String get syncTitle;
+
+  /// No description provided for @syncPending.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuborilishi kutilmoqda: {count}'**
+  String syncPending(int count);
+
+  /// No description provided for @syncAllSynced.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hammasi sinxronlangan'**
+  String get syncAllSynced;
+
+  /// No description provided for @syncLastSynced.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oxirgi sinxronlash: {time}'**
+  String syncLastSynced(String time);
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In uz, this message translates to:
+  /// **'Server bilan aloqa yo‘q. O‘zgarishlar qurilmada saqlanadi.'**
+  String get syncOffline;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hozir sinxronlash'**
+  String get syncNow;
+
+  /// No description provided for @syncConflictsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hal qilinishi kerak'**
+  String get syncConflictsTitle;
+
+  /// No description provided for @syncConflictChanged.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu yozuv boshqa qurilmada ham o‘zgartirilgan'**
+  String get syncConflictChanged;
+
+  /// No description provided for @syncConflictDeleted.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu yozuv boshqa qurilmada o‘chirilgan'**
+  String get syncConflictDeleted;
+
+  /// No description provided for @syncConflictRejected.
+  ///
+  /// In uz, this message translates to:
+  /// **'Server bu o‘zgarishni qabul qilmadi'**
+  String get syncConflictRejected;
+
+  /// No description provided for @syncMine.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mening versiyam'**
+  String get syncMine;
+
+  /// No description provided for @syncServer.
+  ///
+  /// In uz, this message translates to:
+  /// **'Serverdagi'**
+  String get syncServer;
+
+  /// No description provided for @syncKeepServer.
+  ///
+  /// In uz, this message translates to:
+  /// **'Serverdagisi qolsin'**
+  String get syncKeepServer;
+
+  /// No description provided for @syncKeepMine.
+  ///
+  /// In uz, this message translates to:
+  /// **'Meniki qolsin'**
+  String get syncKeepMine;
+
+  /// No description provided for @syncDiscard.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bekor qilish'**
+  String get syncDiscard;
+
+  /// No description provided for @syncEntityTransactions.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tranzaksiya'**
+  String get syncEntityTransactions;
+
+  /// No description provided for @syncEntityTasks.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifa'**
+  String get syncEntityTasks;
+
+  /// No description provided for @syncEntityGoals.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maqsad'**
+  String get syncEntityGoals;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

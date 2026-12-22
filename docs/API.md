@@ -345,8 +345,41 @@ Push faqat `notifications_enabled = true` va sokin soatlardan tashqarida yuboril
 
 | Metod | Yo‘l | | Izoh |
 |---|---|---|---|
-| GET | `/sync/changes?since=<revision>&limit=500` | 🔒 | `{changes:{wallets:[…],transactions:[…],…}, deleted:{…}, next_since, has_more}` |
-| POST | `/sync/push` | 🔒 | `{mutations:[{id(idempotency), entity, op:create\|update\|delete, record_id, base_revision, data}]}` → har biri uchun `applied \| duplicate \| conflict \| rejected` |
+| GET | `/sync/changes?since=<cursor>&limit=500` | 🔒 | `{changes:{wallets:[…],transactions:[…],…}, deleted:{tasks:[id,…]}, next_since, has_more}` |
+| POST | `/sync/push` | 🔒 | `{mutations:[…≤100]}` → `{results:[…]}` (tartib saqlanadi) |
+
+Limit: `throttle:sync` — 30 so‘rov/daqiqa (foydalanuvchi bo‘yicha). Ichki REST chaqiruvlari `api` limitiga qo‘shilmaydi.
+
+**`GET /sync/changes`**
+- `since` — shaffof kursor `"{xid}.{revision}"`, birinchi marta `0` yoki yuborilmaydi. Noto‘g‘ri format → `422`.
+- Yozuvlar REST resurslari bilan bir xil shaklda: `wallets, categories, transactions, budgets, debts, debt_payments, recurring_transactions, tasks, reminders, goals, goal_milestones`. Soft-delete qilinganlar `deleted` da, faqat ID bilan.
+- `has_more=true` bo‘lsa, `next_since` bilan yana so‘raladi. Yangi narsa bo‘lmasa, o‘sha kursor qaytadi.
+- Kursor hech qachon hali commit bo‘lmagan tranzaksiyadan o‘tib ketmaydi (ADR-004).
+
+**`POST /sync/push`** — mutatsiya:
+
+| Maydon | | Izoh |
+|---|---|---|
+| `id` | uuid | mutation id. Takror kelsa → saqlangan natija + `replayed:true` (foydalanuvchi bo‘yicha, 30 kun) |
+| `entity` | | Yozish mumkin: `transactions, tasks, goals`. Qolganlari → `rejected` / `ENTITY_READ_ONLY` |
+| `op` | `create\|update\|delete` | |
+| `record_id` | uuid | yozuv ID'si (yangi yozuvda klient UUID v7) |
+| `base_revision` | int? | tahrir boshlangan versiya |
+| `data` | object | REST maydonlari (`POST`/`PATCH` dagidek) |
+| `base` | object? | tahrir boshlangan qiymatlar (field-level merge uchun) |
+| `client_updated_at` | ISO 8601? | Planner/Goals'da last-write-wins uchun |
+
+Natija: `{id, record_id, status, record?, reason?, fields?, server_record?, discarded?, error?}`
+
+| `status` | Ma'nosi |
+|---|---|
+| `applied` | Qo‘llandi. `record` — yangi holat. `discarded` — LWW'da eskirgan maydonlar |
+| `duplicate` | Allaqachon bor yoki o‘chirilgan. Hech narsa o‘zgarmadi |
+| `conflict` | `reason: changed` (ikki tomon bir maydonni o‘zgartirgan; `fields`, `server_record`) yoki `deleted` |
+| `rejected` | Validatsiya/huquq xatosi: `error{code, message, fields}`. `ID_CONFLICT` — ID boshqa foydalanuvchiniki (hech narsa oshkor qilinmaydi) |
+| `error` | Vaqtinchalik server xatosi. Eslab qolinmaydi; klient shu joydan to‘xtaydi va keyin qayta yuboradi |
+
+Har bir mutatsiya REST bilan bir xil route, FormRequest va Action orqali o‘tadi: validatsiya, egalik, audit va balans bir xil.
 
 Konflikt qoidalari: `DEVELOPMENT.md` §8.
 

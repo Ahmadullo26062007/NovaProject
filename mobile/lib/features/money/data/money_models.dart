@@ -123,6 +123,18 @@ class Transaction {
     );
   }
 
+  /// The editable fields as the API returned them (start of an offline edit, §8.3).
+  Map<String, Object?> syncBase() => {
+    'type': type.name,
+    'wallet_id': walletId,
+    'amount': amount.toApi(),
+    'occurred_at': occurredAt.toUtc().toIso8601String(),
+    'transfer_wallet_id': transferWalletId,
+    'transfer_amount': transferAmount?.toApi(),
+    'category_id': categoryId,
+    'note': note,
+  };
+
   final String id;
   final TxType type;
   final String walletId;

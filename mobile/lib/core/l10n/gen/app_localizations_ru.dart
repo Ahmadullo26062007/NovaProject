@@ -1131,4 +1131,65 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get quietHoursClear => 'Убрать';
+
+  @override
+  String get savedOffline => 'Нет сети — сохранено, отправим при подключении';
+
+  @override
+  String get syncTitle => 'Синхронизация';
+
+  @override
+  String syncPending(int count) {
+    return 'Ожидают отправки: $count';
+  }
+
+  @override
+  String get syncAllSynced => 'Всё синхронизировано';
+
+  @override
+  String syncLastSynced(String time) {
+    return 'Последняя синхронизация: $time';
+  }
+
+  @override
+  String get syncOffline => 'Нет связи с сервером. Изменения сохраняются на устройстве.';
+
+  @override
+  String get syncNow => 'Синхронизировать';
+
+  @override
+  String get syncConflictsTitle => 'Требуют решения';
+
+  @override
+  String get syncConflictChanged => 'Запись изменили и на другом устройстве';
+
+  @override
+  String get syncConflictDeleted => 'Запись удалили на другом устройстве';
+
+  @override
+  String get syncConflictRejected => 'Сервер не принял это изменение';
+
+  @override
+  String get syncMine => 'Моя версия';
+
+  @override
+  String get syncServer => 'На сервере';
+
+  @override
+  String get syncKeepServer => 'Оставить серверную';
+
+  @override
+  String get syncKeepMine => 'Оставить мою';
+
+  @override
+  String get syncDiscard => 'Отменить';
+
+  @override
+  String get syncEntityTransactions => 'Транзакция';
+
+  @override
+  String get syncEntityTasks => 'Задача';
+
+  @override
+  String get syncEntityGoals => 'Цель';
 }

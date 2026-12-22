@@ -28,6 +28,7 @@ import 'presentation/contribute_form.dart';
 import 'presentation/goal_form.dart';
 import 'presentation/goal_visuals.dart';
 import 'presentation/goal_widgets.dart';
+import '../../core/sync/sync_engine.dart';
 
 enum _Action { complete, reactivate, archive, delete }
 
@@ -397,7 +398,9 @@ class _LinkedTasks extends ConsumerWidget {
                   showDate: true,
                   onToggle: () async {
                     try {
-                      await ref.read(plannerRepositoryProvider).setDone(t.id, done: t.status != TaskStatus.completed);
+                      await ref.read(plannerRepositoryProvider).setDone(t, done: t.status != TaskStatus.completed);
+                    } on SavedOffline {
+                      if (context.mounted) showSnack(context, l10n.savedOffline);
                     } on Object {
                       if (context.mounted) showSnack(context, l10n.taskUpdateFailed);
                     }

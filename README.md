@@ -49,7 +49,8 @@ make help            # barcha buyruqlar
 | 14. AI backend | ✅ |
 | 15. Flutter AI chat | ✅ |
 | 16. Notifications | ✅ (FCM kaliti kutilmoqda) |
-| 17. Offline sync | ⏳ keyingi |
+| 17. Offline sync | ✅ |
+| 18. Habits | ⏳ keyingi |
 
 ### Mobil ilovani ishga tushirish
 

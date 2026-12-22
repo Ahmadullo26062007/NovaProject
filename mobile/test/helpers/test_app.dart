@@ -8,7 +8,11 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:drift/drift.dart' show DatabaseConnection, driftRuntimeOptions;
+import 'package:drift/native.dart';
+import 'package:nova/core/database/app_database.dart';
 import 'package:nova/core/l10n/l10n.dart';
+import 'package:nova/core/sync/sync_providers.dart';
 import 'package:nova/core/providers.dart';
 import 'package:nova/core/storage/token_storage.dart';
 import 'package:nova/core/theme/nova_theme.dart';
@@ -31,10 +35,18 @@ String _flutterRoot() =>
 
 Future<List<Override>> testOverrides({String? token, TokenStorage? tokens, Map<String, Object> prefs = const {}}) async {
   SharedPreferences.setMockInitialValues(prefs);
+  // Every test gets its own in-memory database on purpose.
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   final instance = await SharedPreferences.getInstance();
   return [
     sharedPreferencesProvider.overrideWithValue(instance),
     tokenStorageProvider.overrideWithValue(tokens ?? InMemoryTokenStorage(token)),
+    appDatabaseProvider.overrideWith((ref) {
+      final db = AppDatabase(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
+      ref.onDispose(db.close);
+      return db;
+    }),
+    syncAutoStartProvider.overrideWithValue(false),
   ];
 }
 

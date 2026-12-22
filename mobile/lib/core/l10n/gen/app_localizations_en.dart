@@ -1104,4 +1104,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quietHoursClear => 'Remove';
+
+  @override
+  String get savedOffline => 'No connection — saved, will sync when you\'re back online';
+
+  @override
+  String get syncTitle => 'Sync';
+
+  @override
+  String syncPending(int count) {
+    return 'Waiting to sync: $count';
+  }
+
+  @override
+  String get syncAllSynced => 'Everything is synced';
+
+  @override
+  String syncLastSynced(String time) {
+    return 'Last synced: $time';
+  }
+
+  @override
+  String get syncOffline => 'Can\'t reach the server. Changes are kept on this device.';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get syncConflictsTitle => 'Needs your decision';
+
+  @override
+  String get syncConflictChanged => 'This record was also changed on another device';
+
+  @override
+  String get syncConflictDeleted => 'This record was deleted on another device';
+
+  @override
+  String get syncConflictRejected => 'The server didn\'t accept this change';
+
+  @override
+  String get syncMine => 'My version';
+
+  @override
+  String get syncServer => 'On the server';
+
+  @override
+  String get syncKeepServer => 'Keep server\'s';
+
+  @override
+  String get syncKeepMine => 'Keep mine';
+
+  @override
+  String get syncDiscard => 'Discard';
+
+  @override
+  String get syncEntityTransactions => 'Transaction';
+
+  @override
+  String get syncEntityTasks => 'Task';
+
+  @override
+  String get syncEntityGoals => 'Goal';
 }
