@@ -21,6 +21,9 @@ ps: ## Show infrastructure status
 db-shell: ## Open psql in the dev database
 	docker exec -it nova-postgres psql -U nova -d nova
 
+ci-status: ## Show GitHub Actions status for HEAD (or SHA=…), no gh needed
+	@./scripts/ci-status.sh
+
 # --- Backend --------------------------------------------------------------
 backend-setup: ## Install deps, create .env, migrate and seed
 	cd $(BACKEND) && composer install
