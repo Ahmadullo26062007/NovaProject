@@ -287,6 +287,21 @@ mobile/lib/
   - Chat ekrani matnni yozilayotgan paytda ko‘rsatadi, tool vaqtida "Ma'lumotlaringizni tekshiryapman…" yozuvi chiqadi.
   - Javob o‘rtasida aloqa uzilsa, xabar qayta yuborilmaydi: suhbat serverdan qayta yuklanadi.
 
+### 4.1.13. Bosqich 25 — Ovozli va hujjatli qaydlar
+
+- Backend:
+  - `StoreNoteFile` action: tarif tekshiruvi, joy kvotasi, `NoteFiles` orqali saqlash. Bazaga yozib bo‘lmasa, fayl ham o‘chiriladi.
+  - `NoteController::storeFile`, `file` (imzolangan havola), `download` (imzo bilan himoyalangan route; parametr `{noteId}`, chunki `{note}` binding foydalanuvchiga bog‘langan).
+  - `DeleteNote` faylni o‘chiradi, `PurgeAccount` papkani o‘chiradi, `BuildDataExport` fayllarni arxivga qo‘shadi.
+  - Prod limitlari: `php.ini` (`upload_max_filesize 20M`, `post_max_size 22M`), nginx `client_max_body_size 22m`.
+- Flutter:
+  - `data/note_capture.dart`: `noteFilePickerProvider` (`file_picker`) va `VoiceRecorder` (`record`, AAC/m4a, mono). Testlarda ikkalasi soxta bilan almashtiriladi.
+  - `presentation/note_capture_sheets.dart`: "Yangi qayd" oynasi (matn/havola, hujjat, ovoz), ovoz yozish oynasi (vaqt, ovoz darajasi, 10 daqiqa chegarasi) va yuklash.
+  - Muharrirda `NoteFileCard`: "Tinglash"/"Ochish" imzolangan havolani tizim pleyeri yoki ko‘ruvchisida ochadi.
+  - Web build'da ovoz yozish yo‘q (`voiceRecordingSupportedProvider`); hujjat yuklash ishlaydi.
+  - `ApiClient.upload` (multipart). Qayta urinishda `FormData.clone()` ishlatiladi, chunki multipart tanani bir marta yuborish mumkin.
+  - Ruxsatlar: Android `RECORD_AUDIO` va `INTERNET` (release build'da yo‘q edi), iOS `NSMicrophoneUsageDescription`.
+
 ### 4.2. Paketlar
 
 | Paket | Maqsad |
@@ -299,7 +314,9 @@ mobile/lib/
 | `freezed`, `json_serializable` | Immutable modellar |
 | `intl`, `flutter_localizations` | i18n |
 | `decimal` | Pul |
-| `url_launcher` | Eksport arxivini tashqi brauzerda ochish |
+| `url_launcher` | Eksport arxivini va qayd fayllarini tashqi ilovada ochish |
+| `file_picker` | Hujjatli qayd uchun fayl tanlash |
+| `record` | Ovozli qayd yozish |
 | `fl_chart` | Grafiklar |
 | `firebase_messaging` | Push (bosqich 16) |
 | `connectivity_plus` | Tarmoq holati |

@@ -22,6 +22,7 @@ final class PurgeAccount
 
         Storage::disk(config('nova.account.avatar_disk'))->deleteDirectory("avatars/{$id}");
         Storage::disk(config('nova.account.export_disk'))->deleteDirectory("exports/{$id}");
+        Storage::disk(config('nova.memory.files.disk'))->deleteDirectory("notes/{$id}"); // voice/document notes
 
         $user->delete();
 

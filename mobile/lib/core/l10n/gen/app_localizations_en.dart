@@ -1536,4 +1536,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assistantConnectionLost => 'Connection lost. The chat was reloaded from the server.';
+
+  @override
+  String get noteNewText => 'Text or link';
+
+  @override
+  String get noteNewDocument => 'Document or photo';
+
+  @override
+  String get noteNewVoice => 'Voice note';
+
+  @override
+  String get noteTypeVoice => 'Voice note';
+
+  @override
+  String get noteTypeDocument => 'Document';
+
+  @override
+  String get noteUploading => 'Uploading…';
+
+  @override
+  String get noteFileOpen => 'Open';
+
+  @override
+  String get noteFilePlay => 'Listen';
+
+  @override
+  String noteFileTooBig(String limit) {
+    return 'The file must be at most $limit';
+  }
+
+  @override
+  String get voiceRecording => 'Recording';
+
+  @override
+  String get voiceSave => 'Stop and save';
+
+  @override
+  String get voiceMicDenied => 'No microphone access. Allow it in your phone settings.';
+
+  @override
+  String get voiceEmpty => 'The recording is empty. Please try again.';
 }

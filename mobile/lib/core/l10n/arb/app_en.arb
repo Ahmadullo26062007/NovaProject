@@ -478,5 +478,18 @@
   "habitsOfflineCopy": "Offline: last saved state. Check-ins are sent when you're back online.",
   "syncEntityHabitLogs": "Habit check-in",
   "assistantUsingTools": "Checking your data…",
-  "assistantConnectionLost": "Connection lost. The chat was reloaded from the server."
+  "assistantConnectionLost": "Connection lost. The chat was reloaded from the server.",
+  "noteNewText": "Text or link",
+  "noteNewDocument": "Document or photo",
+  "noteNewVoice": "Voice note",
+  "noteTypeVoice": "Voice note",
+  "noteTypeDocument": "Document",
+  "noteUploading": "Uploading…",
+  "noteFileOpen": "Open",
+  "noteFilePlay": "Listen",
+  "noteFileTooBig": "The file must be at most {limit}",
+  "voiceRecording": "Recording",
+  "voiceSave": "Stop and save",
+  "voiceMicDenied": "No microphone access. Allow it in your phone settings.",
+  "voiceEmpty": "The recording is empty. Please try again."
 }

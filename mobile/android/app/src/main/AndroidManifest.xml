@@ -1,4 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Release builds talk to the API (debug/profile manifests add this only for development). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Voice notes (Memory); asked at the moment the user starts recording. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <application
         android:label="NOVA"
         android:name="${applicationName}"

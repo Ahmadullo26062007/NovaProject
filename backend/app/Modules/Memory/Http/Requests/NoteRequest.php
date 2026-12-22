@@ -8,7 +8,8 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * Text and link notes. Voice and document notes need file storage, which comes later.
+ * Text and link notes, and edits of any note. Voice and document notes are created with a file
+ * (NoteFileRequest); their type and file cannot change afterwards.
  */
 final class NoteRequest extends FormRequest
 {

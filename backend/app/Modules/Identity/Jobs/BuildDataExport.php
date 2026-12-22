@@ -120,8 +120,11 @@ final class BuildDataExport implements ShouldQueue
             }
         }
 
+        $temps = $this->addNoteFiles($zip, $user);
+
         $zip->addFromString('README.txt', "NOVA data export for {$user->id}\nGenerated: ".now()->toIso8601ZuluString()."\nAmounts are decimal strings in the given currency.\n");
         $zip->close();
+        array_map(unlink(...), $temps);
 
         $export->forceFill([
             'status' => 'ready',
@@ -129,6 +132,44 @@ final class BuildDataExport implements ShouldQueue
             'size_bytes' => $disk->size($path),
             'expires_at' => now()->addHours((int) config('nova.account.export_ttl_hours')),
         ])->save();
+    }
+
+    /**
+     * Voice and document notes travel with the export as files/{note id}.{ext} (notes.json points
+     * there). Copied through temp files so any disk works and nothing is held in memory.
+     *
+     * @return list<string> temp files to remove once the archive is closed
+     */
+    private function addNoteFiles(ZipArchive $zip, User $user): array
+    {
+        $disk = Storage::disk(config('nova.memory.files.disk'));
+        $temps = [];
+        foreach (Note::query()->where('user_id', $user->id)->whereNotNull('file_path')->lazyById(200) as $note) {
+            $path = (string) $note->file_path;
+            $in = $disk->exists($path) ? $disk->readStream($path) : null;
+            if (! is_resource($in)) {
+                continue;
+            }
+            $temp = (string) tempnam(sys_get_temp_dir(), 'nova-export');
+            $out = fopen($temp, 'wb');
+            if ($out === false) {
+                fclose($in);
+
+                continue;
+            }
+            stream_copy_to_stream($in, $out);
+            fclose($in);
+            fclose($out);
+            $zip->addFile($temp, self::exportedFileName($note->id, $path));
+            $temps[] = $temp;
+        }
+
+        return $temps;
+    }
+
+    private static function exportedFileName(string $noteId, string $path): string
+    {
+        return 'files/'.$noteId.'.'.pathinfo($path, PATHINFO_EXTENSION);
     }
 
     public function failed(?Throwable $e): void
@@ -145,6 +186,11 @@ final class BuildDataExport implements ShouldQueue
     private function present(array $row): array
     {
         unset($row['user_id'], $row['revision']);
+        if (array_key_exists('file_path', $row)) {
+            // Notes: the storage path is internal; point at the copy inside the archive instead.
+            $row['file'] = is_string($row['file_path']) ? self::exportedFileName((string) $row['id'], $row['file_path']) : null;
+            unset($row['file_path']);
+        }
         $currency = is_string($row['currency'] ?? null) ? $row['currency'] : 'UZS';
 
         foreach ($row as $key => $value) {

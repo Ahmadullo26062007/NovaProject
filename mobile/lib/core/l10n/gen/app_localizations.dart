@@ -2966,6 +2966,84 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Aloqa uzildi. Suhbat serverdan qayta yuklandi.'**
   String get assistantConnectionLost;
+
+  /// No description provided for @noteNewText.
+  ///
+  /// In uz, this message translates to:
+  /// **'Matn yoki havola'**
+  String get noteNewText;
+
+  /// No description provided for @noteNewDocument.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hujjat yoki rasm'**
+  String get noteNewDocument;
+
+  /// No description provided for @noteNewVoice.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ovozli qayd'**
+  String get noteNewVoice;
+
+  /// No description provided for @noteTypeVoice.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ovozli qayd'**
+  String get noteTypeVoice;
+
+  /// No description provided for @noteTypeDocument.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hujjat'**
+  String get noteTypeDocument;
+
+  /// No description provided for @noteUploading.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuklanmoqda…'**
+  String get noteUploading;
+
+  /// No description provided for @noteFileOpen.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ochish'**
+  String get noteFileOpen;
+
+  /// No description provided for @noteFilePlay.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tinglash'**
+  String get noteFilePlay;
+
+  /// No description provided for @noteFileTooBig.
+  ///
+  /// In uz, this message translates to:
+  /// **'Fayl {limit} dan katta bo‘lmasligi kerak'**
+  String noteFileTooBig(String limit);
+
+  /// No description provided for @voiceRecording.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yozilmoqda'**
+  String get voiceRecording;
+
+  /// No description provided for @voiceSave.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tugatish va saqlash'**
+  String get voiceSave;
+
+  /// No description provided for @voiceMicDenied.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mikrofonga ruxsat berilmagan. Uni telefon sozlamalaridan yoqing.'**
+  String get voiceMicDenied;
+
+  /// No description provided for @voiceEmpty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yozuv bo‘sh chiqdi. Qaytadan urinib ko‘ring.'**
+  String get voiceEmpty;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

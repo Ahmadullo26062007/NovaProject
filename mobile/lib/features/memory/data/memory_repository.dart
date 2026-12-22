@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_client.dart';
@@ -51,4 +52,31 @@ class MemoryRepository {
       Note.fromJson((await _api.patch('/notes/$id', body: {'is_pinned': pinned})).map);
 
   Future<void> delete(String id) => _api.delete('/notes/$id');
+
+  /// Voice recording or document. The server decides the note type from the file's content.
+  Future<Note> uploadFile({
+    required String id,
+    required List<int> bytes,
+    required String filename,
+    String kind = 'document',
+    String? title,
+    String? content,
+    List<String> tags = const [],
+  }) async {
+    final form = FormData()
+      ..fields.add(MapEntry('id', id))
+      ..fields.add(MapEntry('kind', kind))
+      ..files.add(MapEntry('file', MultipartFile.fromBytes(bytes, filename: filename)));
+    if (title != null && title.trim().isNotEmpty) form.fields.add(MapEntry('title', title.trim()));
+    if (content != null && content.trim().isNotEmpty) form.fields.add(MapEntry('content', content.trim()));
+    for (final t in tags) {
+      form.fields.add(MapEntry('tags[]', t));
+    }
+    return Note.fromJson((await _api.upload('/notes/files', form)).map);
+  }
+
+  Future<NoteFileLink> fileLink(String id) async {
+    final data = (await _api.get('/notes/$id/file')).map;
+    return NoteFileLink(url: Uri.parse(data['url']! as String), mimeType: data['mime_type'] as String? ?? '');
+  }
 }

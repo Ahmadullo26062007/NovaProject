@@ -800,5 +800,25 @@
   "habitsOfflineCopy": "Internet yo‘q: oxirgi saqlangan holat. Belgilashlar aloqa tiklanganda yuboriladi.",
   "syncEntityHabitLogs": "Odat belgisi",
   "assistantUsingTools": "Ma'lumotlaringizni tekshiryapman…",
-  "assistantConnectionLost": "Aloqa uzildi. Suhbat serverdan qayta yuklandi."
+  "assistantConnectionLost": "Aloqa uzildi. Suhbat serverdan qayta yuklandi.",
+  "noteNewText": "Matn yoki havola",
+  "noteNewDocument": "Hujjat yoki rasm",
+  "noteNewVoice": "Ovozli qayd",
+  "noteTypeVoice": "Ovozli qayd",
+  "noteTypeDocument": "Hujjat",
+  "noteUploading": "Yuklanmoqda…",
+  "noteFileOpen": "Ochish",
+  "noteFilePlay": "Tinglash",
+  "noteFileTooBig": "Fayl {limit} dan katta bo‘lmasligi kerak",
+  "@noteFileTooBig": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceRecording": "Yozilmoqda",
+  "voiceSave": "Tugatish va saqlash",
+  "voiceMicDenied": "Mikrofonga ruxsat berilmagan. Uni telefon sozlamalaridan yoqing.",
+  "voiceEmpty": "Yozuv bo‘sh chiqdi. Qaytadan urinib ko‘ring."
 }

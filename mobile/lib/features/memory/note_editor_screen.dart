@@ -4,11 +4,14 @@ import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../core/l10n/l10n.dart';
+import '../../core/theme/nova_colors.dart';
 import '../../core/theme/nova_tokens.dart';
 import '../../core/widgets/nova_banner.dart';
+import '../../core/widgets/nova_card.dart';
 import '../../core/widgets/nova_sheets.dart';
 import '../../core/widgets/nova_states.dart';
 import 'data/memory_models.dart';
+import '../account/profile_screen.dart' show externalUrlLauncherProvider;
 import 'data/memory_repository.dart';
 
 /// Creates a note (id == null) or opens one for reading and editing.
@@ -57,7 +60,8 @@ class _NoteEditorState extends ConsumerState<_NoteEditor> {
   late bool _pinned = widget.note?.isPinned ?? false;
   bool _saving = false;
 
-  bool get _editable => widget.allows && (widget.note == null || widget.note!.type == NoteType.text || widget.note!.type == NoteType.link);
+  /// Every note type can be renamed, tagged and captioned; a file itself never changes.
+  bool get _editable => widget.allows;
 
   @override
   void dispose() {
@@ -175,6 +179,7 @@ class _NoteEditorState extends ConsumerState<_NoteEditor> {
               ),
               const SizedBox(height: NovaSpace.l),
             ],
+            if (existing != null && existing.file != null) ...[NoteFileCard(note: existing), const SizedBox(height: NovaSpace.l)],
             if (_type == NoteType.link) ...[
               TextFormField(
                 controller: _url,
@@ -196,11 +201,15 @@ class _NoteEditorState extends ConsumerState<_NoteEditor> {
             TextFormField(
               controller: _content,
               enabled: editable,
-              minLines: 6,
+              minLines: existing?.file != null ? 3 : 6,
               maxLines: null,
               maxLength: 20000,
               textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(labelText: l10n.noteContentLabel, alignLabelWithHint: true, counterText: ''),
+              decoration: InputDecoration(
+                labelText: existing?.file != null ? l10n.noteLabel : l10n.noteContentLabel,
+                alignLabelWithHint: true,
+                counterText: '',
+              ),
               validator: _validateBody,
             ),
             const SizedBox(height: NovaSpace.l),
@@ -226,6 +235,75 @@ class _NoteEditorState extends ConsumerState<_NoteEditor> {
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The attached recording or document: what it is, its size, and a button that opens it
+/// through a short-lived link in the system player or viewer.
+class NoteFileCard extends ConsumerStatefulWidget {
+  const NoteFileCard({super.key, required this.note});
+
+  final Note note;
+
+  @override
+  ConsumerState<NoteFileCard> createState() => _NoteFileCardState();
+}
+
+class _NoteFileCardState extends ConsumerState<NoteFileCard> {
+  bool _opening = false;
+
+  Future<void> _open() async {
+    setState(() => _opening = true);
+    try {
+      final link = await ref.read(memoryRepositoryProvider).fileLink(widget.note.id);
+      final opened = await ref.read(externalUrlLauncherProvider)(link.url);
+      if (!opened && mounted) showSnack(context, context.l10n.errorUnknown);
+    } catch (e) {
+      if (mounted) showSnack(context, NovaErrorState.messageFor(context, e));
+    } finally {
+      if (mounted) setState(() => _opening = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = context.nova;
+    final text = Theme.of(context).textTheme;
+    final voice = widget.note.type == NoteType.voice;
+    final file = widget.note.file!;
+    return NovaCard(
+      padding: const EdgeInsets.all(NovaSpace.m),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 22,
+            backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+            child: Icon(voice ? Icons.mic_none_rounded : Icons.description_outlined, color: Theme.of(context).colorScheme.primary),
+          ),
+          const SizedBox(width: NovaSpace.m),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(voice ? l10n.noteTypeVoice : l10n.noteTypeDocument, style: text.titleSmall),
+                Text(
+                  formatFileSize(file.sizeBytes, Localizations.localeOf(context).languageCode),
+                  style: text.bodySmall?.copyWith(color: c.textSecondary),
+                ),
+              ],
+            ),
+          ),
+          FilledButton.tonalIcon(
+            onPressed: _opening ? null : _open,
+            icon: _opening
+                ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                : Icon(voice ? Icons.play_arrow_rounded : Icons.open_in_new_rounded),
+            label: Text(voice ? l10n.noteFilePlay : l10n.noteFileOpen),
+          ),
+        ],
       ),
     );
   }

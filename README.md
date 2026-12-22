@@ -57,6 +57,7 @@ make help            # barcha buyruqlar
 | 22. Hisob, tarif, sessiyalar, takroriy to‘lovlar (Flutter) | ✅ (to‘lov provayderi kutilmoqda) |
 | 23. Odatlarni oflayn belgilash | ✅ |
 | 24. AI javoblari oqim bilan (SSE) | ✅ |
+| 25. Ovozli va hujjatli qaydlar | ✅ |
 
 ### Mobil ilovani ishga tushirish
 

@@ -13,6 +13,7 @@ import '../../core/widgets/nova_card.dart';
 import '../../core/widgets/nova_states.dart';
 import 'data/memory_models.dart';
 import 'data/memory_repository.dart';
+import 'presentation/note_capture_sheets.dart';
 
 /// Memory (Pro): notes and links with tags and search. Without the plan old notes stay readable.
 class MemoryScreen extends ConsumerStatefulWidget {
@@ -60,7 +61,7 @@ class _MemoryScreenState extends ConsumerState<MemoryScreen> {
       floatingActionButton: allows
           ? FloatingActionButton.extended(
               heroTag: 'memory-add',
-              onPressed: () => context.push(Routes.noteNew),
+              onPressed: () => showNoteCreateSheet(context, ref),
               icon: const Icon(Icons.add_rounded),
               label: Text(l10n.memoryNew),
             )
@@ -189,6 +190,16 @@ class NoteTile extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final isLink = note.type == NoteType.link;
     final body = snippet ?? note.preview;
+    final icon = switch (note.type) {
+      NoteType.link => Icons.link_rounded,
+      NoteType.voice => Icons.mic_none_rounded,
+      NoteType.document => Icons.description_outlined,
+      NoteType.text => Icons.notes_rounded,
+    };
+    final file = note.file;
+    final heading = note.heading.isNotEmpty
+        ? note.heading
+        : (note.type == NoteType.voice ? context.l10n.noteTypeVoice : context.l10n.noteTypeDocument);
     return NovaCard(
       onTap: () => context.push(Routes.note(note.id)),
       padding: const EdgeInsets.all(NovaSpace.m),
@@ -197,11 +208,19 @@ class NoteTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(isLink ? Icons.link_rounded : Icons.notes_rounded, size: 18, color: c.textSecondary),
+              Icon(icon, size: 18, color: c.textSecondary),
               const SizedBox(width: NovaSpace.s),
               Expanded(
-                child: Text(note.heading, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.titleSmall),
+                child: Text(heading, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.titleSmall),
               ),
+              if (file != null) ...[
+                const SizedBox(width: NovaSpace.s),
+                Text(
+                  formatFileSize(file.sizeBytes, Localizations.localeOf(context).languageCode),
+                  style: text.labelSmall?.copyWith(color: c.textTertiary),
+                ),
+                const SizedBox(width: NovaSpace.xs),
+              ],
               if (note.isPinned)
                 Icon(
                   Icons.push_pin_rounded,

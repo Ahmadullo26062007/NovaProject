@@ -88,6 +88,15 @@ class ApiClient {
     ),
   );
 
+  /// multipart/form-data upload (e.g. a voice or document note).
+  Future<ApiResult> upload(String path, FormData form, {Duration receiveTimeout = const Duration(minutes: 2)}) => _send(
+    () => _dio.post<Object?>(
+      path,
+      data: form,
+      options: Options(receiveTimeout: receiveTimeout, sendTimeout: receiveTimeout),
+    ),
+  );
+
   Future<ApiResult> patch(String path, {Object? body}) => _send(() => _dio.patch<Object?>(path, data: body));
 
   Future<ApiResult> put(String path, {Object? body}) => _send(() => _dio.put<Object?>(path, data: body));
@@ -207,6 +216,8 @@ class _RetryInterceptor extends Interceptor {
 
     await Future<void>.delayed(_delays[attempt]);
     final options = err.requestOptions..extra[_attemptKey] = attempt + 1;
+    // A multipart body can be sent once; the retry gets a fresh copy of it.
+    if (options.data case final FormData form) options.data = form.clone();
     try {
       handler.resolve(await _dio.fetch<Object?>(options));
     } on DioException catch (e) {

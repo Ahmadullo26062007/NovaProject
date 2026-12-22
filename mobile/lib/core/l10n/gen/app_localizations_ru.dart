@@ -1563,4 +1563,45 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get assistantConnectionLost => 'Связь прервалась. Чат перезагружен с сервера.';
+
+  @override
+  String get noteNewText => 'Текст или ссылка';
+
+  @override
+  String get noteNewDocument => 'Документ или фото';
+
+  @override
+  String get noteNewVoice => 'Голосовая заметка';
+
+  @override
+  String get noteTypeVoice => 'Голосовая заметка';
+
+  @override
+  String get noteTypeDocument => 'Документ';
+
+  @override
+  String get noteUploading => 'Загрузка…';
+
+  @override
+  String get noteFileOpen => 'Открыть';
+
+  @override
+  String get noteFilePlay => 'Слушать';
+
+  @override
+  String noteFileTooBig(String limit) {
+    return 'Файл должен быть не больше $limit';
+  }
+
+  @override
+  String get voiceRecording => 'Идёт запись';
+
+  @override
+  String get voiceSave => 'Остановить и сохранить';
+
+  @override
+  String get voiceMicDenied => 'Нет доступа к микрофону. Разрешите его в настройках телефона.';
+
+  @override
+  String get voiceEmpty => 'Запись пустая. Попробуйте ещё раз.';
 }

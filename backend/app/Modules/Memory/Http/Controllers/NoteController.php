@@ -7,18 +7,25 @@ namespace App\Modules\Memory\Http\Controllers;
 use App\Modules\Identity\Models\User;
 use App\Modules\Memory\Actions\DeleteNote;
 use App\Modules\Memory\Actions\SaveNote;
+use App\Modules\Memory\Actions\StoreNoteFile;
+use App\Modules\Memory\Http\Requests\NoteFileRequest;
 use App\Modules\Memory\Http\Requests\NoteRequest;
 use App\Modules\Memory\Http\Resources\NoteResource;
 use App\Modules\Memory\Models\Note;
 use App\Modules\Memory\Support\MemoryAccess;
 use App\Modules\Memory\Support\MemorySearch;
+use App\Modules\Memory\Support\NoteFiles;
 use App\Modules\Memory\Support\VectorStore;
+use App\Support\Exceptions\ApiException;
+use App\Support\Exceptions\ErrorCode;
 use App\Support\Http\ApiResponse;
 use App\Support\Http\Concerns\ChecksRevision;
 use App\Support\Http\Concerns\PaginatesCursor;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 final class NoteController
 {
@@ -53,6 +60,54 @@ final class NoteController
         [$note, $created] = $save->create($user, $request->noteAttributes(), $request->input('id'));
 
         return $created ? ApiResponse::created(new NoteResource($note)) : ApiResponse::success(new NoteResource($note));
+    }
+
+    public function storeFile(NoteFileRequest $request, StoreNoteFile $store): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        /** @var UploadedFile $file */
+        $file = $request->file('file');
+        [$note, $created] = $store($user, $file, $request->noteAttributes(), $request->input('id'), $request->input('kind'));
+
+        return $created ? ApiResponse::created(new NoteResource($note)) : ApiResponse::success(new NoteResource($note));
+    }
+
+    /**
+     * A short-lived link to the file (players and viewers open it directly).
+     */
+    public function file(Note $note, NoteFiles $files): JsonResponse
+    {
+        if ($note->file_path === null) {
+            throw new ApiException(ErrorCode::NotFound);
+        }
+
+        return ApiResponse::success([
+            'url' => $files->signedUrl($note),
+            'mime_type' => $note->mime_type,
+            'size_bytes' => $note->size_bytes,
+            'expires_at' => now()->addMinutes((int) config('nova.memory.files.url_minutes'))->toIso8601String(),
+        ]);
+    }
+
+    public function download(string $noteId, NoteFiles $files): StreamedResponse
+    {
+        // No user here (signed URL): the signature covers the id; deleted notes have no file.
+        $model = Note::query()->withoutGlobalScopes()->select(['id', 'file_path', 'mime_type', 'type'])->whereNull('deleted_at')->find($noteId);
+        if ($model === null || $model->file_path === null || ! $files->disk()->exists($model->file_path)) {
+            throw new ApiException(ErrorCode::NotFound);
+        }
+
+        // Audio, images and PDF open in place; anything else downloads. Never sniffed as HTML.
+        $inline = $model->type === 'voice' || str_starts_with((string) $model->mime_type, 'image/') || $model->mime_type === 'application/pdf';
+        $name = 'nova-'.$model->type.'.'.pathinfo($model->file_path, PATHINFO_EXTENSION);
+
+        return $files->disk()->response($model->file_path, $name, [
+            'Content-Type' => (string) $model->mime_type,
+            'X-Content-Type-Options' => 'nosniff',
+            'Content-Security-Policy' => "default-src 'none'; sandbox",
+            'Cache-Control' => 'private, max-age=600',
+        ], $inline ? 'inline' : 'attachment');
     }
 
     public function show(Note $note): JsonResponse

@@ -34,13 +34,15 @@ final class ApiSurfaceTest extends TestCase
         'GET api/v1/health',
         'GET api/v1/plans',
         'GET api/v1/account/exports/{export}/download', // signed, expiring URL
+        'GET api/v1/notes/{noteId}/file/download', // signed, expiring URL (players cannot send a token)
     ];
 
     /**
      * Parameters resolved in the controller with an explicit user_id scope (reviewed by hand):
-     * date — a calendar day; device/export — scoped queries; payment — looked up inside the owned {debt}.
+     * date — a calendar day; device/export — scoped queries; payment — looked up inside the owned {debt};
+     * noteId — only on the signed download URL, whose signature was issued for the owner's note.
      */
-    private const SCOPED_BY_HAND = ['date', 'device', 'export', 'payment'];
+    private const SCOPED_BY_HAND = ['date', 'device', 'export', 'payment', 'noteId'];
 
     /**
      * @return list<Route>

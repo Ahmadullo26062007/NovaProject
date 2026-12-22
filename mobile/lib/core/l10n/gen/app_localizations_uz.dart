@@ -1537,4 +1537,45 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get assistantConnectionLost => 'Aloqa uzildi. Suhbat serverdan qayta yuklandi.';
+
+  @override
+  String get noteNewText => 'Matn yoki havola';
+
+  @override
+  String get noteNewDocument => 'Hujjat yoki rasm';
+
+  @override
+  String get noteNewVoice => 'Ovozli qayd';
+
+  @override
+  String get noteTypeVoice => 'Ovozli qayd';
+
+  @override
+  String get noteTypeDocument => 'Hujjat';
+
+  @override
+  String get noteUploading => 'Yuklanmoqda…';
+
+  @override
+  String get noteFileOpen => 'Ochish';
+
+  @override
+  String get noteFilePlay => 'Tinglash';
+
+  @override
+  String noteFileTooBig(String limit) {
+    return 'Fayl $limit dan katta bo‘lmasligi kerak';
+  }
+
+  @override
+  String get voiceRecording => 'Yozilmoqda';
+
+  @override
+  String get voiceSave => 'Tugatish va saqlash';
+
+  @override
+  String get voiceMicDenied => 'Mikrofonga ruxsat berilmagan. Uni telefon sozlamalaridan yoqing.';
+
+  @override
+  String get voiceEmpty => 'Yozuv bo‘sh chiqdi. Qaytadan urinib ko‘ring.';
 }

@@ -60,6 +60,7 @@ final class MemoryServiceProvider extends ModuleServiceProvider
 
         // Each semantic query may call the embeddings provider: keep it modest.
         RateLimiter::for('memory-search', fn (Request $request) => Limit::perMinute(30)->by((string) $request->user()?->getAuthIdentifier()));
+        RateLimiter::for('memory-upload', fn (Request $request) => Limit::perMinute(10)->by((string) $request->user()?->getAuthIdentifier()));
 
         if ($this->app->runningInConsole()) {
             $this->commands([EmbedNotesCommand::class]);

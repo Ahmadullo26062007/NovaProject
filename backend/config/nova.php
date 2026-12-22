@@ -134,6 +134,22 @@ return [
         'min_similarity' => 0.35,
         'keyword_scan_limit' => 2000,
         'max_content' => 20000,
+        // Voice and document notes: one private file per note, served only through short-lived signed URLs.
+        'files' => [
+            'disk' => env('NOVA_MEMORY_DISK', 'local'),
+            'max_kb' => (int) env('NOVA_MEMORY_MAX_FILE_KB', 20480),
+            'quota_mb' => (int) env('NOVA_MEMORY_QUOTA_MB', 1024), // per user, all files together
+            'url_minutes' => 15,
+            // Detected from the content, never from the client's name or header.
+            'voice' => ['audio/mp4', 'audio/x-m4a', 'audio/m4a', 'audio/aac', 'audio/mpeg', 'audio/ogg', 'audio/opus', 'audio/wav', 'audio/x-wav', 'audio/webm', 'video/webm'],
+            'document' => [
+                'application/pdf', 'text/plain', 'text/csv', 'text/markdown',
+                'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                'application/vnd.oasis.opendocument.text', 'application/vnd.oasis.opendocument.spreadsheet',
+                'image/jpeg', 'image/png', 'image/webp', 'image/heic',
+            ],
+        ],
     ],
 
     'notifications' => [

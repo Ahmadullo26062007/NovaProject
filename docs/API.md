@@ -435,15 +435,18 @@ Eslatma: `reminder_time` → `nova:habits:remind` (har daqiqa). Bugun rejada bo�
 ### 2.13. Memory ✅ (bosqich 19)
 
 Pro funksiyasi. Yaratish va tahrirlash Free/Plus'da → **426 `UPGRADE_REQUIRED`** `details:{feature:"memory"}`. Ko‘rish, qidirish va o‘chirish har doim mumkin.
-Hozircha `text` va `link` turlari; `voice` va `document` fayl saqlash bilan keyinroq keladi.
+Turlar: `text`, `link` (JSON bilan) va `voice`, `document` (fayl bilan, bosqich 25).
 
 | Metod | Yo‘l | | Izoh |
 |---|---|---|---|
 | GET | `/notes?filter[tag]&filter[pinned]&filter[type]&per_page&cursor` | 🔒 | qadalganlar birinchi, keyin eng yangilari + `meta.plan_allows` |
 | POST | `/notes` | 🔒 | `{id?, type: text\|link, title?, content?, url?, tags?: [≤10], is_pinned?}`. `text` uchun sarlavha yoki matn shart; `link` uchun `url` (faqat http/https). Matn ≤ 20 000 belgi |
-| GET | `/notes/{id}` | 🔒 | |
-| PATCH | `/notes/{id}` | 🔒 | `type` o‘zgarmaydi; `base_revision` → 409 |
-| DELETE | `/notes/{id}` | 🔒 | soft delete |
+| POST | `/notes/files` | 🔒 | multipart: `file` (≤ 20 MB), `id?`, `kind?: voice\|document`, `title?`, `content?` (izoh), `tags[]?`, `is_pinned?`. Turi fayl **mazmunidan** aniqlanadi (audio → `voice`, qolgani → `document`). 10/daqiqa |
+| GET | `/notes/{id}` | 🔒 | fayli bor qaydda `file: {mime_type, size_bytes}`, aks holda `file: null` |
+| GET | `/notes/{id}/file` | 🔒 | `{url, mime_type, size_bytes, expires_at}` — 15 daqiqalik imzolangan havola. Faylsiz qayd → 404 |
+| GET | `/notes/{id}/file/download?expires&signature` | imzo | faylning o‘zi. Token kerak emas (pleyer/ko‘ruvchi ocha oladi); imzo buzilgan yoki muddati o‘tgan → 403, qayd o‘chirilgan → 404 |
+| PATCH | `/notes/{id}` | 🔒 | `type` va fayl o‘zgarmaydi (sarlavha, izoh, teglar, qadash o‘zgaradi); `base_revision` → 409 |
+| DELETE | `/notes/{id}` | 🔒 | soft delete; fayl darhol o‘chiriladi |
 | GET | `/notes/search?q&tag&limit` | 🔒 | `[{note, match: keyword\|semantic, snippet}]`, `meta.mode`. 30/daqiqa |
 | GET | `/notes/tags` | 🔒 | `[{tag, count}]`, ko‘pi birinchi |
 
@@ -452,6 +455,15 @@ Qoidalar:
 - `content` bazada **shifrlangan** (Laravel `encrypted`). Shuning uchun so‘z bo‘yicha qidiruv PHP'da, faqat shu foydalanuvchining oxirgi 2000 qaydi ustida ishlaydi. Har bir so‘z mos kelishi shart; vazn: sarlavha 3, teg 2, matn 1.
 - Semantik qidiruv (`meta.mode = semantic`) ikki shart bajarilganda yoqiladi: PostgreSQL'da pgvector bor (`notes.embedding vector(1024)`, HNSW) va embeddings provayderi sozlangan (`NOVA_EMBEDDINGS_DRIVER=voyage`). Natijalar so‘z bo‘yicha topilganlar bilan birlashtiriladi: aniq moslik doim yuqorida. Provayder ishlamasa, so‘z bo‘yicha qidiruv ishlayveradi.
 - Audit'ga matn yozilmaydi, faqat o‘zgargan maydon nomlari.
+
+Fayllar (ovozli va hujjatli qaydlar):
+- Ruxsat etilgan turlar `config/nova.php` → `memory.files.voice|document` ro‘yxatida: m4a/aac/mp3/ogg/opus/wav/webm, PDF, txt/csv/md, Word/Excel/ODF, JPEG/PNG/WebP/HEIC. Mazmun HTML yoki boshqa narsa bo‘lsa (nomi `.pdf` bo‘lsa ham) → 422.
+- Android yozuvlari MP4 konteynerda keladi va `video/mp4` deb aniqlanadi. Bu tur faqat `kind=voice` bilan qabul qilinadi va `audio/mp4` sifatida saqlanadi.
+- Fayl private diskda `notes/{user_id}/{uuid}.{ext}` nomi bilan saqlanadi (`NOVA_MEMORY_DISK`). Mijoz bergan fayl nomi hech qayerda ishlatilmaydi va saqlanmaydi.
+- Foydalanuvchi uchun umumiy joy: `NOVA_MEMORY_QUOTA_MB` (standart 1024). Oshsa → 403 `PLAN_LIMIT_REACHED` `details:{limit:"memory_storage_mb", allowed}`.
+- Yuklab olishda `X-Content-Type-Options: nosniff` va `Content-Security-Policy: default-src 'none'; sandbox` yuboriladi. Audio, rasm va PDF `inline`, qolganlari `attachment` bo‘ladi.
+- Ma'lumot eksporti (`/account/export`) fayllarni `files/{note_id}.{ext}` sifatida o‘z ichiga oladi; `notes.json` dagi `file` maydoni shu nomni ko‘rsatadi.
+- Hisob o‘chirilganda (purge) `notes/{user_id}` papkasi butunlay o‘chiriladi.
 
 ### 2.11. Subscription
 

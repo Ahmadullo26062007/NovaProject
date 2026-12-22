@@ -13,6 +13,7 @@ class Note {
     this.isPinned = false,
     this.revision = 0,
     this.updatedAt,
+    this.file,
   });
 
   factory Note.fromJson(Map<String, Object?> j) => Note(
@@ -25,6 +26,7 @@ class Note {
     isPinned: j['is_pinned'] == true,
     revision: (j['revision'] as num?)?.toInt() ?? 0,
     updatedAt: DateTime.tryParse(j['updated_at'] as String? ?? '')?.toLocal(),
+    file: j['file'] is Map ? NoteFile.fromJson((j['file']! as Map).cast<String, Object?>()) : null,
   );
 
   final String id;
@@ -36,6 +38,11 @@ class Note {
   final bool isPinned;
   final int revision;
   final DateTime? updatedAt;
+
+  /// Voice and document notes: the attached file (opened through [MemoryRepository.fileLink]).
+  final NoteFile? file;
+
+  bool get hasFile => file != null;
 
   /// What the list shows as the heading: title, else the first line, else the link host.
   String get heading {
@@ -56,6 +63,37 @@ class Note {
   }
 
   String? get linkHost => url == null ? null : Uri.tryParse(url!)?.host;
+}
+
+class NoteFile {
+  const NoteFile({required this.mimeType, required this.sizeBytes});
+
+  factory NoteFile.fromJson(Map<String, Object?> j) =>
+      NoteFile(mimeType: j['mime_type'] as String? ?? 'application/octet-stream', sizeBytes: (j['size_bytes'] as num?)?.toInt() ?? 0);
+
+  final String mimeType;
+  final int sizeBytes;
+}
+
+/// A short-lived link to a note's file (GET /notes/{id}/file).
+class NoteFileLink {
+  const NoteFileLink({required this.url, required this.mimeType});
+
+  final Uri url;
+  final String mimeType;
+}
+
+/// "1,2 MB" style size (decimal comma in uz/ru).
+String formatFileSize(int bytes, String locale) {
+  final comma = locale != 'en';
+  String one(double v) {
+    final s = v >= 10 ? v.round().toString() : v.toStringAsFixed(1).replaceAll(RegExp(r'\.0$'), '');
+    return comma ? s.replaceAll('.', ',') : s;
+  }
+
+  if (bytes < 1024) return '$bytes B';
+  if (bytes < 1024 * 1024) return '${one(bytes / 1024)} KB';
+  return '${one(bytes / (1024 * 1024))} MB';
 }
 
 class NoteList {

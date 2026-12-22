@@ -478,5 +478,18 @@
   "habitsOfflineCopy": "Нет интернета: последнее сохранённое состояние. Отметки отправятся, когда появится связь.",
   "syncEntityHabitLogs": "Отметка привычки",
   "assistantUsingTools": "Проверяю ваши данные…",
-  "assistantConnectionLost": "Связь прервалась. Чат перезагружен с сервера."
+  "assistantConnectionLost": "Связь прервалась. Чат перезагружен с сервера.",
+  "noteNewText": "Текст или ссылка",
+  "noteNewDocument": "Документ или фото",
+  "noteNewVoice": "Голосовая заметка",
+  "noteTypeVoice": "Голосовая заметка",
+  "noteTypeDocument": "Документ",
+  "noteUploading": "Загрузка…",
+  "noteFileOpen": "Открыть",
+  "noteFilePlay": "Слушать",
+  "noteFileTooBig": "Файл должен быть не больше {limit}",
+  "voiceRecording": "Идёт запись",
+  "voiceSave": "Остановить и сохранить",
+  "voiceMicDenied": "Нет доступа к микрофону. Разрешите его в настройках телефона.",
+  "voiceEmpty": "Запись пустая. Попробуйте ещё раз."
 }

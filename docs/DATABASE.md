@@ -361,6 +361,7 @@ revision, timestamps, deleted_at, content_hash char(64), embedded_at`.
 - `embedding vector(1024)` + `notes_embedding_hnsw` (cosine) — **faqat pgvector o‘rnatilgan serverda** qo‘shiladi; migratsiya `pg_available_extensions` ni tekshiradi. Docker image: `pgvector/pgvector:pg17`.
 - `content_hash` — embedding qilingan matnning HMAC'i (`APP_KEY` bilan). Matnning o‘zi emas: o‘zgarmagan qayd qayta embed qilinmaydi.
 - Model bu ustunni oddiy so‘rovlarda yuklamaydi (`Note::COLUMNS`, global scope `without_embedding`).
+- `file_path, mime_type, size_bytes` — `voice`/`document` qaydlarning fayli (bosqich 25). `file_path` private diskdagi ichki yo‘l; API'da hech qachon ko‘rsatilmaydi. O‘chirishda `file_path` null bo‘ladi va fayl darhol o‘chiriladi.
 - `notes` change feed'ga hali kirmaydi (Memory onlayn ishlaydi).
 
 ### 3.7. AI

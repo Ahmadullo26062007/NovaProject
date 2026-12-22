@@ -24,6 +24,8 @@ final class NoteResource extends JsonResource
             'title' => $this->title,
             'content' => $this->content,
             'url' => $this->url,
+            // Voice/document notes: what the file is; the bytes come from GET /notes/{id}/file.
+            'file' => $this->file_path === null ? null : ['mime_type' => $this->mime_type, 'size_bytes' => $this->size_bytes],
             'tags' => $this->tags,
             'is_pinned' => $this->is_pinned,
             'revision' => $this->revision,

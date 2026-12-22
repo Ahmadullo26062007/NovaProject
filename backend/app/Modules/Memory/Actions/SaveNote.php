@@ -16,7 +16,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Creates and edits notes (text and links). The text is never written to logs or audit.
+ * Creates and edits notes (text and links; voice/document notes are created by StoreNoteFile and
+ * edited here). The text is never written to logs or audit.
  */
 final class SaveNote
 {
@@ -112,7 +113,7 @@ final class SaveNote
         return array_slice($clean, 0, 10);
     }
 
-    private function queueEmbedding(Note $note): void
+    public function queueEmbedding(Note $note): void
     {
         if ($this->vectors->enabled()) {
             EmbedNote::dispatch($note->id)->afterCommit();
