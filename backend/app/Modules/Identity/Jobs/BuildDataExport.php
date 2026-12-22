@@ -122,7 +122,7 @@ final class BuildDataExport implements ShouldQueue
 
         $temps = $this->addNoteFiles($zip, $user);
 
-        $zip->addFromString('README.txt', "NOVA data export for {$user->id}\nGenerated: ".now()->toIso8601ZuluString()."\nAmounts are decimal strings in the given currency.\n");
+        $zip->addFromString('README.txt', "Kunim data export for {$user->id}\nGenerated: ".now()->toIso8601ZuluString()."\nAmounts are decimal strings in the given currency.\n");
         $zip->close();
         array_map(unlink(...), $temps);
 

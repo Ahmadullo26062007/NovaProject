@@ -2,8 +2,8 @@
 
 return [
     'otp' => [
-        'sms' => 'NOVA: your verification code is :code. It is valid for :minutes minutes. Never share it.',
-        'mail_subject' => 'NOVA verification code: :code',
+        'sms' => 'Kunim: your verification code is :code. It is valid for :minutes minutes. Never share it.',
+        'mail_subject' => 'Kunim verification code: :code',
         'mail_body' => 'Your verification code is :code. It is valid for :minutes minutes. If you did not request it, ignore this e-mail.',
         'expired' => 'The code has expired. Request a new one.',
         'too_many_attempts' => 'No attempts left. Request a new code.',

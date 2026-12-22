@@ -10,7 +10,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get appName => 'NOVA';
+  String get appName => 'Kunim';
 
   @override
   String get appTagline => 'Ваша жизнь. В одном месте.';
@@ -899,7 +899,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noGoalsTitle => 'Целей пока нет';
 
   @override
-  String get noGoalsBody => 'Поставьте большую цель — NOVA разобьёт её на этапы и проследит за темпом.';
+  String get noGoalsBody => 'Поставьте большую цель — Kunim разобьёт её на этапы и проследит за темпом.';
 
   @override
   String get noGoalsInTab => 'Здесь пока пусто';
@@ -1503,7 +1503,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get recurringEmptyTitle => 'Регулярных платежей нет';
 
   @override
-  String get recurringEmptyBody => 'Интернет, аренда, зарплата — внесите один раз, NOVA запишет сама или напомнит.';
+  String get recurringEmptyBody => 'Интернет, аренда, зарплата — внесите один раз, Kunim запишет сама или напомнит.';
 
   @override
   String get recurringFrequency => 'Повтор';

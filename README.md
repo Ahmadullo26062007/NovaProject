@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="design/logo/nova-app-icon.svg" width="96" alt="NOVA">
+  <img src="design/logo/nova-app-icon.svg" width="96" alt="Kunim">
 </p>
 
-<h1 align="center">NOVA</h1>
+<h1 align="center">Kunim</h1>
+
+<p align="center"><b>kunim.uz</b> · ichki kod nomi: NOVA (klasslar, <code>NOVA_*</code> sozlamalari, <code>config/nova.php</code>)</p>
 <p align="center"><b>Your Life. One Place.</b><br>Personal Life Operating System — pul, vazifalar, maqsadlar va AI yordamchi bitta ilovada.</p>
 
 ---

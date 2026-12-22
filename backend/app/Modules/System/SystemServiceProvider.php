@@ -40,7 +40,7 @@ final class SystemServiceProvider extends ModuleServiceProvider
         // Service identification at "/" (no session/cookie middleware: the API is stateless).
         if (! $this->app->routesAreCached()) {
             Route::get('/', fn () => ApiResponse::success([
-                'name' => 'NOVA API',
+                'name' => 'Kunim API',
                 'version' => config('nova.version'),
                 'api' => url(self::API_PREFIX),
             ]))->name('system.root');

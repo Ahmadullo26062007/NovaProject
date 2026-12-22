@@ -53,6 +53,6 @@ final class HealthTest extends TestCase
 
     public function test_root_identifies_the_service(): void
     {
-        $this->get('/')->assertOk()->assertJsonPath('data.name', 'NOVA API');
+        $this->get('/')->assertOk()->assertJsonPath('data.name', 'Kunim API');
     }
 }

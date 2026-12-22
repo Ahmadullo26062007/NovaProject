@@ -10,7 +10,7 @@ class AppLocalizationsUz extends AppLocalizations {
   AppLocalizationsUz([String locale = 'uz']) : super(locale);
 
   @override
-  String get appName => 'NOVA';
+  String get appName => 'Kunim';
 
   @override
   String get appTagline => 'Hayotingiz. Bir joyda.';
@@ -879,7 +879,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get noGoalsTitle => 'Hali maqsad yo‘q';
 
   @override
-  String get noGoalsBody => 'Katta maqsad qo‘ying — NOVA uni bosqichlarga bo‘lib, sur\'atingizni kuzatadi.';
+  String get noGoalsBody => 'Katta maqsad qo‘ying — Kunim uni bosqichlarga bo‘lib, sur\'atingizni kuzatadi.';
 
   @override
   String get noGoalsInTab => 'Bu yerda hozircha hech narsa yo‘q';
@@ -1477,7 +1477,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get recurringEmptyTitle => 'Takroriy to‘lov yo‘q';
 
   @override
-  String get recurringEmptyBody => 'Internet, ijara, maosh — bir marta kiriting, NOVA o‘zi yozib qo‘yadi yoki eslatadi.';
+  String get recurringEmptyBody => 'Internet, ijara, maosh — bir marta kiriting, Kunim o‘zi yozib qo‘yadi yoki eslatadi.';
 
   @override
   String get recurringFrequency => 'Takrorlanishi';

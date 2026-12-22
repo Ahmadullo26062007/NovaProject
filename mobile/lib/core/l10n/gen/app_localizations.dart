@@ -96,7 +96,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In uz, this message translates to:
-  /// **'NOVA'**
+  /// **'Kunim'**
   String get appName;
 
   /// No description provided for @appTagline.
@@ -1740,7 +1740,7 @@ abstract class AppLocalizations {
   /// No description provided for @noGoalsBody.
   ///
   /// In uz, this message translates to:
-  /// **'Katta maqsad qo‘ying — NOVA uni bosqichlarga bo‘lib, sur\'atingizni kuzatadi.'**
+  /// **'Katta maqsad qo‘ying — Kunim uni bosqichlarga bo‘lib, sur\'atingizni kuzatadi.'**
   String get noGoalsBody;
 
   /// No description provided for @noGoalsInTab.
@@ -2850,7 +2850,7 @@ abstract class AppLocalizations {
   /// No description provided for @recurringEmptyBody.
   ///
   /// In uz, this message translates to:
-  /// **'Internet, ijara, maosh — bir marta kiriting, NOVA o‘zi yozib qo‘yadi yoki eslatadi.'**
+  /// **'Internet, ijara, maosh — bir marta kiriting, Kunim o‘zi yozib qo‘yadi yoki eslatadi.'**
   String get recurringEmptyBody;
 
   /// No description provided for @recurringFrequency.

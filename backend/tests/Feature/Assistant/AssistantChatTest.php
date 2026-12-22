@@ -90,7 +90,7 @@ final class AssistantChatTest extends TestCase
 
         // The model got the static prompt, the user context and every tool.
         $first = $this->llm->requests[0];
-        $this->assertStringContainsString('NOVA', $first->system);
+        $this->assertStringContainsString('Kunim', $first->system);
         $this->assertStringContainsString('2026-12-21 15:00', $first->context); // Tashkent = UTC+5
         $this->assertContains('create_transaction', array_column($first->tools, 'name'));
 

@@ -1,11 +1,11 @@
 {
-    "name": "NOVA",
-    "short_name": "NOVA",
+    "name": "Kunim",
+    "short_name": "Kunim",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0B0D17",
     "theme_color": "#5B5BF7",
-    "description": "NOVA — Your Life. One Place.",
+    "description": "Kunim — Hayotingiz. Bir joyda.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

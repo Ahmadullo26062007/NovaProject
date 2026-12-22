@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-    'demo_reply' => 'Salom! Men NOVA yordamchisiman. Hozir demo rejimdaman — AI provayder ulanmagan, shuning uchun haqiqiy javob bera olmayman.',
+    'demo_reply' => 'Salom! Men Kunim yordamchisiman. Hozir demo rejimdaman — AI provayder ulanmagan, shuning uchun haqiqiy javob bera olmayman.',
     'unavailable' => 'AI yordamchi hozir javob bera olmadi. Birozdan keyin qayta urinib ko‘ring.',
     'limit_reached' => 'Bugungi AI xabarlar limiti tugadi. Ertaga davom eting yoki tarifni yangilang.',
     'refused' => 'Kechirasiz, bu so‘rovga yordam bera olmayman.',

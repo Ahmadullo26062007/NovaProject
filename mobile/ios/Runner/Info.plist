@@ -3,15 +3,15 @@
 <plist version="1.0">
 <dict>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>NOVA turns what you say to the assistant into text. Speech is recognized by your iPhone, not sent to NOVA.</string>
+	<string>Kunim turns what you say to the assistant into text. Speech is recognized by your iPhone, not sent to Kunim.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>NOVA uses the microphone only while you record a voice note.</string>
+	<string>Kunim uses the microphone only while you record a voice note.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>NOVA</string>
+	<string>Kunim</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

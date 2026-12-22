@@ -4,7 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../theme/nova_colors.dart';
 import '../theme/nova_typography.dart';
 
-/// NOVA mark (four-point star) with an optional wordmark drawn in Manrope, so it adapts to
+/// Kunim mark (four-point star) with an optional wordmark drawn in Manrope, so it adapts to
 /// light/dark themes (the SVG wordmark has a fixed text colour).
 class NovaLogo extends StatelessWidget {
   const NovaLogo({super.key, this.size = 40, this.showWordmark = true});
@@ -16,11 +16,11 @@ class NovaLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mark = SvgPicture.asset(markAsset, width: size, height: size, semanticsLabel: showWordmark ? null : 'NOVA');
+    final mark = SvgPicture.asset(markAsset, width: size, height: size, semanticsLabel: showWordmark ? null : 'Kunim');
     if (!showWordmark) return mark;
 
     return Semantics(
-      label: 'NOVA',
+      label: 'Kunim',
       excludeSemantics: true,
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -28,7 +28,7 @@ class NovaLogo extends StatelessWidget {
           mark,
           SizedBox(width: size * 0.3),
           Text(
-            'NOVA',
+            'KUNIM',
             style: TextStyle(
               fontFamily: NovaTypography.display,
               fontSize: size * 0.72,

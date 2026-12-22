@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-    'demo_reply' => 'Hi! I am the NOVA assistant. Demo mode is on — no AI provider is connected, so I cannot give a real answer.',
+    'demo_reply' => 'Hi! I am the Kunim assistant. Demo mode is on — no AI provider is connected, so I cannot give a real answer.',
     'unavailable' => 'The AI assistant could not answer right now. Please try again shortly.',
     'limit_reached' => 'You have used today\'s AI messages. Continue tomorrow or upgrade your plan.',
     'refused' => 'Sorry, I can\'t help with that request.',

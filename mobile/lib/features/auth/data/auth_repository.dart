@@ -117,7 +117,7 @@ class AuthRepository {
   }
 
   static String get _deviceName {
-    if (kIsWeb) return 'NOVA Web';
+    if (kIsWeb) return 'Kunim Web';
     return switch (defaultTargetPlatform) {
       TargetPlatform.android => 'Android',
       TargetPlatform.iOS => 'iPhone',
