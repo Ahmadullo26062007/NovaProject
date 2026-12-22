@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:uuid/uuid.dart';
 
 import 'api_exception.dart';
+import 'sse.dart';
 
 /// Unwrapped success envelope: `{success: true, data, meta}`.
 class ApiResult {
@@ -33,7 +35,8 @@ class ApiClient {
     void Function()? onUnauthorized,
     HttpClientAdapter? adapter,
     List<Duration> retryDelays = const [Duration(milliseconds: 400), Duration(milliseconds: 1200)],
-  }) : _dio = Dio(
+  }) : _onUnauthorized = onUnauthorized,
+       _dio = Dio(
          BaseOptions(
            baseUrl: baseUrl,
            connectTimeout: const Duration(seconds: 10),
@@ -69,6 +72,7 @@ class ApiClient {
   }
 
   final Dio _dio;
+  final void Function()? _onUnauthorized;
   static const _uuid = Uuid();
 
   Dio get dio => _dio;
@@ -90,6 +94,47 @@ class ApiClient {
 
   Future<ApiResult> delete(String path, {Map<String, Object?>? query, Object? body}) =>
       _send(() => _dio.delete<Object?>(path, queryParameters: query, data: body));
+
+  /// POST to a text/event-stream endpoint. Errors before the stream opens (auth, validation,
+  /// 404, limits sent as JSON) are thrown as [ApiException] like every other call; what the
+  /// server reports inside the stream is up to the caller (an `error` event).
+  Stream<SseEvent> postEvents(String path, {Object? body, Duration? receiveTimeout}) async* {
+    final Response<ResponseBody> response;
+    try {
+      response = await _dio.post<ResponseBody>(
+        path,
+        data: body,
+        options: Options(responseType: ResponseType.stream, headers: {'Accept': 'text/event-stream'}, receiveTimeout: receiveTimeout),
+      );
+    } on DioException catch (e) {
+      // The error body is a byte stream here; decode it so it maps like a JSON error.
+      final raw = e.response?.data;
+      if (raw is ResponseBody) {
+        try {
+          e.response!.data = jsonDecode(await utf8.decodeStream(raw.stream));
+        } on FormatException {
+          e.response!.data = null;
+        }
+        final error = e.response!.data;
+        final code = error is Map && error['error'] is Map ? (error['error'] as Map)['code'] : null;
+        if (e.response!.statusCode == 401 && code == 'UNAUTHENTICATED') _onUnauthorized?.call();
+      }
+      throw mapError(e);
+    }
+    // `await for` (not `yield*`): errors of the inner stream must reach the catch clauses below.
+    try {
+      await for (final event in parseSse(response.data!.stream)) {
+        yield event;
+      }
+    } on DioException {
+      // Headers were 200 already: any failure now is the connection (reset, timeout).
+      throw const ApiException(kind: ApiErrorKind.network);
+    } on FormatException {
+      throw const ApiException(kind: ApiErrorKind.unknown); // not our event format
+    } on Exception {
+      throw const ApiException(kind: ApiErrorKind.network); // the connection dropped mid-stream
+    }
+  }
 
   Future<ApiResult> _send(Future<Response<Object?>> Function() request) async {
     try {

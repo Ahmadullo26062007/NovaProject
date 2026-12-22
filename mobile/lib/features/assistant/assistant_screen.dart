@@ -40,6 +40,10 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
 
   bool _sending = false;
   String? _sendError;
+
+  /// The reply as it streams in; empty = still thinking (or running tools: [_usingTools]).
+  String _streamed = '';
+  bool _usingTools = false;
   AiUsage? _usage;
 
   @override
@@ -106,19 +110,49 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     });
     _input.clear();
 
+    var heard = false; // the server answered at least once: the turn is running there
     try {
       final id = _conversationId ?? (await repo.create()).id;
       _conversationId = id;
-      final result = await repo.send(id, text);
-      if (!mounted) return;
+      SendResult? result;
+      await for (final event in repo.sendStream(id, text)) {
+        if (!mounted) return;
+        heard = true;
+        switch (event) {
+          case TurnText(:final text):
+            setState(() {
+              _streamed += text;
+              _usingTools = false;
+            });
+          case TurnTool():
+            // The preamble ("let me check") gives way to a status until the next round writes.
+            setState(() {
+              _streamed = '';
+              _usingTools = true;
+            });
+          case TurnNewRound():
+            setState(() => _streamed = '');
+          case TurnDone(result: final done):
+            result = done;
+        }
+      }
+      if (!mounted || result == null) return;
+      final done = result;
       setState(() {
-        _messages = [result.reply, local, ..._messages.skip(1)];
-        _usage = result.usage;
+        _messages = [done.reply, local, ..._messages.skip(1)];
+        _usage = done.usage;
       });
       ref.invalidate(conversationsProvider);
     } on ApiException catch (e) {
       if (!mounted) return;
       final l10n = context.l10n;
+      if (heard && e.kind == ApiErrorKind.network) {
+        // Cut off mid-reply: the server may well have finished. Show what it saved instead of
+        // offering to send the same message twice.
+        setState(() => _sendError = l10n.assistantConnectionLost);
+        await _load();
+        return;
+      }
       setState(() {
         // The server keeps nothing of a failed turn: take the bubble back and give the text back.
         _messages = _messages.where((m) => !identical(m, local)).toList();
@@ -134,7 +168,13 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
         }
       });
     } finally {
-      if (mounted) setState(() => _sending = false);
+      if (mounted) {
+        setState(() {
+          _sending = false;
+          _streamed = '';
+          _usingTools = false;
+        });
+      }
     }
   }
 
@@ -205,7 +245,15 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
       padding: const EdgeInsets.fromLTRB(NovaSpace.l, NovaSpace.l, NovaSpace.l, NovaSpace.s),
       itemCount: _messages.length + extra,
       itemBuilder: (context, i) {
-        if (_sending && i == 0) return const ThinkingBubble();
+        if (_sending && i == 0) {
+          return _streamed.isEmpty
+              ? ThinkingBubble(label: _usingTools ? context.l10n.assistantUsingTools : null)
+              : MessageBubble(
+                  key: const ValueKey('streaming'),
+                  message: ChatMessage(id: 'streaming', isUser: false, content: _streamed, createdAt: DateTime.now()),
+                  onActionChanged: _updateAction,
+                );
+        }
         final index = i - (_sending ? 1 : 0);
         if (index >= _messages.length) {
           return const Padding(

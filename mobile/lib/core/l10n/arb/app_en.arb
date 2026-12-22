@@ -476,5 +476,7 @@
   "recurringResume": "Resume",
   "recurringDeleteBody": "Transactions already recorded stay.",
   "habitsOfflineCopy": "Offline: last saved state. Check-ins are sent when you're back online.",
-  "syncEntityHabitLogs": "Habit check-in"
+  "syncEntityHabitLogs": "Habit check-in",
+  "assistantUsingTools": "Checking your data…",
+  "assistantConnectionLost": "Connection lost. The chat was reloaded from the server."
 }

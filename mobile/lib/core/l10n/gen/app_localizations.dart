@@ -2954,6 +2954,18 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Odat belgisi'**
   String get syncEntityHabitLogs;
+
+  /// No description provided for @assistantUsingTools.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ma\'lumotlaringizni tekshiryapman…'**
+  String get assistantUsingTools;
+
+  /// No description provided for @assistantConnectionLost.
+  ///
+  /// In uz, this message translates to:
+  /// **'Aloqa uzildi. Suhbat serverdan qayta yuklandi.'**
+  String get assistantConnectionLost;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -476,5 +476,7 @@
   "recurringResume": "Возобновить",
   "recurringDeleteBody": "Уже записанные операции останутся.",
   "habitsOfflineCopy": "Нет интернета: последнее сохранённое состояние. Отметки отправятся, когда появится связь.",
-  "syncEntityHabitLogs": "Отметка привычки"
+  "syncEntityHabitLogs": "Отметка привычки",
+  "assistantUsingTools": "Проверяю ваши данные…",
+  "assistantConnectionLost": "Связь прервалась. Чат перезагружен с сервера."
 }

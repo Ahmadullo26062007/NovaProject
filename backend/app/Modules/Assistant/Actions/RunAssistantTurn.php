@@ -19,6 +19,7 @@ use App\Modules\Assistant\Tools\ToolRegistry;
 use App\Modules\Identity\Models\User;
 use App\Support\Exceptions\ApiException;
 use App\Support\Exceptions\ErrorCode;
+use Closure;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -40,11 +41,17 @@ final class RunAssistantTurn
         private readonly AiUsage $usage,
     ) {}
 
+    /** @var (Closure(string, array<string, mixed>): void)|null */
+    private ?Closure $emit = null;
+
     /**
+     * @param  (Closure(string, array<string, mixed>): void)|null  $emit  streaming: receives `delta` {text},
+     *                                                                    `round` {round} and `tool` {name} events
      * @return array{message: AiMessage, pending_actions: list<AiPendingAction>}
      */
-    public function __invoke(User $user, AiConversation $conversation, string $content): array
+    public function __invoke(User $user, AiConversation $conversation, string $content, ?Closure $emit = null): array
     {
+        $this->emit = $emit;
         $this->usage->reserve($user);
         $last = AiMessage::query()->where('conversation_id', $conversation->id)->max('created_at');
         $this->clock = $last !== null && Carbon::parse($last)->gte(now()) ? Carbon::parse($last) : now();
@@ -64,6 +71,9 @@ final class RunAssistantTurn
         $final = null;
 
         for ($round = 1; $round <= $rounds; $round++) {
+            if ($round > 1) {
+                $this->emit('round', ['round' => $round]); // the client starts a fresh reply bubble
+            }
             $response = $this->ask($user, $request(), $round === 1 ? $question : null);
             $assistant = $this->storeAssistant($user, $conversation, $response);
             $final = $assistant;
@@ -74,6 +84,7 @@ final class RunAssistantTurn
 
             $lastRound = $round === $rounds;
             foreach ($response->toolCalls as $call) {
+                $this->emit('tool', ['name' => $call->name]);
                 $outcome = $lastRound
                     ? ['content' => (string) json_encode(['ok' => false, 'error' => 'tool_limit']), 'is_error' => true, 'pending' => null]
                     : $this->executor->run($user, $conversation, $assistant, $call, count($pending));
@@ -122,7 +133,11 @@ final class RunAssistantTurn
     private function ask(User $user, LlmRequest $request, ?AiMessage $question): LlmResponse
     {
         try {
-            return $this->llm->complete($request);
+            $emit = $this->emit;
+
+            return $emit === null
+                ? $this->llm->complete($request)
+                : $this->llm->stream($request, fn (string $text) => $emit('delta', ['text' => $text]));
         } catch (LlmUnavailable $e) {
             // No user content and no secrets in the log line.
             Log::warning('assistant.provider_failed', ['provider' => $this->llm->name(), 'reason' => $e->getMessage()]);
@@ -135,6 +150,16 @@ final class RunAssistantTurn
                 $e->rateLimited ? ErrorCode::TooManyRequests : ErrorCode::ServiceUnavailable,
                 __('assistant.unavailable'),
             );
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    private function emit(string $event, array $data): void
+    {
+        if ($this->emit !== null) {
+            ($this->emit)($event, $data);
         }
     }
 

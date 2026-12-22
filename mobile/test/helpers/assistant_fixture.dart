@@ -36,6 +36,24 @@ Map<String, Object?> sendOk(Map<String, Object?> message, {List<Map<String, Obje
       'usage': {'used': used, 'limit': limit},
     });
 
+/// Streamed turn: the reply word by word, then `done` with the same payload as [sendOk].
+Map<String, Object?> streamOk(
+  Map<String, Object?> message, {
+  List<Map<String, Object?>> actions = const [],
+  int used = 1,
+  int? limit = 5,
+  List<(String, Map<String, Object?>)> before = const [],
+  Duration gap = Duration.zero,
+}) => sse([
+  ...before,
+  for (final word in (message['content']! as String).split(RegExp(r'(?<= )'))) ('delta', {'text': word}),
+  ('done', (sendOk(message, actions: actions, used: used, limit: limit)['data']! as Map).cast<String, Object?>()),
+], gap: gap);
+
+Map<String, Object?> streamError(String code, {int status = 503, Map<String, Object?> details = const {}}) => sse([
+  ('error', {'code': code, 'message': code, 'status': status, 'details': details}),
+]);
+
 Map<String, Object?> page(List<Object?> items, {String? next}) => ok(items, {
   'pagination': {'next_cursor': next},
 });

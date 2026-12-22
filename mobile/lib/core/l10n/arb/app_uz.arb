@@ -798,5 +798,7 @@
   "recurringResume": "Davom ettirish",
   "recurringDeleteBody": "Oldin yozilgan tranzaksiyalar o‘chirilmaydi.",
   "habitsOfflineCopy": "Internet yo‘q: oxirgi saqlangan holat. Belgilashlar aloqa tiklanganda yuboriladi.",
-  "syncEntityHabitLogs": "Odat belgisi"
+  "syncEntityHabitLogs": "Odat belgisi",
+  "assistantUsingTools": "Ma'lumotlaringizni tekshiryapman…",
+  "assistantConnectionLost": "Aloqa uzildi. Suhbat serverdan qayta yuklandi."
 }

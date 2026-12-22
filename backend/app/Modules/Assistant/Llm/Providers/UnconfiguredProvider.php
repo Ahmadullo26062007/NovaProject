@@ -8,6 +8,7 @@ use App\Modules\Assistant\Llm\LlmProvider;
 use App\Modules\Assistant\Llm\LlmRequest;
 use App\Modules\Assistant\Llm\LlmResponse;
 use App\Modules\Assistant\Llm\LlmUnavailable;
+use Closure;
 
 /**
  * Stands in when the configured provider has no credentials: every call is a clean 503, never a crash.
@@ -22,6 +23,11 @@ final class UnconfiguredProvider implements LlmProvider
     }
 
     public function complete(LlmRequest $request): LlmResponse
+    {
+        throw new LlmUnavailable($this->reason);
+    }
+
+    public function stream(LlmRequest $request, Closure $onText): LlmResponse
     {
         throw new LlmUnavailable($this->reason);
     }

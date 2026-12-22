@@ -286,7 +286,8 @@ Qoidalar (barcha kanallar uchun bir xil — REST, AI, sync; `TransactionRules`):
 | GET/POST | `/ai/conversations` | 🔒 | ro‘yxat `last_message_at DESC` (cursor); POST `{title?}` |
 | GET/PATCH/DELETE | `/ai/conversations/{id}` | 🔒 | PATCH `{title}`; DELETE — soft delete |
 | GET | `/ai/conversations/{id}/messages` | 🔒 | cursor, **yangisi birinchi**; faqat `user`/`assistant` (tool trafigi ko‘rinmaydi); har xabarda `pending_actions[]` |
-| POST | `/ai/conversations/{id}/messages` | 🔒⭐ | `{content}` (≤ 4000 belgi) → assistant javobi + `pending_actions[]`; `throttle:ai` (20/daq) (SSE streaming — keyinroq) |
+| POST | `/ai/conversations/{id}/messages` | 🔒⭐ | `{content}` (≤ 4000 belgi) → assistant javobi + `pending_actions[]`; `throttle:ai` (20/daq) |
+| POST | `/ai/conversations/{id}/messages/stream` | 🔒 | Xuddi shu turn, `text/event-stream` ko‘rinishida (pastga qarang) |
 | GET | `/ai/pending-actions` | 🔒 | `?filter[status]=pending`, `?conversation_id=` |
 | GET | `/ai/pending-actions/{id}` | 🔒 | |
 | POST | `/ai/pending-actions/{id}/confirm` | 🔒 | `{payload_overrides?}` → qayta validatsiya → bajariladi, `status=executed`, `result:{type,id}` |
@@ -306,6 +307,21 @@ Qoidalar (barcha kanallar uchun bir xil — REST, AI, sync; `TransactionRules`):
   "usage": {"used": 3, "limit": 5}
 }
 ```
+
+**POST `/ai/conversations/{id}/messages/stream`** — server-sent events (`200`, `text/event-stream`):
+
+| event | data | Ma'nosi |
+|---|---|---|
+| `delta` | `{text}` | Javob matnining navbatdagi bo‘lagi (model yozgan sari) |
+| `tool` | `{name}` | Model tool ishlatyapti (ma'lumot o‘qish yoki tasdiq kartasini tayyorlash). Shu paytgacha kelgan matn — kirish so‘zi |
+| `round` | `{round}` | Tool'lardan keyin yangi round: klient javobni boshidan yig‘adi |
+| `done` | `/messages` javobi bilan bir xil (`message`, `pending_actions`, `usage`) | Saqlangan turn. Oqim yopiladi |
+| `error` | `{code, message, status, details}` | Turn ichidagi xato (`SERVICE_UNAVAILABLE`, `PLAN_LIMIT_REACHED`, …), JSON xatolari bilan bir xil kodlar. Oqim yopiladi |
+
+- So‘rov xatolari (401, 404 begona suhbat, 422 validatsiya, 429 throttle) oqim ochilmasdan oddiy JSON bo‘lib qaytadi.
+- `Idempotency-Key` bu yerda javobni qayta bermaydi (faqat JSON javoblar saqlanadi). Kalit faqat parallel dublikatni bloklaydi.
+- Oqim `done`/`error` siz uzilsa, turn serverda baribir tugagan bo‘lishi mumkin. Klient xabarni qayta yubormaydi, `GET …/messages` ni qayta yuklaydi.
+- nginx: bu yo‘lda `fastcgi_buffering off`, `fastcgi_read_timeout 180s` (`infra/deploy/nginx/nova.conf`). Javobda `X-Accel-Buffering: no` ham bor.
 
 **Pending action `payload`** — tool argumentlarining normallashgan shakli (`payload_overrides` ham faqat shu kalitlarni qabul qiladi):
 

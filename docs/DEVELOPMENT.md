@@ -274,6 +274,19 @@ mobile/lib/
   - Forma: kirim/chiqim, summa, hamyon, kategoriya, takrorlanish, boshlanish va tugash sanasi, avtomatik yozish, izoh.
   - Oylik qoidada `day_of_month` boshlanish sanasidan olinadi, haftalikda `weekdays` ham. `next_run_on` ni server hisoblaydi.
 
+### 4.1.12. Bosqich 24 — AI javoblari oqim bilan (SSE)
+
+- Backend:
+  - `LlmProvider::stream(request, onText)`. Anthropic provider: `beta->messages->createStream` + `MessageAccumulator::forBetaMessages()`. So‘rov parametrlari `complete()` bilan bir xil (`params()`), javob ham bir xil `LlmResponse` (thinking bloklari replay uchun saqlanadi).
+  - `RunAssistantTurn` ixtiyoriy `emit` callback qabul qiladi: `delta`, `tool`, `round` hodisalari yuboriladi. Tool loop, `ai_pending_actions` va limitlar o‘zgarmagan.
+  - `ConversationController::stream` — `StreamedResponse`, oxirida `done` yoki `error`.
+- Flutter:
+  - `core/network/sse.dart` — baytlar har qanday joyda bo‘linsa ham ishlaydigan parser.
+  - `ApiClient.postEvents`. Ichki oqim xatolari ushlanishi uchun `yield*` emas, `await for` ishlatiladi.
+  - `AssistantRepository.sendStream` oqimni oxirigacha o‘qiydi (erta cancel qilmaydi).
+  - Chat ekrani matnni yozilayotgan paytda ko‘rsatadi, tool vaqtida "Ma'lumotlaringizni tekshiryapman…" yozuvi chiqadi.
+  - Javob o‘rtasida aloqa uzilsa, xabar qayta yuborilmaydi: suhbat serverdan qayta yuklanadi.
+
 ### 4.2. Paketlar
 
 | Paket | Maqsad |

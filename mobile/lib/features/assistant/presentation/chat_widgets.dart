@@ -77,7 +77,10 @@ TextSpan richText(String content, TextStyle style) {
 }
 
 class ThinkingBubble extends StatefulWidget {
-  const ThinkingBubble({super.key});
+  const ThinkingBubble({super.key, this.label});
+
+  /// Defaults to "thinking".
+  final String? label;
 
   @override
   State<ThinkingBubble> createState() => _ThinkingBubbleState();
@@ -108,7 +111,7 @@ class _ThinkingBubbleState extends State<ThinkingBubble> with SingleTickerProvid
     final c = context.nova;
     return Semantics(
       liveRegion: true,
-      label: context.l10n.assistantThinking,
+      label: widget.label ?? context.l10n.assistantThinking,
       child: Align(
         alignment: Alignment.centerLeft,
         child: Container(
@@ -130,7 +133,10 @@ class _ThinkingBubbleState extends State<ThinkingBubble> with SingleTickerProvid
                 ),
               ),
               const SizedBox(width: NovaSpace.s),
-              Text(context.l10n.assistantThinking, style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: c.textSecondary)),
+              Text(
+                widget.label ?? context.l10n.assistantThinking,
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: c.textSecondary),
+              ),
             ],
           ),
         ),

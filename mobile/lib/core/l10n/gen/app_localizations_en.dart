@@ -1530,4 +1530,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncEntityHabitLogs => 'Habit check-in';
+
+  @override
+  String get assistantUsingTools => 'Checking your data…';
+
+  @override
+  String get assistantConnectionLost => 'Connection lost. The chat was reloaded from the server.';
 }

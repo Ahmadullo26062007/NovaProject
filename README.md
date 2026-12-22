@@ -56,6 +56,7 @@ make help            # barcha buyruqlar
 | 21. Beta release | ✅ kod tayyor — tashqi hisoblar kutilmoqda ([RELEASE.md](docs/RELEASE.md)) |
 | 22. Hisob, tarif, sessiyalar, takroriy to‘lovlar (Flutter) | ✅ (to‘lov provayderi kutilmoqda) |
 | 23. Odatlarni oflayn belgilash | ✅ |
+| 24. AI javoblari oqim bilan (SSE) | ✅ |
 
 ### Mobil ilovani ishga tushirish
 

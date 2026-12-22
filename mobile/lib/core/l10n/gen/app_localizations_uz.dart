@@ -1531,4 +1531,10 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get syncEntityHabitLogs => 'Odat belgisi';
+
+  @override
+  String get assistantUsingTools => 'Ma\'lumotlaringizni tekshiryapman…';
+
+  @override
+  String get assistantConnectionLost => 'Aloqa uzildi. Suhbat serverdan qayta yuklandi.';
 }

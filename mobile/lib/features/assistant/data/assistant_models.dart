@@ -134,3 +134,34 @@ class Paged<T> {
   final List<T> items;
   final String? nextCursor;
 }
+
+/// What a streamed assistant turn reports (POST …/messages/stream).
+sealed class TurnEvent {
+  const TurnEvent();
+}
+
+/// A piece of the reply being written.
+class TurnText extends TurnEvent {
+  const TurnText(this.text);
+
+  final String text;
+}
+
+/// The model is using a tool (reading data, preparing an action to confirm).
+class TurnTool extends TurnEvent {
+  const TurnTool(this.name);
+
+  final String name;
+}
+
+/// A new model round after tools: the reply so far was a preamble and starts over.
+class TurnNewRound extends TurnEvent {
+  const TurnNewRound();
+}
+
+/// The saved reply with its confirmation cards, and today's usage.
+class TurnDone extends TurnEvent {
+  const TurnDone(this.result);
+
+  final SendResult result;
+}

@@ -180,6 +180,74 @@ final class AnthropicProviderTest extends TestCase
         }
     }
 
+    /**
+     * @param  list<array<string, mixed>>  $events
+     */
+    private static function sse(array $events): Response
+    {
+        $body = '';
+        foreach ($events as $event) {
+            $body .= 'event: '.$event['type']."\n".'data: '.json_encode($event)."\n\n";
+        }
+
+        return new Response(200, ['Content-Type' => 'text/event-stream'], $body);
+    }
+
+    public function test_stream_hands_out_text_and_returns_the_whole_message(): void
+    {
+        $provider = $this->provider([self::sse([
+            ['type' => 'message_start', 'message' => [
+                'id' => 'msg_1', 'type' => 'message', 'role' => 'assistant', 'model' => 'claude-opus-5-5', 'content' => [],
+                'stop_reason' => null, 'stop_sequence' => null,
+                'usage' => ['input_tokens' => 100, 'output_tokens' => 1, 'cache_read_input_tokens' => 20, 'cache_creation_input_tokens' => 0],
+            ]],
+            ['type' => 'content_block_start', 'index' => 0, 'content_block' => ['type' => 'thinking', 'thinking' => '', 'signature' => '']],
+            ['type' => 'content_block_delta', 'index' => 0, 'delta' => ['type' => 'signature_delta', 'signature' => 'sig']],
+            ['type' => 'content_block_stop', 'index' => 0],
+            ['type' => 'content_block_start', 'index' => 1, 'content_block' => ['type' => 'text', 'text' => '']],
+            ['type' => 'content_block_delta', 'index' => 1, 'delta' => ['type' => 'text_delta', 'text' => 'Hisob']],
+            ['type' => 'content_block_delta', 'index' => 1, 'delta' => ['type' => 'text_delta', 'text' => 'layman.']],
+            ['type' => 'content_block_stop', 'index' => 1],
+            ['type' => 'content_block_start', 'index' => 2, 'content_block' => ['type' => 'tool_use', 'id' => 'toolu_9', 'name' => 'get_balances', 'input' => (object) []]],
+            ['type' => 'content_block_delta', 'index' => 2, 'delta' => ['type' => 'input_json_delta', 'partial_json' => '{"curr']],
+            ['type' => 'content_block_delta', 'index' => 2, 'delta' => ['type' => 'input_json_delta', 'partial_json' => 'ency":"UZS"}']],
+            ['type' => 'content_block_stop', 'index' => 2],
+            ['type' => 'message_delta', 'delta' => ['stop_reason' => 'tool_use', 'stop_sequence' => null], 'usage' => ['output_tokens' => 42]],
+            ['type' => 'message_stop'],
+        ])]);
+
+        $pieces = [];
+        $response = $provider->stream(self::request(), function (string $text) use (&$pieces) {
+            $pieces[] = $text;
+        });
+
+        $this->assertSame(['Hisob', 'layman.'], $pieces);
+        $this->assertSame('Hisoblayman.', $response->text);
+        $this->assertSame(LlmResponse::STOP_TOOL_USE, $response->stopReason);
+        $this->assertTrue($response->wantsTools());
+        $this->assertSame('get_balances', $response->toolCalls[0]->name);
+        $this->assertSame(['currency' => 'UZS'], $response->toolCalls[0]->input);
+        $this->assertSame(120, $response->inputTokens);
+        $this->assertSame(42, $response->outputTokens);
+        // Thinking (with its signature) is kept for replay, exactly as complete() keeps it.
+        $this->assertSame('thinking', $response->providerContent[0]['type'] ?? null);
+        $this->assertSame('sig', $response->providerContent[0]['signature'] ?? null);
+
+        // Same request body as complete(), plus stream: true.
+        $body = $this->body();
+        $this->assertTrue($body['stream']);
+        $this->assertSame('claude-opus-5-5', $body['model']);
+        $this->assertSame('default', $body['fallbacks']);
+        $this->assertSame(['effort' => 'medium'], $body['output_config']);
+    }
+
+    public function test_stream_errors_are_mapped(): void
+    {
+        $this->expectException(LlmUnavailable::class);
+        $this->provider([self::json(['type' => 'error', 'error' => ['type' => 'overloaded_error', 'message' => 'x']], 529)])
+            ->stream(self::request(), fn () => null);
+    }
+
     public function test_missing_key_is_reported(): void
     {
         $this->expectException(LlmUnavailable::class);

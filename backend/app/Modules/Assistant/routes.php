@@ -14,6 +14,9 @@ Route::middleware(['auth:sanctum', 'idempotent'])->prefix('ai')->name('ai.')->gr
     Route::get('conversations/{conversation}/messages', [ConversationController::class, 'messages'])->name('conversations.messages');
     Route::post('conversations/{conversation}/messages', [ConversationController::class, 'send'])
         ->middleware('throttle:ai')->name('conversations.send');
+    // Not replayable by Idempotency-Key (only JSON answers are stored); the key still blocks a parallel duplicate.
+    Route::post('conversations/{conversation}/messages/stream', [ConversationController::class, 'stream'])
+        ->middleware('throttle:ai')->name('conversations.stream');
 
     Route::get('pending-actions', [PendingActionController::class, 'index'])->name('pending-actions.index');
     Route::get('pending-actions/{action}', [PendingActionController::class, 'show'])->name('pending-actions.show');

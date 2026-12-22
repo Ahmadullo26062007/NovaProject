@@ -53,6 +53,19 @@ final class FakeProvider implements LlmProvider
         return $next ?? self::text(__('assistant.demo_reply'));
     }
 
+    /**
+     * Replays the scripted reply word by word, like a real stream.
+     */
+    public function stream(LlmRequest $request, Closure $onText): LlmResponse
+    {
+        $response = $this->complete($request);
+        foreach (preg_split('/(?<=\s)/u', (string) $response->text, -1, PREG_SPLIT_NO_EMPTY) ?: [] as $piece) {
+            $onText($piece);
+        }
+
+        return $response;
+    }
+
     public static function text(string $text): LlmResponse
     {
         return new LlmResponse($text, [], LlmResponse::STOP_END, 'fake', 10, 5);

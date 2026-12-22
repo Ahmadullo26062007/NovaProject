@@ -13,7 +13,7 @@ import '../helpers/assistant_fixture.dart';
 import '../helpers/fake_backend.dart';
 import '../helpers/test_app.dart';
 
-const send = 'POST /ai/conversations/conv-1/messages';
+const send = 'POST /ai/conversations/conv-1/messages/stream';
 const history = 'GET /ai/conversations/conv-1/messages';
 
 Future<FakeBackend> pumpAssistant(
@@ -126,7 +126,7 @@ void main() {
 
   testWidgets('new chat: a suggestion creates the conversation, sends it and shows the reply with its card', (tester) async {
     final backend = await pumpAssistant(tester, {
-      send: (_) => (201, sendOk(messageJson('m-2', 'Naqd hamyonda 1 250 000 so‘m bor.'), used: 1)),
+      send: (_) => (200, streamOk(messageJson('m-2', 'Naqd hamyonda 1 250 000 so‘m bor.'), used: 1)),
     });
 
     expect(find.text('Nimadan boshlaymiz?'), findsOneWidget);
@@ -226,7 +226,8 @@ void main() {
   testWidgets('daily limit: banner, the text is given back and the composer locks', (tester) async {
     await pumpAssistant(tester, {
       'GET /ai/usage': (_) => (200, usageOk(used: 4)),
-      send: (_) => (403, apiError('PLAN_LIMIT_REACHED', details: {'limit': 'ai_messages_per_day', 'allowed': 5})),
+      // Limits are found once the turn starts, so they arrive as an `error` event.
+      send: (_) => (200, streamError('PLAN_LIMIT_REACHED', status: 403, details: {'limit': 'ai_messages_per_day', 'allowed': 5})),
     });
 
     await typeAndSend(tester, 'Salom');
@@ -241,7 +242,8 @@ void main() {
   testWidgets('provider down: bubble taken back, text kept for another try', (tester) async {
     var calls = 0;
     final backend = await pumpAssistant(tester, {
-      send: (_) => ++calls == 1 ? (503, apiError('SERVICE_UNAVAILABLE')) : (201, sendOk(messageJson('m-2', 'Endi ishlayapman.'))),
+      // A plain JSON error before the stream opens is handled the same way.
+      send: (_) => ++calls == 1 ? (503, apiError('SERVICE_UNAVAILABLE')) : (200, streamOk(messageJson('m-2', 'Endi ishlayapman.'))),
     });
 
     await typeAndSend(tester, 'Salom');
@@ -254,6 +256,71 @@ void main() {
     expect(backend.called(send), hasLength(2));
     expect(find.text('Endi ishlayapman.'), findsOneWidget);
     expect(find.textContaining('AI hozir javob bera olmadi'), findsNothing);
+  });
+
+  testWidgets('the reply appears while it is written; tools show a status; the saved turn replaces it', (tester) async {
+    await pumpAssistant(tester, {
+      send: (_) => (
+        200,
+        streamOk(
+          messageJson('m-2', 'Bu oy 1 181 000 so‘m sarfladingiz.'),
+          used: 1,
+          before: [
+            ('delta', {'text': 'Tekshiraman.'}),
+            ('tool', {'name': 'get_spending_summary'}),
+            ('round', {'round': 2}),
+          ],
+          gap: const Duration(milliseconds: 100),
+        ),
+      ),
+    });
+
+    await tester.enterText(find.byType(TextField), 'Xarajatlarim qancha?');
+    await tester.pump();
+    await tester.tap(find.bySemanticsLabel('Yuborish'));
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(find.text('Tekshiraman.'), findsOneWidget, reason: 'first words are on screen at once');
+
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Ma\'lumotlaringizni tekshiryapman…'), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 100)); // new round: the preamble goes away
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text('Tekshiraman.'), findsNothing);
+    expect(find.textContaining('Bu oy'), findsOneWidget, reason: 'the answer is being written');
+
+    // A streaming bubble does not animate, so pumpAndSettle alone would not wait for the rest.
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.text('Bu oy 1 181 000 so‘m sarfladingiz.'), findsOneWidget);
+    expect(find.byType(ThinkingBubble), findsNothing);
+    expect(find.text('Bugun 1/5'), findsOneWidget);
+  });
+
+  testWidgets('connection lost mid-reply: nothing is resent, the chat is reloaded from the server', (tester) async {
+    var loads = 0;
+    final backend = await pumpAssistant(tester, {
+      send: (_) => (
+        200,
+        sse([
+          ('delta', {'text': 'Yarim '}),
+        ], cut: true),
+      ),
+      // The server finished the turn although the client lost the connection.
+      history: (_) {
+        loads++;
+        return (200, page([messageJson('m-2', 'Yarim javob tugadi.'), messageJson('m-1', 'Salom', role: 'user')]));
+      },
+    });
+
+    await typeAndSend(tester, 'Salom');
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pumpAndSettle();
+    expect(backend.called(send), hasLength(1));
+    expect(loads, 1);
+    expect(find.textContaining('Aloqa uzildi'), findsOneWidget);
+    expect(find.text('Yarim javob tugadi.'), findsOneWidget);
+    expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, isEmpty, reason: 'not offered for sending twice');
   });
 
   testWidgets('history: open a past chat, delete one', (tester) async {

@@ -1557,4 +1557,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get syncEntityHabitLogs => 'Отметка привычки';
+
+  @override
+  String get assistantUsingTools => 'Проверяю ваши данные…';
+
+  @override
+  String get assistantConnectionLost => 'Связь прервалась. Чат перезагружен с сервера.';
 }
