@@ -7,6 +7,9 @@ namespace App\Modules\Dashboard\Actions;
 use App\Modules\Goals\Http\Resources\GoalResource;
 use App\Modules\Goals\Models\Goal;
 use App\Modules\Goals\Support\GoalProgress;
+use App\Modules\Habits\Models\Habit;
+use App\Modules\Habits\Support\HabitAccess;
+use App\Modules\Habits\Support\HabitStats;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Models\UserSettings;
 use App\Modules\Money\Models\Budget;
@@ -39,6 +42,8 @@ final class BuildDashboard
         private readonly MoneyAnalytics $analytics,
         private readonly PlannerViews $planner,
         private readonly BudgetCalculator $budgets,
+        private readonly HabitStats $habitStats,
+        private readonly HabitAccess $habitAccess,
     ) {}
 
     /**
@@ -64,7 +69,7 @@ final class BuildDashboard
             'today_tasks' => $on->has('today_tasks') ? $this->todayTasks($user, $today, $overdue?->count() ?? 0) : null,
             'upcoming_payments' => $on->has('upcoming_payments') ? $this->upcomingPayments($user, $now) : null,
             'goals' => $on->has('goals') ? $this->goals($user) : null,
-            'habits' => null, // stage 18
+            'habits' => $on->has('habits') ? $this->habits($user) : null,
             'insights' => $on->has('insights') ? $this->insights($user, $overdue?->count() ?? 0) : null,
         ];
     }
@@ -238,5 +243,36 @@ final class BuildDashboard
         usort($insights, static fn (array $a, array $b) => ($a['severity'] === 'critical' ? 0 : 1) <=> ($b['severity'] === 'critical' ? 0 : 1));
 
         return $insights;
+    }
+
+    /**
+     * Today's habits (Plus/Pro). Null when the plan has no habits.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function habits(User $user): ?array
+    {
+        if (! $this->habitAccess->allowed($user)) {
+            return null;
+        }
+        $habits = Habit::query()->ownedBy($user)->where('is_archived', false)->orderBy('created_at')->orderBy('id')->limit(50)->get();
+        $stats = $this->habitStats->for($user, $habits);
+        $scheduled = $habits->filter(fn (Habit $h) => $stats[$h->id]['today']['scheduled'] || $stats[$h->id]['today']['done']);
+
+        return [
+            'total' => $habits->count(),
+            'scheduled_today' => $scheduled->count(),
+            'done_today' => $scheduled->filter(fn (Habit $h) => $stats[$h->id]['today']['done'])->count(),
+            'best_streak' => $habits->map(fn (Habit $h) => $stats[$h->id]['current_streak'])->max() ?? 0,
+            'items' => $scheduled->take(6)->map(fn (Habit $h) => [
+                'id' => $h->id,
+                'name' => $h->name,
+                'icon' => $h->icon,
+                'color' => $h->color,
+                'target_per_day' => $h->target_per_day,
+                'today' => $stats[$h->id]['today'],
+                'current_streak' => $stats[$h->id]['current_streak'],
+            ])->values()->all(),
+        ];
     }
 }

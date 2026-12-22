@@ -240,6 +240,14 @@ mobile/lib/
 - Sozlamalarda push yoqish/o‘chirish va sokin soatlar (`PATCH /settings`).
 - **Push token**: `PushTokenSource` interfeysi, hozircha `NoPushTokenSource` (token yo‘q). Kirgandan keyin va token yangilanganda `pushRegistrationProvider` tokenni `POST /devices` ga yuboradi. Firebase loyihasi (`google-services.json`, `GoogleService-Info.plist`, `firebase_options.dart`) qo‘shilganda `firebase_messaging` shu interfeys orqali ulanadi. Unga qadar xabarlar ilova ichidagi tarixda ko‘rinadi.
 
+### 4.1.9. Bosqich 18 — Flutter odatlar
+
+- `features/habits`:
+  - `HabitsScreen` (`/habits`): bugungi belgilash optimistik bajariladi, xatoda qaytariladi. Maqsad 1 bo‘lsa tugma almashtirish (toggle), aks holda har bosishda +1 qo‘shadi; maqsadga yetgach 0 ga qaytadi.
+  - `HabitDetailScreen` (`/habits/:id`): joriy va eng uzun streak, 30 kunlik foiz, 5 haftalik tarix; tahrirlash, arxivlash, o‘chirish.
+  - `HabitForm`: nom, har kuni yoki hafta kunlari, kunlik maqsad, eslatma vaqti, belgi va rang.
+- Free tarifda banner chiqadi, "Yangi odat" tugmasi va belgilash o‘chadi. Home'dagi "Odatlar" kartasi va Quick add'dagi "Odatlar" bandi; `habit_reminder` bildirishnomasi `/habits` ni ochadi.
+
 ### 4.2. Paketlar
 
 | Paket | Maqsad |
@@ -363,7 +371,7 @@ User → POST /ai/pending-actions/{id}/confirm → Action (REST bilan bir xil) �
 | Prompt | `Prompts/system.md`, `Support/AssistantContext.php` | Statik prompt (hamma uchun bir xil → keshlanadi) + kichik kontekst (sana, TZ, valyuta, til) |
 
 **Tool'lar.** Read: `get_balances`, `get_spending_summary`, `list_transactions`, `list_categories`, `list_tasks`,
-`list_goals`. Write (faqat pending): `create_transaction` (income/expense — transfer yo‘q), `create_task`
+`list_goals`, `list_habits`. Write (faqat pending): `create_transaction` (income/expense — transfer yo‘q), `create_task`
 (+ ixtiyoriy `remind_at`), `complete_task`, `contribute_to_goal`.
 
 **Anthropic sozlamalari** (`config/nova.php` → `ai.anthropic`, `.env`):
@@ -396,6 +404,14 @@ ikki marta tasdiqlash (409), limitlar, provider xatosi; izolyatsiya (har endpoin
   - `nova:notifications:upcoming` — har soat, :05 da; foydalanuvchining mahalliy soati 09:00 dan o‘tgach. Qarzlar: bugun va ertaga. Recurring: ertaga, qo‘lda kiritiladiganlari bugun ham.
 - **Byudjet** — `TransactionsChanged` → `CheckBudgetAlertsJob` (navbatda, foydalanuvchi bo‘yicha `ShouldBeUnique`). Foiz `BigInteger` bilan, butun son qilib hisoblanadi (float ishlatilmaydi). Faqat erishilgan eng yuqori chegara e’lon qilinadi.
 
+
+
+### 7.3. Habits (bosqich 18)
+
+- `Habits/Support/StreakCalculator` — sof qoidalar (unit-testlar: `tests/Unit/Habits`). `HabitStats` — bir so‘rovda barcha odatlar belgilarini yuklab, "bugun"ga nisbatan jonli statistika.
+- `Actions/SaveHabit`, `DeleteHabit`, `LogHabit` (odat qatori `FOR UPDATE` bilan qulflanadi; `(habit_id, logged_on)` unique — o‘chirilgan belgi qayta belgilanganda tiklanadi), `SendHabitReminders`.
+- `Support/HabitAccess` — tarif (`plans.features.habits`). REST, AI (`list_habits`, faqat o‘qish) va dashboard bir xil manbadan foydalanadi.
+- Offline: `habits`, `habit_logs` change feed'da bor (o‘qish). Offline belgilash keyingi iteratsiyada (`PUT` mutlaq son bo‘lgani uchun outbox'ga oson qo‘shiladi).
 
 ---
 

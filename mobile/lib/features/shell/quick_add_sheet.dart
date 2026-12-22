@@ -17,6 +17,7 @@ Future<void> showQuickAddSheet(BuildContext context) {
     (Icons.swap_vert_rounded, l10n.quickAddTransaction, () => showTransactionForm(context)),
     (Icons.check_circle_outline_rounded, l10n.quickAddTask, () => showTaskForm(context)),
     (Icons.flag_outlined, l10n.quickAddGoal, () => showGoalForm(context)),
+    (Icons.local_fire_department_outlined, l10n.habitsTitle, () => context.push(Routes.habits)),
     (Icons.auto_awesome_rounded, l10n.aiAssistant, () => context.push(Routes.assistant)),
   ];
 

@@ -9,6 +9,8 @@ import '../../core/theme/nova_tokens.dart';
 import '../../core/widgets/nova_card.dart';
 import '../../core/widgets/nova_states.dart';
 import '../sync/sync_indicator.dart';
+import '../habits/data/habits_repository.dart';
+import '../habits/presentation/habit_widgets.dart';
 import '../notifications/presentation/notification_bell.dart';
 import '../settings/settings_sheet.dart';
 import 'dashboard_controller.dart';
@@ -105,6 +107,22 @@ class HomeScreen extends ConsumerWidget {
                 ),
         'upcoming_payments' => d.payments == null ? null : PaymentsCard(d.payments!, today: d.date),
         'goals' => d.goals == null ? null : GoalsCard(d.goals!),
+        'habits' =>
+          d.habits == null
+              ? null
+              : HabitsCard(
+                  d.habits!,
+                  onCheck: (h) async {
+                    final day = h.today?.date;
+                    if (day == null) return;
+                    try {
+                      await ref.read(habitsRepositoryProvider).setCount(h.id, day, nextHabitCount(h));
+                      ref.invalidate(dashboardProvider);
+                    } catch (e) {
+                      if (context.mounted) _snack(context, NovaErrorState.messageFor(context, e));
+                    }
+                  },
+                ),
         // Insights take no space when there is nothing to say.
         'insights' => (d.insights?.isEmpty ?? true) ? null : InsightsCard(d.insights!),
         _ => null,

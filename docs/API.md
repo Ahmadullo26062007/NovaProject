@@ -171,7 +171,7 @@ Token: `<id>|nova_<40 belgi>`, 90 kun amal qiladi.
   "today_tasks": {"total": 3, "completed": 1, "overdue_count": 1, "items": [TaskResource, …]},
   "upcoming_payments": [{"date": "2026-12-23", "kind": "recurring|debt", "id": "…", "type": "expense", "title": "Internet", "amount": "250000.00", "currency": "UZS"}],
   "goals": [GoalResource, …],
-  "habits": null,
+  "habits": {"total": 3, "scheduled_today": 2, "done_today": 1, "best_streak": 12, "items": [{"id", "name", "icon", "color", "target_per_day", "today": {…}, "current_streak"}]},
   "insights": [{"type": "budget_exceeded|budget_warning|overdue_tasks", "severity": "critical|warning", "text": "…", "data": {…}}]
 }
 ```
@@ -183,6 +183,7 @@ Qoidalar:
 - `today_tasks.items`: eng ko‘pi 8 ta, avval bajarilmaganlar (Planner tartibida), bekor qilinganlar kirmaydi.
 - `upcoming_payments`: bugundan 7 kun ichida, eng ko‘pi 6 ta: takrorlanuvchi to‘lovlar va muddati yaqin ochiq qarzlar.
 - `goals`: eng ko‘pi 3 ta faol maqsad, muddati eng yaqini birinchi.
+- `habits`: bugun rejadagi yoki bajarilgan odatlar (eng ko‘pi 6 ta). Tarifda odatlar bo‘lmasa (Free) — `null`.
 - `insights`: qoidaga asoslangan maslahatlar, matn `Accept-Language` bo‘yicha. Byudjet ogohlantirishi `alert_thresholds` ning eng kichigidan, oshib ketish ≥100 %. `critical` maslahatlar birinchi keladi.
 - Widget tartibi va ko‘rinishi `PATCH /settings` → `dashboard_widgets`.
 
@@ -352,7 +353,7 @@ Limit: `throttle:sync` — 30 so‘rov/daqiqa (foydalanuvchi bo‘yicha). Ichki 
 
 **`GET /sync/changes`**
 - `since` — shaffof kursor `"{xid}.{revision}"`, birinchi marta `0` yoki yuborilmaydi. Noto‘g‘ri format → `422`.
-- Yozuvlar REST resurslari bilan bir xil shaklda: `wallets, categories, transactions, budgets, debts, debt_payments, recurring_transactions, tasks, reminders, goals, goal_milestones`. Soft-delete qilinganlar `deleted` da, faqat ID bilan.
+- Yozuvlar REST resurslari bilan bir xil shaklda: `wallets, categories, transactions, budgets, debts, debt_payments, recurring_transactions, tasks, reminders, goals, goal_milestones, habits, habit_logs`. Feed'dagi `habits` jonli statistikasiz keladi (`today`, `days` yo‘q; streak — oxirgi saqlangan qiymat). Soft-delete qilinganlar `deleted` da, faqat ID bilan.
 - `has_more=true` bo‘lsa, `next_since` bilan yana so‘raladi. Yangi narsa bo‘lmasa, o‘sha kursor qaytadi.
 - Kursor hech qachon hali commit bo‘lmagan tranzaksiyadan o‘tib ketmaydi (ADR-004).
 
@@ -382,6 +383,31 @@ Natija: `{id, record_id, status, record?, reason?, fields?, server_record?, disc
 Har bir mutatsiya REST bilan bir xil route, FormRequest va Action orqali o‘tadi: validatsiya, egalik, audit va balans bir xil.
 
 Konflikt qoidalari: `DEVELOPMENT.md` §8.
+
+### 2.12. Habits ✅ (bosqich 18)
+
+Plus/Pro funksiyasi. Free tarifda yaratish, tahrirlash va belgilash → **426 `UPGRADE_REQUIRED`** `details:{feature:"habits"}`. Ko‘rish va o‘chirish har doim mumkin: tarif tushirilsa ham ma'lumot foydalanuvchida qoladi.
+
+| Metod | Yo‘l | | Izoh |
+|---|---|---|---|
+| GET | `/habits?filter[archived]=0\|1` | 🔒 | ro‘yxat (eng ko‘pi 200) + `meta.plan_allows` |
+| POST | `/habits` | 🔒 | `{id?, name, description?, icon?, color?, frequency: daily\|weekly, weekdays?: [1..7], target_per_day: 1..100, reminder_time?: "HH:MM"}`. `weekly` uchun `weekdays` majburiy (ISO, 1 = dushanba) |
+| GET | `/habits/{id}` | 🔒 | + so‘nggi 35 kun (`days`) |
+| PATCH | `/habits/{id}` | 🔒 | qisman yangilash, `is_archived`, `base_revision` → 409 |
+| DELETE | `/habits/{id}` | 🔒 | odat va belgilari soft-delete qilinadi |
+| PUT | `/habits/{id}/logs/{Y-m-d}` | 🔒 | `{count: 0..1000, note?}` — o‘sha kunning **mutlaq** soni (takrorlansa natija o‘zgarmaydi). `0` — belgini olib tashlaydi. Sana foydalanuvchi vaqt zonasidagi bugun yoki o‘tgan 365 kun ichida; kelajak → 422 |
+| GET | `/habits/{id}/logs?from&to` | 🔒 | standart: so‘nggi 90 kun |
+
+`HabitResource`: `{id, name, description, icon, color, frequency, weekdays, target_per_day, reminder_time, is_archived, current_streak, longest_streak, today:{date, count, done, scheduled}, completion_rate_30d, days:[{date, count, done, scheduled}] (7 yoki 35), revision, …}`
+
+Streak qoidalari (`Habits/Support/StreakCalculator`) — foydalanuvchi vaqt zonasidagi kunlar bo‘yicha:
+- Kun **bajarilgan** hisoblanadi, agar `count ≥ target_per_day`.
+- Streakni faqat **rejadagi** kun uzadi. `weekly` odatda boshqa kunlar o‘tkazib yuboriladi. Rejadan tashqari bajarilgan kun ham hisobga kiradi.
+- Bugun hali tugamagan, shuning uchun bajarilmagan bugun streakni uzmaydi.
+- `completion_rate_30d` — butun foiz (pastga yaxlitlanadi), bugun faqat bajarilgan bo‘lsa hisoblanadi. Hali reja bo‘lmasa `null`.
+- Streak o‘qishda hisoblanadi: kun o‘tishi bilan o‘z-o‘zidan kamayadi. `habits.current_streak`/`longest_streak` ustunlari har belgilashda yangilanadi (AI va tez o‘qish uchun).
+
+Eslatma: `reminder_time` → `nova:habits:remind` (har daqiqa). Bugun rejada bo‘lsa va hali bajarilmagan bo‘lsa yuboriladi; kuniga bitta (`dedup_key habit:{id}:{sana}`). Tarif tushirilsa, eslatmalar to‘xtaydi.
 
 ### 2.11. Subscription
 

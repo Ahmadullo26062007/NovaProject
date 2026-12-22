@@ -601,5 +601,59 @@
   "syncDiscard": "Bekor qilish",
   "syncEntityTransactions": "Tranzaksiya",
   "syncEntityTasks": "Vazifa",
-  "syncEntityGoals": "Maqsad"
+  "syncEntityGoals": "Maqsad",
+  "habitsTitle": "Odatlar",
+  "habitsEmptyTitle": "Birinchi odatingizni qo‘shing",
+  "habitsEmptyBody": "Har kuni kichik qadam — katta natija. Belgilab boring, streak o‘sib boradi.",
+  "habitsUpgrade": "Odatlar Plus va Pro tariflarida. Eski odatlaringizni ko‘rish va o‘chirish mumkin.",
+  "habitsArchived": "Arxiv",
+  "habitNew": "Yangi odat",
+  "habitEdit": "Odatni tahrirlash",
+  "habitName": "Nomi",
+  "habitDaily": "Har kuni",
+  "habitWeekly": "Tanlangan kunlari",
+  "habitWeekdaysRequired": "Kamida bitta kunni tanlang",
+  "habitTarget": "Kuniga necha marta",
+  "habitReminder": "Eslatma",
+  "habitNoReminder": "Yo‘q",
+  "habitAppearance": "Belgi va rang",
+  "habitStreakDays": "{count} kun",
+  "@habitStreakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitCurrentStreak": "Joriy streak",
+  "habitLongestStreak": "Eng uzun",
+  "habitCompletion": "30 kunda",
+  "habitProgress": "{count}/{target}",
+  "@habitProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "habitNotToday": "Bugun reja yo‘q",
+  "habitHistory": "So‘nggi 5 hafta",
+  "habitArchive": "Arxivlash",
+  "habitUnarchive": "Arxivdan chiqarish",
+  "habitDeleteConfirm": "Odat va uning barcha belgilari o‘chiriladi.",
+  "habitMarkDone": "Bajarildi deb belgilash",
+  "habitsToday": "Bugun {done}/{total}",
+  "@habitsToday": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

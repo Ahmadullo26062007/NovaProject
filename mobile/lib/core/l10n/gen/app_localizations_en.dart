@@ -1165,4 +1165,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncEntityGoals => 'Goal';
+
+  @override
+  String get habitsTitle => 'Habits';
+
+  @override
+  String get habitsEmptyTitle => 'Add your first habit';
+
+  @override
+  String get habitsEmptyBody => 'A small step every day adds up. Check in and watch your streak grow.';
+
+  @override
+  String get habitsUpgrade => 'Habits are part of Plus and Pro. You can still view and delete your existing ones.';
+
+  @override
+  String get habitsArchived => 'Archive';
+
+  @override
+  String get habitNew => 'New habit';
+
+  @override
+  String get habitEdit => 'Edit habit';
+
+  @override
+  String get habitName => 'Name';
+
+  @override
+  String get habitDaily => 'Every day';
+
+  @override
+  String get habitWeekly => 'On chosen days';
+
+  @override
+  String get habitWeekdaysRequired => 'Pick at least one day';
+
+  @override
+  String get habitTarget => 'Times per day';
+
+  @override
+  String get habitReminder => 'Reminder';
+
+  @override
+  String get habitNoReminder => 'None';
+
+  @override
+  String get habitAppearance => 'Icon and color';
+
+  @override
+  String habitStreakDays(int count) {
+    return '$count d';
+  }
+
+  @override
+  String get habitCurrentStreak => 'Current streak';
+
+  @override
+  String get habitLongestStreak => 'Longest';
+
+  @override
+  String get habitCompletion => 'Last 30 days';
+
+  @override
+  String habitProgress(int count, int target) {
+    return '$count/$target';
+  }
+
+  @override
+  String get habitNotToday => 'Not planned today';
+
+  @override
+  String get habitHistory => 'Last 5 weeks';
+
+  @override
+  String get habitArchive => 'Archive';
+
+  @override
+  String get habitUnarchive => 'Restore';
+
+  @override
+  String get habitDeleteConfirm => 'The habit and all its check-ins will be deleted.';
+
+  @override
+  String get habitMarkDone => 'Mark as done';
+
+  @override
+  String habitsToday(int done, int total) {
+    return 'Today $done/$total';
+  }
 }

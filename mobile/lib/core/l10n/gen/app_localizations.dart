@@ -2270,6 +2270,168 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Maqsad'**
   String get syncEntityGoals;
+
+  /// No description provided for @habitsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Odatlar'**
+  String get habitsTitle;
+
+  /// No description provided for @habitsEmptyTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Birinchi odatingizni qo‘shing'**
+  String get habitsEmptyTitle;
+
+  /// No description provided for @habitsEmptyBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Har kuni kichik qadam — katta natija. Belgilab boring, streak o‘sib boradi.'**
+  String get habitsEmptyBody;
+
+  /// No description provided for @habitsUpgrade.
+  ///
+  /// In uz, this message translates to:
+  /// **'Odatlar Plus va Pro tariflarida. Eski odatlaringizni ko‘rish va o‘chirish mumkin.'**
+  String get habitsUpgrade;
+
+  /// No description provided for @habitsArchived.
+  ///
+  /// In uz, this message translates to:
+  /// **'Arxiv'**
+  String get habitsArchived;
+
+  /// No description provided for @habitNew.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi odat'**
+  String get habitNew;
+
+  /// No description provided for @habitEdit.
+  ///
+  /// In uz, this message translates to:
+  /// **'Odatni tahrirlash'**
+  String get habitEdit;
+
+  /// No description provided for @habitName.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nomi'**
+  String get habitName;
+
+  /// No description provided for @habitDaily.
+  ///
+  /// In uz, this message translates to:
+  /// **'Har kuni'**
+  String get habitDaily;
+
+  /// No description provided for @habitWeekly.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tanlangan kunlari'**
+  String get habitWeekly;
+
+  /// No description provided for @habitWeekdaysRequired.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kamida bitta kunni tanlang'**
+  String get habitWeekdaysRequired;
+
+  /// No description provided for @habitTarget.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kuniga necha marta'**
+  String get habitTarget;
+
+  /// No description provided for @habitReminder.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eslatma'**
+  String get habitReminder;
+
+  /// No description provided for @habitNoReminder.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yo‘q'**
+  String get habitNoReminder;
+
+  /// No description provided for @habitAppearance.
+  ///
+  /// In uz, this message translates to:
+  /// **'Belgi va rang'**
+  String get habitAppearance;
+
+  /// No description provided for @habitStreakDays.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} kun'**
+  String habitStreakDays(int count);
+
+  /// No description provided for @habitCurrentStreak.
+  ///
+  /// In uz, this message translates to:
+  /// **'Joriy streak'**
+  String get habitCurrentStreak;
+
+  /// No description provided for @habitLongestStreak.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eng uzun'**
+  String get habitLongestStreak;
+
+  /// No description provided for @habitCompletion.
+  ///
+  /// In uz, this message translates to:
+  /// **'30 kunda'**
+  String get habitCompletion;
+
+  /// No description provided for @habitProgress.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count}/{target}'**
+  String habitProgress(int count, int target);
+
+  /// No description provided for @habitNotToday.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugun reja yo‘q'**
+  String get habitNotToday;
+
+  /// No description provided for @habitHistory.
+  ///
+  /// In uz, this message translates to:
+  /// **'So‘nggi 5 hafta'**
+  String get habitHistory;
+
+  /// No description provided for @habitArchive.
+  ///
+  /// In uz, this message translates to:
+  /// **'Arxivlash'**
+  String get habitArchive;
+
+  /// No description provided for @habitUnarchive.
+  ///
+  /// In uz, this message translates to:
+  /// **'Arxivdan chiqarish'**
+  String get habitUnarchive;
+
+  /// No description provided for @habitDeleteConfirm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Odat va uning barcha belgilari o‘chiriladi.'**
+  String get habitDeleteConfirm;
+
+  /// No description provided for @habitMarkDone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bajarildi deb belgilash'**
+  String get habitMarkDone;
+
+  /// No description provided for @habitsToday.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugun {done}/{total}'**
+  String habitsToday(int done, int total);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

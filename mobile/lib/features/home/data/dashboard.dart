@@ -1,4 +1,5 @@
 import '../../../core/money/money.dart';
+import '../../habits/data/habit_models.dart' show Habit;
 
 typedef Json = Map<String, Object?>;
 
@@ -19,6 +20,7 @@ class Dashboard {
     this.tasks,
     this.payments,
     this.goals,
+    this.habits,
     this.insights,
   });
 
@@ -35,6 +37,7 @@ class Dashboard {
       tasks: j['today_tasks'] == null ? null : TodayTasks.fromJson(_map(j['today_tasks'])),
       payments: j['upcoming_payments'] == null ? null : _list(j['upcoming_payments']).map(Payment.fromJson).toList(),
       goals: j['goals'] == null ? null : _list(j['goals']).map(GoalSummary.fromJson).toList(),
+      habits: j['habits'] == null ? null : HabitsSummary.fromJson(_map(j['habits'])),
       insights: j['insights'] == null ? null : _list(j['insights']).map(Insight.fromJson).toList(),
     );
   }
@@ -49,6 +52,9 @@ class Dashboard {
   final TodayTasks? tasks;
   final List<Payment>? payments;
   final List<GoalSummary>? goals;
+
+  /// Null when hidden or when the plan has no habits.
+  final HabitsSummary? habits;
   final List<Insight>? insights;
 
   Dashboard copyWith({TodayTasks? tasks}) => Dashboard(
@@ -62,6 +68,7 @@ class Dashboard {
     tasks: tasks ?? this.tasks,
     payments: payments,
     goals: goals,
+    habits: habits,
     insights: insights,
   );
 }
@@ -226,4 +233,30 @@ class Insight {
   final String text;
 
   bool get critical => severity == 'critical';
+}
+
+class HabitsSummary {
+  const HabitsSummary({
+    required this.total,
+    required this.scheduledToday,
+    required this.doneToday,
+    required this.bestStreak,
+    required this.items,
+  });
+
+  factory HabitsSummary.fromJson(Json j) => HabitsSummary(
+    total: (j['total']! as num).toInt(),
+    scheduledToday: (j['scheduled_today']! as num).toInt(),
+    doneToday: (j['done_today']! as num).toInt(),
+    bestStreak: (j['best_streak']! as num).toInt(),
+    items: _list(j['items']).map(Habit.fromJson).toList(),
+  );
+
+  final int total;
+  final int scheduledToday;
+  final int doneToday;
+  final int bestStreak;
+
+  /// Today's habits (name, icon, color, today's count, streak).
+  final List<Habit> items;
 }

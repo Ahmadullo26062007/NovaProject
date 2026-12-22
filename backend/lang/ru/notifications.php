@@ -16,4 +16,8 @@ return [
     'recurring_manual' => ':amount — день платежа',
     'recurring_income' => 'Доход',
     'recurring_expense' => 'Платёж',
+    'habit_reminder' => [
+        'title' => 'Время привычки: :name',
+        'body' => 'Сегодня ещё не отмечено — уделите минутку.',
+    ],
 ];

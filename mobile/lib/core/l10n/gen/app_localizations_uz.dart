@@ -1166,4 +1166,91 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get syncEntityGoals => 'Maqsad';
+
+  @override
+  String get habitsTitle => 'Odatlar';
+
+  @override
+  String get habitsEmptyTitle => 'Birinchi odatingizni qo‘shing';
+
+  @override
+  String get habitsEmptyBody => 'Har kuni kichik qadam — katta natija. Belgilab boring, streak o‘sib boradi.';
+
+  @override
+  String get habitsUpgrade => 'Odatlar Plus va Pro tariflarida. Eski odatlaringizni ko‘rish va o‘chirish mumkin.';
+
+  @override
+  String get habitsArchived => 'Arxiv';
+
+  @override
+  String get habitNew => 'Yangi odat';
+
+  @override
+  String get habitEdit => 'Odatni tahrirlash';
+
+  @override
+  String get habitName => 'Nomi';
+
+  @override
+  String get habitDaily => 'Har kuni';
+
+  @override
+  String get habitWeekly => 'Tanlangan kunlari';
+
+  @override
+  String get habitWeekdaysRequired => 'Kamida bitta kunni tanlang';
+
+  @override
+  String get habitTarget => 'Kuniga necha marta';
+
+  @override
+  String get habitReminder => 'Eslatma';
+
+  @override
+  String get habitNoReminder => 'Yo‘q';
+
+  @override
+  String get habitAppearance => 'Belgi va rang';
+
+  @override
+  String habitStreakDays(int count) {
+    return '$count kun';
+  }
+
+  @override
+  String get habitCurrentStreak => 'Joriy streak';
+
+  @override
+  String get habitLongestStreak => 'Eng uzun';
+
+  @override
+  String get habitCompletion => '30 kunda';
+
+  @override
+  String habitProgress(int count, int target) {
+    return '$count/$target';
+  }
+
+  @override
+  String get habitNotToday => 'Bugun reja yo‘q';
+
+  @override
+  String get habitHistory => 'So‘nggi 5 hafta';
+
+  @override
+  String get habitArchive => 'Arxivlash';
+
+  @override
+  String get habitUnarchive => 'Arxivdan chiqarish';
+
+  @override
+  String get habitDeleteConfirm => 'Odat va uning barcha belgilari o‘chiriladi.';
+
+  @override
+  String get habitMarkDone => 'Bajarildi deb belgilash';
+
+  @override
+  String habitsToday(int done, int total) {
+    return 'Bugun $done/$total';
+  }
 }

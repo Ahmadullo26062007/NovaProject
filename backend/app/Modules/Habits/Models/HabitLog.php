@@ -12,6 +12,7 @@ use Illuminate\Support\Carbon;
  * @property string $habit_id
  * @property Carbon $logged_on
  * @property int $count
+ * @property string|null $note
  */
 class HabitLog extends SyncableModel
 {

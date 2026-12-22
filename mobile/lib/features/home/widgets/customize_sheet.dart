@@ -12,7 +12,7 @@ import '../dashboard_controller.dart';
 import '../data/dashboard.dart';
 
 /// Keys that have no screen yet stay out of the editor but keep their setting.
-const unavailableWidgets = {'habits'};
+const unavailableWidgets = <String>{};
 
 String widgetLabel(AppLocalizations l10n, String key) => switch (key) {
   'balance' => l10n.widgetBalance,

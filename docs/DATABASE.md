@@ -349,7 +349,8 @@ is_archived, revision, created_at, updated_at, deleted_at`
 
 #### `habit_logs`
 `id, user_id, habit_id FK CASCADE, logged_on date, count smallint, note, revision, timestamps, deleted_at`
-**U** `(habit_id, logged_on)`.
+**U** `(habit_id, logged_on)` — o‘chirilgan (soft-delete) belgi o‘sha kuni qayta belgilansa, yangi qator yaratilmaydi, eski qator tiklanadi.
+`current_streak`/`longest_streak` — har belgilashda yangilanadigan kesh. API ularni "bugun"ga nisbatan jonli hisoblaydi (API.md §2.12).
 
 ### 3.6. Memory (bosqich 19)
 

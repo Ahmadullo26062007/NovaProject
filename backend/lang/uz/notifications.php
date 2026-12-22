@@ -16,4 +16,8 @@ return [
     'recurring_manual' => ':amount — to‘lov kuni',
     'recurring_income' => 'Daromad',
     'recurring_expense' => 'To‘lov',
+    'habit_reminder' => [
+        'title' => 'Odat vaqti: :name',
+        'body' => 'Bugun hali belgilanmagan — bir daqiqa ajrating.',
+    ],
 ];

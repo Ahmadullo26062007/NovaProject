@@ -16,6 +16,8 @@ abstract final class Routes {
   static String assistantChat(String id) => '$assistant/c/$id';
   static const notifications = '/notifications';
   static const sync = '/sync';
+  static const habits = '/habits';
+  static String habit(String id) => '$habits/$id';
   static const gallery = '/gallery';
 
   /// Reachable without signing in (splash is handled separately).

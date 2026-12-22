@@ -17,6 +17,7 @@ use App\Modules\Assistant\Tools\Read\GetBalances;
 use App\Modules\Assistant\Tools\Read\GetSpendingSummary;
 use App\Modules\Assistant\Tools\Read\ListCategories;
 use App\Modules\Assistant\Tools\Read\ListGoals;
+use App\Modules\Assistant\Tools\Read\ListHabits;
 use App\Modules\Assistant\Tools\Read\ListTasks;
 use App\Modules\Assistant\Tools\Read\ListTransactions;
 use App\Modules\Assistant\Tools\ToolRegistry;
@@ -50,6 +51,7 @@ final class AssistantServiceProvider extends ModuleServiceProvider
         GetSpendingSummary::class,
         ListCategories::class,
         ListGoals::class,
+        ListHabits::class,
         ListTasks::class,
         ListTransactions::class,
         CompleteTask::class,

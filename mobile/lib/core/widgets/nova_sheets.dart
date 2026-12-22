@@ -15,7 +15,7 @@ Future<bool> confirmDialog(BuildContext context, {required String title, require
       actions: [
         TextButton(onPressed: () => Navigator.of(c).pop(false), child: Text(l10n.cancel)),
         FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: context.nova.error),
+          style: FilledButton.styleFrom(backgroundColor: c.nova.error),
           onPressed: () => Navigator.of(c).pop(true),
           child: Text(confirmLabel ?? l10n.delete),
         ),

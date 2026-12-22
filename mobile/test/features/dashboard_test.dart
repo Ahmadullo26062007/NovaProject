@@ -166,12 +166,12 @@ void main() {
     expect(find.text('Vazifani yangilab bo‘lmadi'), findsOneWidget);
   });
 
-  testWidgets('customize: switch a block off and save — habits keep their place', (tester) async {
+  testWidgets('customize: switch a block off and save — every block incl. habits is listed', (tester) async {
     final backend = await pumpHome(tester, dashboardJson());
 
     await tester.tap(find.byTooltip('Dashboardni sozlash'));
     await tester.pumpAndSettle();
-    expect(find.text('Odatlar'), findsNothing); // not available yet
+    expect(find.text('Odatlar'), findsOneWidget); // available since stage 18
     await tester.tap(find.byType(Switch).at(1)); // month summary
     await tester.pump();
     backend.dashboard = dashboardJson()..['month_summary'] = null;
@@ -180,7 +180,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final sent = ((backend.bodies['PATCH /settings']! as Map)['dashboard_widgets']! as List).cast<Map<String, Object?>>();
-    expect(sent.map((w) => w['key']), ['balance', 'month_summary', 'today_tasks', 'upcoming_payments', 'goals', 'insights', 'habits']);
+    expect(sent.map((w) => w['key']), ['balance', 'month_summary', 'today_tasks', 'upcoming_payments', 'goals', 'habits', 'insights']);
     expect(sent[1]['visible'], isFalse);
     expect(sent.map((w) => w['order']), [1, 2, 3, 4, 5, 6, 7]);
     expect(find.byType(MonthSummaryCard), findsNothing);

@@ -16,4 +16,8 @@ return [
     'recurring_manual' => ':amount — payment day',
     'recurring_income' => 'Income',
     'recurring_expense' => 'Payment',
+    'habit_reminder' => [
+        'title' => 'Habit time: :name',
+        'body' => 'Not done yet today — take a minute for it.',
+    ],
 ];

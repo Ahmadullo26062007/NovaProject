@@ -12,6 +12,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $frequency daily|weekly
  * @property int $current_streak
  * @property int $longest_streak
+ * @property string|null $description
+ * @property string|null $icon
+ * @property string|null $color
+ * @property list<int>|null $weekdays ISO weekdays (1 = Monday), weekly habits only
+ * @property int $target_per_day
+ * @property string|null $reminder_time HH:MM:SS, the user's local time
+ * @property bool $is_archived
  */
 class Habit extends SyncableModel
 {

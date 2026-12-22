@@ -166,6 +166,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
 String? destinationFor(AppNotification n) => switch (n.type) {
   'reminder' => n.data['remindable_type'] == 'task' ? Routes.planner : null,
   'budget_threshold' || 'debt_due' || 'recurring_due' => Routes.money,
+  'habit_reminder' => Routes.habits,
   _ => null,
 };
 
@@ -183,6 +184,7 @@ class NotificationTile extends StatelessWidget {
     final n = notification;
     final (IconData icon, Color color) = switch (n.type) {
       'reminder' => (Icons.alarm_rounded, NovaBrand.indigo),
+      'habit_reminder' => (Icons.local_fire_department_rounded, c.warning),
       'budget_threshold' => (Icons.pie_chart_outline_rounded, c.warning),
       'debt_due' => (Icons.handshake_outlined, NovaBrand.violet),
       'recurring_due' => (Icons.event_repeat_rounded, NovaBrand.cyan),

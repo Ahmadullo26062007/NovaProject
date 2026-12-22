@@ -1192,4 +1192,91 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get syncEntityGoals => 'Цель';
+
+  @override
+  String get habitsTitle => 'Привычки';
+
+  @override
+  String get habitsEmptyTitle => 'Добавьте первую привычку';
+
+  @override
+  String get habitsEmptyBody => 'Маленький шаг каждый день — большой результат. Отмечайте, и серия будет расти.';
+
+  @override
+  String get habitsUpgrade => 'Привычки доступны в тарифах Plus и Pro. Старые привычки можно смотреть и удалять.';
+
+  @override
+  String get habitsArchived => 'Архив';
+
+  @override
+  String get habitNew => 'Новая привычка';
+
+  @override
+  String get habitEdit => 'Изменить привычку';
+
+  @override
+  String get habitName => 'Название';
+
+  @override
+  String get habitDaily => 'Каждый день';
+
+  @override
+  String get habitWeekly => 'По дням недели';
+
+  @override
+  String get habitWeekdaysRequired => 'Выберите хотя бы один день';
+
+  @override
+  String get habitTarget => 'Сколько раз в день';
+
+  @override
+  String get habitReminder => 'Напоминание';
+
+  @override
+  String get habitNoReminder => 'Нет';
+
+  @override
+  String get habitAppearance => 'Значок и цвет';
+
+  @override
+  String habitStreakDays(int count) {
+    return '$count дн.';
+  }
+
+  @override
+  String get habitCurrentStreak => 'Текущая серия';
+
+  @override
+  String get habitLongestStreak => 'Рекорд';
+
+  @override
+  String get habitCompletion => 'За 30 дней';
+
+  @override
+  String habitProgress(int count, int target) {
+    return '$count/$target';
+  }
+
+  @override
+  String get habitNotToday => 'Сегодня не запланировано';
+
+  @override
+  String get habitHistory => 'Последние 5 недель';
+
+  @override
+  String get habitArchive => 'В архив';
+
+  @override
+  String get habitUnarchive => 'Вернуть из архива';
+
+  @override
+  String get habitDeleteConfirm => 'Привычка и все отметки будут удалены.';
+
+  @override
+  String get habitMarkDone => 'Отметить выполнение';
+
+  @override
+  String habitsToday(int done, int total) {
+    return 'Сегодня $done/$total';
+  }
 }

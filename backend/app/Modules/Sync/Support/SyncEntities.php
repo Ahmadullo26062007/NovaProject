@@ -8,6 +8,10 @@ use App\Modules\Goals\Http\Resources\GoalResource;
 use App\Modules\Goals\Http\Resources\MilestoneResource;
 use App\Modules\Goals\Models\Goal;
 use App\Modules\Goals\Models\GoalMilestone;
+use App\Modules\Habits\Http\Resources\HabitLogResource;
+use App\Modules\Habits\Http\Resources\HabitResource;
+use App\Modules\Habits\Models\Habit;
+use App\Modules\Habits\Models\HabitLog;
 use App\Modules\Money\Http\Resources\BudgetResource;
 use App\Modules\Money\Http\Resources\CategoryResource;
 use App\Modules\Money\Http\Resources\DebtPaymentResource;
@@ -52,6 +56,8 @@ final class SyncEntities
         'reminders' => [Reminder::class, ReminderResource::class, []],
         'goals' => [Goal::class, GoalResource::class, []],
         'goal_milestones' => [GoalMilestone::class, MilestoneResource::class, []],
+        'habits' => [Habit::class, HabitResource::class, []],
+        'habit_logs' => [HabitLog::class, HabitLogResource::class, []],
     ];
 
     /**

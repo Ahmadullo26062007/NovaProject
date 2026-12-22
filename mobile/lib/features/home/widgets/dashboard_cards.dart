@@ -12,6 +12,8 @@ import '../../../core/theme/nova_tokens.dart';
 import '../../../core/theme/nova_typography.dart';
 import '../../../core/widgets/nova_amount_text.dart';
 import '../../../core/widgets/nova_card.dart';
+import '../../habits/data/habit_models.dart' show Habit;
+import '../../habits/presentation/habit_widgets.dart';
 import '../data/dashboard.dart';
 
 /// Card title row used by every dashboard block.
@@ -352,6 +354,56 @@ class GoalsCard extends ConsumerWidget {
                       ],
                     ],
                   ),
+                ),
+              ),
+        ],
+      ),
+    );
+  }
+}
+
+class HabitsCard extends StatelessWidget {
+  const HabitsCard(this.summary, {super.key, required this.onCheck});
+
+  final HabitsSummary summary;
+  final void Function(Habit habit) onCheck;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = context.nova;
+    final text = Theme.of(context).textTheme;
+    return NovaCard(
+      onTap: () => context.push(Routes.habits),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _Header(
+            l10n.habitsTitle,
+            trailing: summary.scheduledToday == 0
+                ? null
+                : Text(l10n.habitsToday(summary.doneToday, summary.scheduledToday), style: text.labelLarge),
+          ),
+          if (summary.items.isEmpty)
+            _Muted(summary.total == 0 ? l10n.habitsEmptyTitle : l10n.habitNotToday)
+          else
+            for (final h in summary.items)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: NovaSpace.xs),
+                child: Row(
+                  children: [
+                    HabitAvatar(habit: h, size: 32),
+                    const SizedBox(width: NovaSpace.m),
+                    Expanded(
+                      child: Text(h.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.bodyLarge),
+                    ),
+                    if (h.currentStreak > 0) ...[
+                      Icon(Icons.local_fire_department_rounded, size: 16, color: c.warning),
+                      Text('${h.currentStreak}', style: text.labelLarge),
+                      const SizedBox(width: NovaSpace.s),
+                    ],
+                    HabitCheckButton(habit: h, size: 36, onTap: () => onCheck(h)),
+                  ],
                 ),
               ),
         ],
