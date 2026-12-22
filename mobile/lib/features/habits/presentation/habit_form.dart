@@ -141,6 +141,7 @@ class _HabitFormState extends ConsumerState<HabitForm> {
               ),
               const SizedBox(height: NovaSpace.l),
               SegmentedButton<HabitFrequency>(
+                showSelectedIcon: false,
                 segments: [
                   ButtonSegment(value: HabitFrequency.daily, label: Text(l10n.habitDaily)),
                   ButtonSegment(value: HabitFrequency.weekly, label: Text(l10n.habitWeekly)),

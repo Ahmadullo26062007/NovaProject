@@ -42,7 +42,11 @@ abstract final class NovaTheme {
       fontFamily: NovaTypography.text,
       textTheme: text,
       extensions: [c],
-      splashFactory: InkSparkle.splashFactory,
+      // InkRipple shows at once and reads on dark surfaces; InkSparkle was faint and its shader
+      // made the first taps lag.
+      splashFactory: InkRipple.splashFactory,
+      splashColor: NovaBrand.indigo.withValues(alpha: isDark ? 0.22 : 0.14),
+      highlightColor: NovaBrand.indigo.withValues(alpha: isDark ? 0.10 : 0.06),
       dividerTheme: DividerThemeData(color: c.border, thickness: 1, space: 1),
       appBarTheme: AppBarTheme(
         backgroundColor: c.canvas,
@@ -105,6 +109,57 @@ abstract final class NovaTheme {
         backgroundColor: c.elevated,
         showDragHandle: true,
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(NovaRadius.xl))),
+      ),
+      // Selected chips: brand tint and border, no checkmark (the grey default read as disabled).
+      chipTheme: ChipThemeData(
+        showCheckmark: false,
+        backgroundColor: c.surface,
+        selectedColor: NovaBrand.indigo.withValues(alpha: isDark ? 0.24 : 0.12),
+        disabledColor: c.surface,
+        side: WidgetStateBorderSide.resolveWith(
+          (states) => BorderSide(color: states.contains(WidgetState.selected) ? NovaBrand.indigo : c.border),
+        ),
+        labelStyle: text.labelLarge!.copyWith(
+          color: WidgetStateColor.resolveWith((states) => states.contains(WidgetState.selected) ? NovaBrand.indigo : c.textPrimary),
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(NovaRadius.md)),
+        padding: const EdgeInsets.symmetric(horizontal: NovaSpace.s, vertical: NovaSpace.s),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) =>
+                states.contains(WidgetState.selected) ? NovaBrand.indigo.withValues(alpha: isDark ? 0.24 : 0.12) : Colors.transparent,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected) ? NovaBrand.indigo : c.textPrimary,
+          ),
+          side: WidgetStatePropertyAll(BorderSide(color: c.border)),
+          textStyle: WidgetStatePropertyAll(text.labelLarge),
+          padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: NovaSpace.s, vertical: NovaSpace.m)),
+        ),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: c.elevated,
+        surfaceTintColor: Colors.transparent,
+        elevation: 8,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(NovaRadius.md),
+          side: BorderSide(color: c.border),
+        ),
+        textStyle: text.bodyLarge,
+      ),
+      menuTheme: MenuThemeData(
+        style: MenuStyle(
+          backgroundColor: WidgetStatePropertyAll(c.elevated),
+          surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(NovaRadius.md),
+              side: BorderSide(color: c.border),
+            ),
+          ),
+        ),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,

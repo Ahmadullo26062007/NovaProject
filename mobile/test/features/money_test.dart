@@ -138,6 +138,29 @@ void main() {
     expect(backend.called('GET /transactions').length, greaterThan(listLoads)); // list reloaded
   });
 
+  testWidgets('new category dialog: cancel and save both close cleanly', (tester) async {
+    final backend = await pumpMoney(tester, {'POST /categories': (_) => (201, ok(categoryJson('c-new', 'Kitoblar')))});
+    await tester.tap(find.text('Qo‘shish'));
+    await tester.pumpAndSettle();
+
+    // Cancel: the controller used to be disposed while the dialog was still fading out.
+    await tester.tap(find.text('Yangi kategoriya'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'Kitob');
+    await tester.tap(find.text('Bekor qilish'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(backend.called('POST /categories'), isEmpty);
+
+    await tester.tap(find.text('Yangi kategoriya'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'Kitoblar');
+    await tester.tap(find.widgetWithText(FilledButton, 'Saqlash'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(backend.body('POST /categories')['name'], 'Kitoblar');
+  });
+
   testWidgets('a failed save keeps the same client id on retry (no double booking)', (tester) async {
     var attempt = 0;
     final backend = await pumpMoney(tester, {

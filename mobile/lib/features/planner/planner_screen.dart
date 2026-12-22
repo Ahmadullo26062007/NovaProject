@@ -56,13 +56,13 @@ class PlannerScreen extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(NovaSpace.screen, NovaSpace.s, NovaSpace.screen, 0),
             child: SegmentedButton<PlannerView>(
+              showSelectedIcon: false,
               segments: [
                 ButtonSegment(value: PlannerView.day, label: Text(l10n.tabDay)),
                 ButtonSegment(value: PlannerView.week, label: Text(l10n.tabWeek)),
                 ButtonSegment(value: PlannerView.month, label: Text(l10n.tabMonth)),
               ],
               selected: {sel.view},
-              showSelectedIcon: false,
               onSelectionChanged: (s) => ctrl.setView(s.first),
             ),
           ),

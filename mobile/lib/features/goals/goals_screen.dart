@@ -43,13 +43,13 @@ class _GoalsScreenState extends ConsumerState<GoalsScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(NovaSpace.screen, NovaSpace.s, NovaSpace.screen, NovaSpace.s),
             child: SegmentedButton<GoalStatus>(
+              showSelectedIcon: false,
               segments: [
                 ButtonSegment(value: GoalStatus.active, label: _SegmentLabel(l10n.goalsTabActive)),
                 ButtonSegment(value: GoalStatus.completed, label: _SegmentLabel(l10n.goalsTabCompleted)),
                 ButtonSegment(value: GoalStatus.archived, label: _SegmentLabel(l10n.goalsTabArchived)),
               ],
               selected: {_status},
-              showSelectedIcon: false,
               onSelectionChanged: (s) => setState(() => _status = s.first),
             ),
           ),

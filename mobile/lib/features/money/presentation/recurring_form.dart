@@ -140,6 +140,7 @@ class _RecurringFormState extends ConsumerState<RecurringForm> {
                 const SizedBox(height: NovaSpace.l),
               ],
               SegmentedButton<String>(
+                showSelectedIcon: false,
                 segments: [
                   ButtonSegment(value: 'expense', label: Text(l10n.typeExpense)),
                   ButtonSegment(value: 'income', label: Text(l10n.typeIncome)),

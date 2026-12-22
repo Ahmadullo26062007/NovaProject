@@ -82,26 +82,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
   }
 
   Future<void> _newCategory() async {
-    final l10n = context.l10n;
-    final controller = TextEditingController();
-    final name = await showDialog<String>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: Text(l10n.newCategory),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          maxLength: 60,
-          decoration: InputDecoration(labelText: l10n.categoryNameLabel),
-          onSubmitted: (v) => Navigator.of(c).pop(v),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.of(c).pop(), child: Text(l10n.cancel)),
-          FilledButton(onPressed: () => Navigator.of(c).pop(controller.text), child: Text(l10n.save)),
-        ],
-      ),
-    );
-    controller.dispose();
+    final name = await showDialog<String>(context: context, builder: (_) => const _NewCategoryDialog());
     if (name == null || name.trim().isEmpty) return;
     try {
       final category = await ref.read(moneyRepositoryProvider).createCategory(type: _type.name, name: name);
@@ -239,6 +220,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
                   const SizedBox(height: NovaSpace.l),
                 ],
                 SegmentedButton<TxType>(
+                  showSelectedIcon: false,
                   segments: [for (final t in TxType.values) ButtonSegment(value: t, label: Text(txTypeLabel(l10n, t)))],
                   selected: {_type},
                   onSelectionChanged: _readOnly
@@ -425,6 +407,44 @@ class _CategoryPicker extends StatelessWidget {
             onSelected: enabled ? (on) => onSelected(on ? c.id : null) : null,
           ),
         ActionChip(avatar: const Icon(Icons.add_rounded, size: 18), label: Text(l10n.newCategory), onPressed: enabled ? onCreate : null),
+      ],
+    );
+  }
+}
+
+/// Owns its text controller, so it is disposed only after the closing animation (disposing it
+/// right after `pop` crashed the dialog while it was still fading out).
+class _NewCategoryDialog extends StatefulWidget {
+  const _NewCategoryDialog();
+
+  @override
+  State<_NewCategoryDialog> createState() => _NewCategoryDialogState();
+}
+
+class _NewCategoryDialogState extends State<_NewCategoryDialog> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.newCategory),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLength: 60,
+        decoration: InputDecoration(labelText: l10n.categoryNameLabel),
+        onSubmitted: (v) => Navigator.of(context).pop(v),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(l10n.cancel)),
+        FilledButton(onPressed: () => Navigator.of(context).pop(_controller.text), child: Text(l10n.save)),
       ],
     );
   }

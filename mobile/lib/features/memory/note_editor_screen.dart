@@ -170,6 +170,7 @@ class _NoteEditorState extends ConsumerState<_NoteEditor> {
             if (!widget.allows) ...[NovaBanner(text: l10n.memoryUpgrade, tone: NovaBannerTone.info), const SizedBox(height: NovaSpace.l)],
             if (existing == null) ...[
               SegmentedButton<NoteType>(
+                showSelectedIcon: false,
                 segments: [
                   ButtonSegment(value: NoteType.text, icon: const Icon(Icons.notes_rounded), label: Text(l10n.noteTypeText)),
                   ButtonSegment(value: NoteType.link, icon: const Icon(Icons.link_rounded), label: Text(l10n.noteTypeLink)),

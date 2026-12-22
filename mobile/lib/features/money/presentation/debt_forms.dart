@@ -119,6 +119,7 @@ class _DebtFormState extends ConsumerState<DebtForm> {
                 const SizedBox(height: NovaSpace.l),
               ],
               SegmentedButton<DebtDirection>(
+                showSelectedIcon: false,
                 segments: [
                   ButtonSegment(value: DebtDirection.lent, label: Text(l10n.debtLent)),
                   ButtonSegment(value: DebtDirection.borrowed, label: Text(l10n.debtBorrowed)),

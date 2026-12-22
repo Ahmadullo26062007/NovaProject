@@ -50,10 +50,11 @@ class _SettingsSheet extends ConsumerWidget {
             Text(l10n.themeLabel, style: text.titleMedium),
             const SizedBox(height: NovaSpace.s),
             SegmentedButton<ThemeMode>(
+              showSelectedIcon: false,
               segments: [
-                ButtonSegment(value: ThemeMode.system, label: Text(l10n.themeSystem), icon: const Icon(Icons.brightness_auto_outlined)),
-                ButtonSegment(value: ThemeMode.light, label: Text(l10n.themeLight), icon: const Icon(Icons.light_mode_outlined)),
-                ButtonSegment(value: ThemeMode.dark, label: Text(l10n.themeDark), icon: const Icon(Icons.dark_mode_outlined)),
+                ButtonSegment(value: ThemeMode.system, label: _OneLine(l10n.themeSystem), icon: const Icon(Icons.brightness_auto_outlined)),
+                ButtonSegment(value: ThemeMode.light, label: _OneLine(l10n.themeLight), icon: const Icon(Icons.light_mode_outlined)),
+                ButtonSegment(value: ThemeMode.dark, label: _OneLine(l10n.themeDark), icon: const Icon(Icons.dark_mode_outlined)),
               ],
               selected: {mode},
               onSelectionChanged: (s) => ref.read(themeModeControllerProvider.notifier).set(s.first),
@@ -62,7 +63,8 @@ class _SettingsSheet extends ConsumerWidget {
             Text(l10n.languageLabel, style: text.titleMedium),
             const SizedBox(height: NovaSpace.s),
             SegmentedButton<String>(
-              segments: [for (final e in _languages.entries) ButtonSegment(value: e.key, label: Text(e.value))],
+              showSelectedIcon: false,
+              segments: [for (final e in _languages.entries) ButtonSegment(value: e.key, label: _OneLine(e.value))],
               selected: {locale.languageCode},
               onSelectionChanged: (s) => ref.read(localeControllerProvider.notifier).set(Locale(s.first)),
             ),
@@ -96,4 +98,14 @@ class _SettingsSheet extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Segment label kept on one line: narrow phones shrink it slightly instead of breaking a word.
+class _OneLine extends StatelessWidget {
+  const _OneLine(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1, softWrap: false));
 }

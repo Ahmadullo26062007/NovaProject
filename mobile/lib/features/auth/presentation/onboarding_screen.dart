@@ -62,9 +62,29 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       const Spacer(),
                       PopupMenuButton<String>(
                         tooltip: l10n.languageLabel,
-                        initialValue: locale.languageCode,
+                        position: PopupMenuPosition.under,
+                        offset: const Offset(0, NovaSpace.xs),
+                        constraints: const BoxConstraints(minWidth: 180),
                         onSelected: (code) => ref.read(localeControllerProvider.notifier).set(Locale(code)),
-                        itemBuilder: (_) => [for (final e in _languages.entries) PopupMenuItem(value: e.key, child: Text(e.value))],
+                        itemBuilder: (_) => [
+                          for (final e in _languages.entries)
+                            PopupMenuItem(
+                              value: e.key,
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      e.value,
+                                      style: e.key == locale.languageCode
+                                          ? text.bodyLarge!.copyWith(color: NovaBrand.indigo, fontWeight: FontWeight.w600)
+                                          : null,
+                                    ),
+                                  ),
+                                  if (e.key == locale.languageCode) const Icon(Icons.check_rounded, color: NovaBrand.indigo, size: 20),
+                                ],
+                              ),
+                            ),
+                        ],
                         child: Padding(
                           padding: const EdgeInsets.all(NovaSpace.s),
                           child: Row(

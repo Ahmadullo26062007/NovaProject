@@ -4,4 +4,6 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Profile builds are for local testing only (never shipped): plain http to php artisan serve. -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>

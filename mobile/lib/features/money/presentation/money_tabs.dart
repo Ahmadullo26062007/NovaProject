@@ -490,6 +490,7 @@ class _DebtsTabState extends ConsumerState<DebtsTab> {
         padding: _listPadding,
         children: [
           SegmentedButton<bool>(
+            showSelectedIcon: false,
             segments: [
               ButtonSegment(value: true, label: Text(l10n.debtOpen)),
               ButtonSegment(value: false, label: Text(l10n.debtPaid)),

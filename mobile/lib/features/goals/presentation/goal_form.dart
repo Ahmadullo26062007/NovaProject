@@ -165,9 +165,9 @@ class _GoalFormState extends ConsumerState<GoalForm> {
               Text(l10n.progressModeLabel, style: text.labelLarge),
               const SizedBox(height: NovaSpace.s),
               SegmentedButton<ProgressMode>(
+                showSelectedIcon: false,
                 segments: [for (final m in ProgressMode.values) ButtonSegment(value: m, label: Text(modeLabel(l10n, m)))],
                 selected: {_mode},
-                showSelectedIcon: false,
                 onSelectionChanged: (s) => setState(() {
                   _mode = s.first;
                   _modeTouched = true;
