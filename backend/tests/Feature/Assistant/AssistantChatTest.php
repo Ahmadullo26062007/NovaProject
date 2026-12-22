@@ -284,8 +284,10 @@ final class AssistantChatTest extends TestCase
         $this->postJson("/api/v1/ai/conversations/{$id}/messages", ['content' => 'Salom'], $this->as($this->user))
             ->assertStatus(503)->assertJsonPath('error.code', 'SERVICE_UNAVAILABLE');
         $this->assertSame(0, $this->getJson('/api/v1/ai/usage', $this->as($this->user))->json('data.used'));
+        // The unanswered message is removed too, so sending it again does not duplicate it.
+        $this->getJson("/api/v1/ai/conversations/{$id}/messages", $this->as($this->user))->assertJsonCount(0, 'data');
 
-        // The next turn still works (the dangling user message is merged into the history).
+        // The next turn works normally.
         $this->llm->push(FakeProvider::text('Endi ishlayapman.'));
         $this->assertSame('Endi ishlayapman.', $this->send($id, 'Qayta')['message']['content']);
     }

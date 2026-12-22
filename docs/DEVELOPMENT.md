@@ -220,6 +220,16 @@ mobile/lib/
 - Dashboard'dagi har bir maqsad o‘z sahifasini ochadi; "+" menyusida "Maqsad". Planner yozuvlari maqsad sahifalarini ham yangilaydi.
 - Testlarda router kerak bo‘lsa — `themedRouter(GoRouter)` (`test/helpers/test_app.dart`).
 
+### 4.1.7. Bosqich 15 — Flutter AI chat
+
+- `features/assistant`: `data/` (modellar, `AssistantRepository`, `conversationsProvider`, `aiUsageProvider`), `assistant_screen.dart` (`/assistant` — yangi suhbat, `/assistant/c/:id` — mavjud), `conversations_screen.dart` (`/assistant/history`), `presentation/` (`action_card.dart`, `chat_widgets.dart`).
+- Chat shell'dan tashqarida, to‘liq ekran: Home sarlavhasidagi ✨ tugma va "+" menyusidagi "AI yordamchi" orqali ochiladi.
+- Ilova LLM bilan to‘g‘ridan-to‘g‘ri gaplashmaydi: faqat `/ai/*`. Suhbat birinchi xabar bilan yaratiladi. Yuborish `receiveTimeout` 3 daqiqa (bir navbatda bir nechta tool raundi bo‘lishi mumkin).
+- Xabarlar "yangisi birinchi" keladi va teskari `ListView`da ko‘rsatiladi; tepaga scroll → keyingi sahifa (cursor). Javobda faqat `**qalin**` belgisi qo‘llab-quvvatlanadi.
+- **AI Action Card**: tool ikonkasi, server `summary`si, holat (kutilmoqda / Bajarildi / Bekor qilindi / Muddati o‘tdi / Bajarilmadi). Hech narsa "Tasdiqlash"siz bajarilmaydi. Tahrirlash — bitta maydon: pul tool'larida `amount`, yangi vazifada `title` → `payload_overrides`. `422` → karta `pending` qoladi, xato ko‘rsatiladi; `409/410` → serverdagi holat qayta olinadi. Bajarilgach tegishli modul (Money/Planner/Goals/Dashboard) yangilanadi.
+- Limit: sarlavhada `Bugun N/limit`. `PLAN_LIMIT_REACHED` → banner, matn maydonga qaytadi, yozish bloklanadi. `503/429`/tarmoq → "qayta yuboring" banneri, matn qaytadi (server bu holda foydalanuvchi xabarini ham o‘chiradi — takror bo‘lmaydi).
+- Money ekranidagi "Bugun" sarlavhasi va forma sanasi `clock.now()` dan olinadi — golden testlar `withClock` bilan sanaga bog‘liq emas.
+
 ### 4.2. Paketlar
 
 | Paket | Maqsad |
@@ -286,7 +296,7 @@ Har bir bosqich: **kod → testlar yashil → hujjat yangilangan → commit + ta
 | 12 | **Flutter Planner** | Kunlik/haftalik/kalendar, task CRUD, reminders | |
 | 13 | **Flutter Goals** | Ro‘yxat, detail, milestone, progress | |
 | 14 | **Central AI backend** | LlmProvider abstraction, tool registry, pending actions, limitlar | Fake provider bilan tool/confirm testlari, prompt-injection testlari |
-| 15 | **AI Flutter interface** | Chat, tarix, tasdiqlash kartalari | |
+| 15 | **AI Flutter interface** | Chat, tarix, tasdiqlash kartalari | Chat/karta oqimi testlari, golden |
 | 16 | **Notifications** | FCM, scheduler (reminders, recurring, budget), tarix | Queue/scheduler testlari |
 | 17 | **Offline sync** | Drift kesh, outbox, `/sync/*`, konflikt UI | Offline→online e2e, takroriy push testlari |
 | 18 | **Habits** | Backend + Flutter | Streak testlari |

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -167,7 +168,7 @@ class _TransactionsTabState extends ConsumerState<TransactionsTab> with Automati
 
   /// Day headers ("Bugun", "19-dek") with the day's transactions under them.
   List<Widget> _grouped(BuildContext context, List<Transaction> items, Locale locale) {
-    final today = DateTime.now();
+    final today = clock.now();
     final widgets = <Widget>[];
     DateTime? day;
     for (final tx in items) {

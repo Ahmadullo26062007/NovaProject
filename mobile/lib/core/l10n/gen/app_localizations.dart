@@ -1892,6 +1892,186 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'{count, plural, =0{Bugun muddat} other{{count} kun qoldi}}'**
   String daysLeft(int count);
+
+  /// No description provided for @assistantNewChat.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi suhbat'**
+  String get assistantNewChat;
+
+  /// No description provided for @assistantHistory.
+  ///
+  /// In uz, this message translates to:
+  /// **'Suhbatlar'**
+  String get assistantHistory;
+
+  /// No description provided for @assistantInputHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xabar yozing…'**
+  String get assistantInputHint;
+
+  /// No description provided for @assistantSend.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuborish'**
+  String get assistantSend;
+
+  /// No description provided for @assistantEmptyTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nimadan boshlaymiz?'**
+  String get assistantEmptyTitle;
+
+  /// No description provided for @assistantEmptyBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xarajat yozing, vazifa qo‘shing yoki balansni so‘rang. Hech narsa siz tasdiqlamaguningizcha o‘zgarmaydi.'**
+  String get assistantEmptyBody;
+
+  /// No description provided for @assistantSuggestBalance.
+  ///
+  /// In uz, this message translates to:
+  /// **'Balansim qancha?'**
+  String get assistantSuggestBalance;
+
+  /// No description provided for @assistantSuggestSpending.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shu oy nimaga ko‘p sarfladim?'**
+  String get assistantSuggestSpending;
+
+  /// No description provided for @assistantSuggestTask.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ertaga soat 10 da shifokorga borishni eslat'**
+  String get assistantSuggestTask;
+
+  /// No description provided for @assistantThinking.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘ylayapman…'**
+  String get assistantThinking;
+
+  /// No description provided for @assistantUsage.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugun {used}/{limit}'**
+  String assistantUsage(int used, int limit);
+
+  /// No description provided for @assistantLimitReached.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugungi AI xabarlar limiti tugadi. Ertaga davom etishingiz yoki tarifni oshirishingiz mumkin.'**
+  String get assistantLimitReached;
+
+  /// No description provided for @assistantUnavailable.
+  ///
+  /// In uz, this message translates to:
+  /// **'AI hozir javob bera olmadi. Xabaringiz saqlanib qoldi — qayta yuboring.'**
+  String get assistantUnavailable;
+
+  /// No description provided for @assistantNoHistory.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali suhbatlar yo‘q'**
+  String get assistantNoHistory;
+
+  /// No description provided for @assistantUntitled.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nomsiz suhbat'**
+  String get assistantUntitled;
+
+  /// No description provided for @assistantDeleteTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Suhbat o‘chirilsinmi?'**
+  String get assistantDeleteTitle;
+
+  /// No description provided for @assistantDeleteBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Suhbat tarixdan o‘chadi. Tasdiqlangan amallar o‘z joyida qoladi.'**
+  String get assistantDeleteBody;
+
+  /// No description provided for @actionConfirm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tasdiqlash'**
+  String get actionConfirm;
+
+  /// No description provided for @actionReject.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bekor qilish'**
+  String get actionReject;
+
+  /// No description provided for @actionEditTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Taklifni tahrirlash'**
+  String get actionEditTitle;
+
+  /// No description provided for @actionExecuted.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bajarildi'**
+  String get actionExecuted;
+
+  /// No description provided for @actionRejected.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bekor qilindi'**
+  String get actionRejected;
+
+  /// No description provided for @actionExpired.
+  ///
+  /// In uz, this message translates to:
+  /// **'Muddati o‘tdi'**
+  String get actionExpired;
+
+  /// No description provided for @actionFailed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bajarilmadi'**
+  String get actionFailed;
+
+  /// No description provided for @actionToolTransaction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tranzaksiya'**
+  String get actionToolTransaction;
+
+  /// No description provided for @actionToolTask.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi vazifa'**
+  String get actionToolTask;
+
+  /// No description provided for @actionToolCompleteTask.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifani yakunlash'**
+  String get actionToolCompleteTask;
+
+  /// No description provided for @actionToolContribute.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maqsadga hissa'**
+  String get actionToolContribute;
+
+  /// No description provided for @actionToolOther.
+  ///
+  /// In uz, this message translates to:
+  /// **'Amal'**
+  String get actionToolOther;
+
+  /// No description provided for @actionNeedsConfirm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tasdiqlashingizni kutmoqda'**
+  String get actionNeedsConfirm;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

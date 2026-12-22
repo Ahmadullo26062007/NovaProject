@@ -966,4 +966,97 @@ class AppLocalizationsUz extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count kun qoldi', zero: 'Bugun muddat');
     return '$_temp0';
   }
+
+  @override
+  String get assistantNewChat => 'Yangi suhbat';
+
+  @override
+  String get assistantHistory => 'Suhbatlar';
+
+  @override
+  String get assistantInputHint => 'Xabar yozing…';
+
+  @override
+  String get assistantSend => 'Yuborish';
+
+  @override
+  String get assistantEmptyTitle => 'Nimadan boshlaymiz?';
+
+  @override
+  String get assistantEmptyBody =>
+      'Xarajat yozing, vazifa qo‘shing yoki balansni so‘rang. Hech narsa siz tasdiqlamaguningizcha o‘zgarmaydi.';
+
+  @override
+  String get assistantSuggestBalance => 'Balansim qancha?';
+
+  @override
+  String get assistantSuggestSpending => 'Shu oy nimaga ko‘p sarfladim?';
+
+  @override
+  String get assistantSuggestTask => 'Ertaga soat 10 da shifokorga borishni eslat';
+
+  @override
+  String get assistantThinking => 'O‘ylayapman…';
+
+  @override
+  String assistantUsage(int used, int limit) {
+    return 'Bugun $used/$limit';
+  }
+
+  @override
+  String get assistantLimitReached => 'Bugungi AI xabarlar limiti tugadi. Ertaga davom etishingiz yoki tarifni oshirishingiz mumkin.';
+
+  @override
+  String get assistantUnavailable => 'AI hozir javob bera olmadi. Xabaringiz saqlanib qoldi — qayta yuboring.';
+
+  @override
+  String get assistantNoHistory => 'Hali suhbatlar yo‘q';
+
+  @override
+  String get assistantUntitled => 'Nomsiz suhbat';
+
+  @override
+  String get assistantDeleteTitle => 'Suhbat o‘chirilsinmi?';
+
+  @override
+  String get assistantDeleteBody => 'Suhbat tarixdan o‘chadi. Tasdiqlangan amallar o‘z joyida qoladi.';
+
+  @override
+  String get actionConfirm => 'Tasdiqlash';
+
+  @override
+  String get actionReject => 'Bekor qilish';
+
+  @override
+  String get actionEditTitle => 'Taklifni tahrirlash';
+
+  @override
+  String get actionExecuted => 'Bajarildi';
+
+  @override
+  String get actionRejected => 'Bekor qilindi';
+
+  @override
+  String get actionExpired => 'Muddati o‘tdi';
+
+  @override
+  String get actionFailed => 'Bajarilmadi';
+
+  @override
+  String get actionToolTransaction => 'Tranzaksiya';
+
+  @override
+  String get actionToolTask => 'Yangi vazifa';
+
+  @override
+  String get actionToolCompleteTask => 'Vazifani yakunlash';
+
+  @override
+  String get actionToolContribute => 'Maqsadga hissa';
+
+  @override
+  String get actionToolOther => 'Amal';
+
+  @override
+  String get actionNeedsConfirm => 'Tasdiqlashingizni kutmoqda';
 }

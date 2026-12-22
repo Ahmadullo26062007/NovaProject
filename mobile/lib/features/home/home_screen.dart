@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/l10n.dart';
+import '../../core/router/routes.dart';
+import '../../core/theme/nova_colors.dart';
 import '../../core/theme/nova_tokens.dart';
 import '../../core/widgets/nova_card.dart';
 import '../../core/widgets/nova_states.dart';
@@ -44,6 +47,14 @@ class HomeScreen extends ConsumerWidget {
                       header: true,
                       child: Text(data == null ? '' : _greeting(l10n, data), style: text.headlineMedium, maxLines: 2),
                     ),
+                  ),
+                  IconButton(
+                    tooltip: l10n.aiAssistant,
+                    icon: ShaderMask(
+                      shaderCallback: NovaBrand.aurora.createShader,
+                      child: const Icon(Icons.auto_awesome_rounded, color: Colors.white),
+                    ),
+                    onPressed: () => context.push(Routes.assistant),
                   ),
                   if (data != null)
                     IconButton(

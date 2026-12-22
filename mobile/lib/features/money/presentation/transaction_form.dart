@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -49,7 +50,7 @@ class _TransactionFormState extends ConsumerState<TransactionForm> {
   late String? _walletId = widget.existing?.walletId;
   late String? _toWalletId = widget.existing?.transferWalletId;
   late String? _categoryId = widget.existing?.categoryId;
-  late DateTime _date = widget.existing?.occurredAt.toLocal() ?? DateTime.now();
+  late DateTime _date = widget.existing?.occurredAt.toLocal() ?? clock.now();
 
   /// Chosen once per form: a double tap or a retried request cannot book twice.
   final _createId = const Uuid().v7();

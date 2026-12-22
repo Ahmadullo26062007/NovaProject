@@ -75,7 +75,14 @@ class ApiClient {
 
   Future<ApiResult> get(String path, {Map<String, Object?>? query}) => _send(() => _dio.get<Object?>(path, queryParameters: query));
 
-  Future<ApiResult> post(String path, {Object? body}) => _send(() => _dio.post<Object?>(path, data: body));
+  /// [receiveTimeout] overrides the default 20 s for slow calls (an AI turn can take minutes).
+  Future<ApiResult> post(String path, {Object? body, Duration? receiveTimeout}) => _send(
+    () => _dio.post<Object?>(
+      path,
+      data: body,
+      options: receiveTimeout == null ? null : Options(receiveTimeout: receiveTimeout),
+    ),
+  );
 
   Future<ApiResult> patch(String path, {Object? body}) => _send(() => _dio.patch<Object?>(path, data: body));
 

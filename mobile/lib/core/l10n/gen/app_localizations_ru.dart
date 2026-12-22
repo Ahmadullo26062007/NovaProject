@@ -993,4 +993,96 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get assistantNewChat => 'Новый чат';
+
+  @override
+  String get assistantHistory => 'Чаты';
+
+  @override
+  String get assistantInputHint => 'Напишите сообщение…';
+
+  @override
+  String get assistantSend => 'Отправить';
+
+  @override
+  String get assistantEmptyTitle => 'С чего начнём?';
+
+  @override
+  String get assistantEmptyBody => 'Запишите расход, добавьте задачу или спросите баланс. Ничего не изменится без вашего подтверждения.';
+
+  @override
+  String get assistantSuggestBalance => 'Какой у меня баланс?';
+
+  @override
+  String get assistantSuggestSpending => 'На что я больше всего потратил в этом месяце?';
+
+  @override
+  String get assistantSuggestTask => 'Напомни завтра в 10 сходить к врачу';
+
+  @override
+  String get assistantThinking => 'Думаю…';
+
+  @override
+  String assistantUsage(int used, int limit) {
+    return 'Сегодня $used/$limit';
+  }
+
+  @override
+  String get assistantLimitReached => 'Дневной лимит сообщений AI исчерпан. Продолжите завтра или повысьте тариф.';
+
+  @override
+  String get assistantUnavailable => 'AI сейчас не ответил. Ваше сообщение сохранено — отправьте снова.';
+
+  @override
+  String get assistantNoHistory => 'Чатов пока нет';
+
+  @override
+  String get assistantUntitled => 'Без названия';
+
+  @override
+  String get assistantDeleteTitle => 'Удалить чат?';
+
+  @override
+  String get assistantDeleteBody => 'Чат исчезнет из истории. Подтверждённые действия останутся.';
+
+  @override
+  String get actionConfirm => 'Подтвердить';
+
+  @override
+  String get actionReject => 'Отклонить';
+
+  @override
+  String get actionEditTitle => 'Изменить предложение';
+
+  @override
+  String get actionExecuted => 'Выполнено';
+
+  @override
+  String get actionRejected => 'Отклонено';
+
+  @override
+  String get actionExpired => 'Срок истёк';
+
+  @override
+  String get actionFailed => 'Не выполнено';
+
+  @override
+  String get actionToolTransaction => 'Операция';
+
+  @override
+  String get actionToolTask => 'Новая задача';
+
+  @override
+  String get actionToolCompleteTask => 'Завершить задачу';
+
+  @override
+  String get actionToolContribute => 'Вклад в цель';
+
+  @override
+  String get actionToolOther => 'Действие';
+
+  @override
+  String get actionNeedsConfirm => 'Ждёт вашего подтверждения';
 }

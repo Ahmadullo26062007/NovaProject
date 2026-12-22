@@ -318,7 +318,7 @@ Qoidalar (barcha kanallar uchun bir xil — REST, AI, sync; `TransactionRules`):
 **Xatolar:** limit tugagan — `403 PLAN_LIMIT_REACHED` (`details: {limit:"ai_messages_per_day", allowed, resets_at}`);
 qaror qabul qilingan — `409 CONFLICT` (`details.status`); muddati o‘tgan (24 soat) — `410 ACTION_EXPIRED`;
 qayta validatsiya — `422` (taklif `pending` qoladi); provayder javob bermadi — `503 SERVICE_UNAVAILABLE`
-(yoki `429`), xabar limitdan qaytariladi. Begona suhbat/taklif — `404`.
+(yoki `429`): javobsiz qolgan foydalanuvchi xabari o‘chiriladi va limitdan qaytariladi — mijoz shu matnni qayta yuborishi mumkin. Begona suhbat/taklif — `404`.
 
 ### 2.9. Notifications va qurilmalar
 

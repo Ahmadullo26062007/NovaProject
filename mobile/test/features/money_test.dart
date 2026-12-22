@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nova/core/network/api_client.dart';
@@ -75,26 +76,35 @@ void main() {
       txJson('g4', category: _food, amount: '230000.00', occurredAt: '2026-12-19T10:00:00Z', note: 'Korzinka'),
     ];
 
-    testWidgets('transactions', (tester) async {
-      await pumpMoney(tester, {
-        'GET /analytics/summary': (_) =>
-            (200, ok({'currency': 'UZS', 'income': '9000000.00', 'expense': '1181000.00', 'net': '7819000.00'})),
-      }, base: baseRoutes(transactions: list));
-      tester.view.physicalSize = const Size(390, 844);
-      await tester.pumpAndSettle();
-      await expectLater(find.byType(MoneyScreen), matchesGoldenFile('goldens/money_transactions.png'));
-    });
+    // Day headers ("Bugun") and the form's default date depend on today: pin it.
+    final today = Clock.fixed(DateTime(2026, 12, 21, 12));
 
-    testWidgets('add form', (tester) async {
-      await pumpMoney(tester, {}, base: baseRoutes(transactions: list));
-      tester.view.physicalSize = const Size(390, 844);
-      await tester.tap(find.text('Qo‘shish'));
-      await tester.pumpAndSettle();
-      await tester.enterText(field('Summa'), '150000');
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Oziq-ovqat'));
-      await tester.pumpAndSettle();
-      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/money_add_form.png'));
-    });
+    testWidgets(
+      'transactions',
+      (tester) => withClock(today, () async {
+        await pumpMoney(tester, {
+          'GET /analytics/summary': (_) =>
+              (200, ok({'currency': 'UZS', 'income': '9000000.00', 'expense': '1181000.00', 'net': '7819000.00'})),
+        }, base: baseRoutes(transactions: list));
+        tester.view.physicalSize = const Size(390, 844);
+        await tester.pumpAndSettle();
+        await expectLater(find.byType(MoneyScreen), matchesGoldenFile('goldens/money_transactions.png'));
+      }),
+    );
+
+    testWidgets(
+      'add form',
+      (tester) => withClock(today, () async {
+        await pumpMoney(tester, {}, base: baseRoutes(transactions: list));
+        tester.view.physicalSize = const Size(390, 844);
+        await tester.tap(find.text('Qo‘shish'));
+        await tester.pumpAndSettle();
+        await tester.enterText(field('Summa'), '150000');
+        await tester.tap(find.widgetWithText(ChoiceChip, 'Oziq-ovqat'));
+        await tester.pumpAndSettle();
+        await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/money_add_form.png'));
+      }),
+    );
   });
 
   testWidgets('add an expense: validation, category, decimal-string amount, client id', (tester) async {

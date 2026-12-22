@@ -11,6 +11,9 @@ abstract final class Routes {
   static const planner = '/planner';
   static const goals = '/goals';
   static String goal(String id) => '$goals/$id';
+  static const assistant = '/assistant';
+  static const assistantHistory = '$assistant/history';
+  static String assistantChat(String id) => '$assistant/c/$id';
   static const gallery = '/gallery';
 
   /// Reachable without signing in (splash is handled separately).

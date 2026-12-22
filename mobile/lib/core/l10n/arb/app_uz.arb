@@ -497,5 +497,45 @@
         "type": "int"
       }
     }
-  }
+  },
+  "assistantNewChat": "Yangi suhbat",
+  "assistantHistory": "Suhbatlar",
+  "assistantInputHint": "Xabar yozing…",
+  "assistantSend": "Yuborish",
+  "assistantEmptyTitle": "Nimadan boshlaymiz?",
+  "assistantEmptyBody": "Xarajat yozing, vazifa qo‘shing yoki balansni so‘rang. Hech narsa siz tasdiqlamaguningizcha o‘zgarmaydi.",
+  "assistantSuggestBalance": "Balansim qancha?",
+  "assistantSuggestSpending": "Shu oy nimaga ko‘p sarfladim?",
+  "assistantSuggestTask": "Ertaga soat 10 da shifokorga borishni eslat",
+  "assistantThinking": "O‘ylayapman…",
+  "assistantUsage": "Bugun {used}/{limit}",
+  "@assistantUsage": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "assistantLimitReached": "Bugungi AI xabarlar limiti tugadi. Ertaga davom etishingiz yoki tarifni oshirishingiz mumkin.",
+  "assistantUnavailable": "AI hozir javob bera olmadi. Xabaringiz saqlanib qoldi — qayta yuboring.",
+  "assistantNoHistory": "Hali suhbatlar yo‘q",
+  "assistantUntitled": "Nomsiz suhbat",
+  "assistantDeleteTitle": "Suhbat o‘chirilsinmi?",
+  "assistantDeleteBody": "Suhbat tarixdan o‘chadi. Tasdiqlangan amallar o‘z joyida qoladi.",
+  "actionConfirm": "Tasdiqlash",
+  "actionReject": "Bekor qilish",
+  "actionEditTitle": "Taklifni tahrirlash",
+  "actionExecuted": "Bajarildi",
+  "actionRejected": "Bekor qilindi",
+  "actionExpired": "Muddati o‘tdi",
+  "actionFailed": "Bajarilmadi",
+  "actionToolTransaction": "Tranzaksiya",
+  "actionToolTask": "Yangi vazifa",
+  "actionToolCompleteTask": "Vazifani yakunlash",
+  "actionToolContribute": "Maqsadga hissa",
+  "actionToolOther": "Amal",
+  "actionNeedsConfirm": "Tasdiqlashingizni kutmoqda"
 }

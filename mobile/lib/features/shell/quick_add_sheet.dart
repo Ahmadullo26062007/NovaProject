@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/l10n.dart';
+import '../../core/router/routes.dart';
 import '../../core/theme/nova_colors.dart';
 import '../../core/theme/nova_tokens.dart';
 import '../goals/presentation/goal_form.dart';
 import '../money/presentation/transaction_form.dart';
 import '../planner/presentation/task_form.dart';
 
-/// The (+) sheet. Each entry opens its form once the module's screens exist.
+/// The (+) sheet: quick forms and the AI assistant.
 Future<void> showQuickAddSheet(BuildContext context) {
   final l10n = context.l10n;
   // Entries without an action yet show "Coming soon".
@@ -15,7 +17,7 @@ Future<void> showQuickAddSheet(BuildContext context) {
     (Icons.swap_vert_rounded, l10n.quickAddTransaction, () => showTransactionForm(context)),
     (Icons.check_circle_outline_rounded, l10n.quickAddTask, () => showTaskForm(context)),
     (Icons.flag_outlined, l10n.quickAddGoal, () => showGoalForm(context)),
-    (Icons.auto_awesome_rounded, l10n.aiAssistant, null),
+    (Icons.auto_awesome_rounded, l10n.aiAssistant, () => context.push(Routes.assistant)),
   ];
 
   return showModalBottomSheet<void>(

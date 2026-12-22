@@ -966,4 +966,96 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count days left', one: '1 day left', zero: 'Due today');
     return '$_temp0';
   }
+
+  @override
+  String get assistantNewChat => 'New chat';
+
+  @override
+  String get assistantHistory => 'Chats';
+
+  @override
+  String get assistantInputHint => 'Type a message…';
+
+  @override
+  String get assistantSend => 'Send';
+
+  @override
+  String get assistantEmptyTitle => 'How can I help?';
+
+  @override
+  String get assistantEmptyBody => 'Log an expense, add a task or ask about your balance. Nothing changes until you confirm it.';
+
+  @override
+  String get assistantSuggestBalance => 'What\'s my balance?';
+
+  @override
+  String get assistantSuggestSpending => 'What did I spend most on this month?';
+
+  @override
+  String get assistantSuggestTask => 'Remind me to see the doctor tomorrow at 10';
+
+  @override
+  String get assistantThinking => 'Thinking…';
+
+  @override
+  String assistantUsage(int used, int limit) {
+    return 'Today $used/$limit';
+  }
+
+  @override
+  String get assistantLimitReached => 'You\'ve used today\'s AI messages. Continue tomorrow or upgrade your plan.';
+
+  @override
+  String get assistantUnavailable => 'The assistant couldn\'t answer right now. Your message is kept — send it again.';
+
+  @override
+  String get assistantNoHistory => 'No chats yet';
+
+  @override
+  String get assistantUntitled => 'Untitled chat';
+
+  @override
+  String get assistantDeleteTitle => 'Delete this chat?';
+
+  @override
+  String get assistantDeleteBody => 'The chat is removed from history. Confirmed actions stay.';
+
+  @override
+  String get actionConfirm => 'Confirm';
+
+  @override
+  String get actionReject => 'Decline';
+
+  @override
+  String get actionEditTitle => 'Edit proposal';
+
+  @override
+  String get actionExecuted => 'Done';
+
+  @override
+  String get actionRejected => 'Declined';
+
+  @override
+  String get actionExpired => 'Expired';
+
+  @override
+  String get actionFailed => 'Failed';
+
+  @override
+  String get actionToolTransaction => 'Transaction';
+
+  @override
+  String get actionToolTask => 'New task';
+
+  @override
+  String get actionToolCompleteTask => 'Complete task';
+
+  @override
+  String get actionToolContribute => 'Goal contribution';
+
+  @override
+  String get actionToolOther => 'Action';
+
+  @override
+  String get actionNeedsConfirm => 'Waiting for your confirmation';
 }

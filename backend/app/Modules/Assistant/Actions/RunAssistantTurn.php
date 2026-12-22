@@ -49,7 +49,7 @@ final class RunAssistantTurn
         $last = AiMessage::query()->where('conversation_id', $conversation->id)->max('created_at');
         $this->clock = $last !== null && Carbon::parse($last)->gte(now()) ? Carbon::parse($last) : now();
 
-        $this->store($user, $conversation, ['role' => 'user', 'content' => $content]);
+        $question = $this->store($user, $conversation, ['role' => 'user', 'content' => $content]);
 
         $request = fn () => new LlmRequest(
             system: $this->context->system(),
@@ -64,7 +64,7 @@ final class RunAssistantTurn
         $final = null;
 
         for ($round = 1; $round <= $rounds; $round++) {
-            $response = $this->ask($user, $request(), $round === 1);
+            $response = $this->ask($user, $request(), $round === 1 ? $question : null);
             $assistant = $this->storeAssistant($user, $conversation, $response);
             $final = $assistant;
 
@@ -114,14 +114,20 @@ final class RunAssistantTurn
         return ['message' => $final, 'pending_actions' => $pending];
     }
 
-    private function ask(User $user, LlmRequest $request, bool $firstRound): LlmResponse
+    /**
+     * @param  AiMessage|null  $question  the user's message on the first round: if nothing was
+     *                                    answered yet, the turn is undone (message removed, usage
+     *                                    given back) so the client can simply send it again.
+     */
+    private function ask(User $user, LlmRequest $request, ?AiMessage $question): LlmResponse
     {
         try {
             return $this->llm->complete($request);
         } catch (LlmUnavailable $e) {
             // No user content and no secrets in the log line.
             Log::warning('assistant.provider_failed', ['provider' => $this->llm->name(), 'reason' => $e->getMessage()]);
-            if ($firstRound) {
+            if ($question !== null) {
+                $question->delete();
                 $this->usage->release($user);
             }
 

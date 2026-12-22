@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../home/dashboard_controller.dart';
@@ -20,9 +21,7 @@ final debtsProvider = FutureProvider.autoDispose.family<List<Debt>, bool>(
   (ref, open) => ref.watch(moneyRepositoryProvider).debts(open: open),
 );
 
-final monthTotalsProvider = FutureProvider.autoDispose<MonthTotals>(
-  (ref) => ref.watch(moneyRepositoryProvider).monthTotals(DateTime.now()),
-);
+final monthTotalsProvider = FutureProvider.autoDispose<MonthTotals>((ref) => ref.watch(moneyRepositoryProvider).monthTotals(clock.now()));
 
 /// After any money write: everything that shows balances or totals reloads.
 void invalidateMoney(WidgetRef ref) {

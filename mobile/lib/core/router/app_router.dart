@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/assistant/assistant_screen.dart';
+import '../../features/assistant/conversations_screen.dart';
 import '../../features/auth/data/otp_ticket.dart';
 import '../../features/auth/presentation/auth_controller.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
@@ -55,6 +57,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.reset,
         redirect: needsArgs,
         builder: (_, s) => ResetPasswordScreen(args: s.extra! as VerifyArgs),
+      ),
+      // AI chat sits above the shell (full screen, reachable from every tab).
+      GoRoute(
+        path: Routes.assistant,
+        builder: (_, _) => const AssistantScreen(),
+        routes: [
+          GoRoute(path: 'history', builder: (_, _) => const ConversationsScreen()),
+          GoRoute(
+            path: 'c/:id',
+            builder: (_, s) => AssistantScreen(key: ValueKey(s.pathParameters['id']), conversationId: s.pathParameters['id']),
+          ),
+        ],
       ),
       if (kDebugMode) GoRoute(path: Routes.gallery, builder: (_, _) => const GalleryScreen()),
       StatefulShellRoute.indexedStack(
