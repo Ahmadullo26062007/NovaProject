@@ -20,11 +20,13 @@ use App\Modules\Assistant\Tools\Read\ListGoals;
 use App\Modules\Assistant\Tools\Read\ListHabits;
 use App\Modules\Assistant\Tools\Read\ListTasks;
 use App\Modules\Assistant\Tools\Read\ListTransactions;
+use App\Modules\Assistant\Tools\Read\SearchMemory;
 use App\Modules\Assistant\Tools\ToolRegistry;
 use App\Modules\Assistant\Tools\Write\CompleteTask;
 use App\Modules\Assistant\Tools\Write\ContributeToGoal;
 use App\Modules\Assistant\Tools\Write\CreateTask;
 use App\Modules\Assistant\Tools\Write\CreateTransaction;
+use App\Modules\Assistant\Tools\Write\SaveNoteTool;
 use App\Support\Http\Routing\OwnedBinding;
 use App\Support\Modules\ModuleServiceProvider;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -52,11 +54,13 @@ final class AssistantServiceProvider extends ModuleServiceProvider
         ListCategories::class,
         ListGoals::class,
         ListHabits::class,
+        SearchMemory::class,
         ListTasks::class,
         ListTransactions::class,
         CompleteTask::class,
         ContributeToGoal::class,
         CreateTask::class,
+        SaveNoteTool::class,
         CreateTransaction::class,
     ];
 

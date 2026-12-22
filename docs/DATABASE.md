@@ -357,7 +357,11 @@ is_archived, revision, created_at, updated_at, deleted_at`
 #### `notes`
 `id, user_id, type (text|voice|document|link), title, content text (**encrypted at rest**, Laravel
 `encrypted` cast), url, file_path, mime_type, size_bytes, tags jsonb (GIN), is_pinned,
-revision, timestamps, deleted_at`. Keyin: `embedding vector(1024)` (pgvector, HNSW).
+revision, timestamps, deleted_at, content_hash char(64), embedded_at`.
+- `embedding vector(1024)` + `notes_embedding_hnsw` (cosine) — **faqat pgvector o‘rnatilgan serverda** qo‘shiladi; migratsiya `pg_available_extensions` ni tekshiradi. Docker image: `pgvector/pgvector:pg17`.
+- `content_hash` — embedding qilingan matnning HMAC'i (`APP_KEY` bilan). Matnning o‘zi emas: o‘zgarmagan qayd qayta embed qilinmaydi.
+- Model bu ustunni oddiy so‘rovlarda yuklamaydi (`Note::COLUMNS`, global scope `without_embedding`).
+- `notes` change feed'ga hali kirmaydi (Memory onlayn ishlaydi).
 
 ### 3.7. AI
 

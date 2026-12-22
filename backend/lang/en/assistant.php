@@ -27,5 +27,6 @@ return [
         'reminder' => 'Reminder',
         'complete_task' => 'Mark as done',
         'contribute' => 'Transfer to goal',
+        'note' => 'Note',
     ],
 ];

@@ -21,6 +21,8 @@ import '../../features/home/home_screen.dart';
 import '../../features/money/money_screen.dart';
 import '../../features/habits/habit_detail_screen.dart';
 import '../../features/habits/habits_screen.dart';
+import '../../features/memory/memory_screen.dart';
+import '../../features/memory/note_editor_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
 import '../../features/sync/sync_screen.dart';
 import '../../features/planner/planner_screen.dart';
@@ -83,6 +85,17 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: ':id',
             builder: (_, s) => HabitDetailScreen(id: s.pathParameters['id']!),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: Routes.memory,
+        builder: (_, _) => const MemoryScreen(),
+        routes: [
+          GoRoute(path: 'new', builder: (_, _) => const NoteEditorScreen()),
+          GoRoute(
+            path: ':id',
+            builder: (_, s) => NoteEditorScreen(id: s.pathParameters['id']),
           ),
         ],
       ),

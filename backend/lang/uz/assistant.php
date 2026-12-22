@@ -27,5 +27,6 @@ return [
         'reminder' => 'Eslatma',
         'complete_task' => 'Bajarildi deb belgilash',
         'contribute' => 'Maqsadga o‘tkazma',
+        'note' => 'Qayd',
     ],
 ];

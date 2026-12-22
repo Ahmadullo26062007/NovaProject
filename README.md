@@ -51,7 +51,8 @@ make help            # barcha buyruqlar
 | 16. Notifications | ✅ (FCM kaliti kutilmoqda) |
 | 17. Offline sync | ✅ |
 | 18. Habits | ✅ |
-| 19. Memory | ⏳ keyingi |
+| 19. Memory | ✅ (semantik qidiruv: pgvector + provayder kaliti kutilmoqda) |
+| 20. Test va xavfsizlik auditi | ⏳ keyingi |
 
 ### Mobil ilovani ishga tushirish
 

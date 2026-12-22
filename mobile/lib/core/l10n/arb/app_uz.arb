@@ -655,5 +655,27 @@
         "type": "int"
       }
     }
-  }
+  },
+  "memoryTitle": "Xotira",
+  "memorySearchHint": "Qaydlardan qidirish",
+  "memoryEmptyTitle": "Hali qayd yo‘q",
+  "memoryEmptyBody": "Fikrlar, havolalar va muhim narsalarni saqlang — keyin qidiruv yoki AI topib beradi.",
+  "memoryUpgrade": "Xotira Pro tarifida. Eski qaydlaringizni ko‘rish, qidirish va o‘chirish mumkin.",
+  "memoryNoResults": "Hech narsa topilmadi",
+  "memoryNew": "Yangi qayd",
+  "memoryAll": "Hammasi",
+  "noteTitleLabel": "Sarlavha",
+  "noteContentLabel": "Matn",
+  "noteUrlLabel": "Havola",
+  "noteTagsLabel": "Teg qo‘shish",
+  "noteTagAdd": "Qo‘shish",
+  "noteTypeText": "Qayd",
+  "noteTypeLink": "Havola",
+  "notePin": "Tepaga qadash",
+  "noteUnpin": "Qadashni olish",
+  "notePinned": "Qadalgan",
+  "noteEmptyError": "Sarlavha yoki matn kiriting",
+  "noteUrlInvalid": "To‘g‘ri havola kiriting (https://…)",
+  "noteDeleteTitle": "Qayd o‘chirilsinmi?",
+  "noteDeleteBody": "Qayd ro‘yxatdan va qidiruvdan olib tashlanadi."
 }

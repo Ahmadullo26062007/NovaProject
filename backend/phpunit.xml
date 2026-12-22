@@ -33,6 +33,8 @@
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="NOVA_PUSH_DRIVER" value="none"/>
+        <env name="NOVA_EMBEDDINGS_DRIVER" value="none"/>
+        <env name="VOYAGE_API_KEY" value=""/>
         <env name="FCM_CREDENTIALS" value=""/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>

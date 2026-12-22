@@ -18,6 +18,9 @@ abstract final class Routes {
   static const sync = '/sync';
   static const habits = '/habits';
   static String habit(String id) => '$habits/$id';
+  static const memory = '/memory';
+  static const noteNew = '/memory/new';
+  static String note(String id) => '$memory/$id';
   static const gallery = '/gallery';
 
   /// Reachable without signing in (splash is handled separately).

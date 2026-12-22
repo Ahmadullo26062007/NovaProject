@@ -2432,6 +2432,138 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Bugun {done}/{total}'**
   String habitsToday(int done, int total);
+
+  /// No description provided for @memoryTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xotira'**
+  String get memoryTitle;
+
+  /// No description provided for @memorySearchHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qaydlardan qidirish'**
+  String get memorySearchHint;
+
+  /// No description provided for @memoryEmptyTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali qayd yo‘q'**
+  String get memoryEmptyTitle;
+
+  /// No description provided for @memoryEmptyBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Fikrlar, havolalar va muhim narsalarni saqlang — keyin qidiruv yoki AI topib beradi.'**
+  String get memoryEmptyBody;
+
+  /// No description provided for @memoryUpgrade.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xotira Pro tarifida. Eski qaydlaringizni ko‘rish, qidirish va o‘chirish mumkin.'**
+  String get memoryUpgrade;
+
+  /// No description provided for @memoryNoResults.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hech narsa topilmadi'**
+  String get memoryNoResults;
+
+  /// No description provided for @memoryNew.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi qayd'**
+  String get memoryNew;
+
+  /// No description provided for @memoryAll.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hammasi'**
+  String get memoryAll;
+
+  /// No description provided for @noteTitleLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sarlavha'**
+  String get noteTitleLabel;
+
+  /// No description provided for @noteContentLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Matn'**
+  String get noteContentLabel;
+
+  /// No description provided for @noteUrlLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Havola'**
+  String get noteUrlLabel;
+
+  /// No description provided for @noteTagsLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Teg qo‘shish'**
+  String get noteTagsLabel;
+
+  /// No description provided for @noteTagAdd.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qo‘shish'**
+  String get noteTagAdd;
+
+  /// No description provided for @noteTypeText.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qayd'**
+  String get noteTypeText;
+
+  /// No description provided for @noteTypeLink.
+  ///
+  /// In uz, this message translates to:
+  /// **'Havola'**
+  String get noteTypeLink;
+
+  /// No description provided for @notePin.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tepaga qadash'**
+  String get notePin;
+
+  /// No description provided for @noteUnpin.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qadashni olish'**
+  String get noteUnpin;
+
+  /// No description provided for @notePinned.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qadalgan'**
+  String get notePinned;
+
+  /// No description provided for @noteEmptyError.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sarlavha yoki matn kiriting'**
+  String get noteEmptyError;
+
+  /// No description provided for @noteUrlInvalid.
+  ///
+  /// In uz, this message translates to:
+  /// **'To‘g‘ri havola kiriting (https://…)'**
+  String get noteUrlInvalid;
+
+  /// No description provided for @noteDeleteTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qayd o‘chirilsinmi?'**
+  String get noteDeleteTitle;
+
+  /// No description provided for @noteDeleteBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qayd ro‘yxatdan va qidiruvdan olib tashlanadi.'**
+  String get noteDeleteBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

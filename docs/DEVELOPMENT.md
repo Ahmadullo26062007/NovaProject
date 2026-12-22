@@ -248,6 +248,13 @@ mobile/lib/
   - `HabitForm`: nom, har kuni yoki hafta kunlari, kunlik maqsad, eslatma vaqti, belgi va rang.
 - Free tarifda banner chiqadi, "Yangi odat" tugmasi va belgilash o‘chadi. Home'dagi "Odatlar" kartasi va Quick add'dagi "Odatlar" bandi; `habit_reminder` bildirishnomasi `/habits` ni ochadi.
 
+### 4.1.10. Bosqich 19 — Flutter Xotira
+
+- `features/memory`:
+  - `MemoryScreen` (`/memory`): qidiruv maydoni (350 ms debounce, ≥2 belgi), teglar bo‘yicha filtr, qadalganlar tepada.
+  - `NoteEditorScreen` (`/memory/new`, `/memory/:id`): matn yoki havola, teglar (server bilan bir xil normallashtiriladi), qadash, o‘chirish.
+- Pro bo‘lmasa: banner chiqadi, qaydlar faqat o‘qiladi, "Yangi qayd" yashiriladi; o‘chirish mumkin. Kirish nuqtasi — Quick add → "Xotira".
+
 ### 4.2. Paketlar
 
 | Paket | Maqsad |
@@ -371,7 +378,7 @@ User → POST /ai/pending-actions/{id}/confirm → Action (REST bilan bir xil) �
 | Prompt | `Prompts/system.md`, `Support/AssistantContext.php` | Statik prompt (hamma uchun bir xil → keshlanadi) + kichik kontekst (sana, TZ, valyuta, til) |
 
 **Tool'lar.** Read: `get_balances`, `get_spending_summary`, `list_transactions`, `list_categories`, `list_tasks`,
-`list_goals`, `list_habits`. Write (faqat pending): `create_transaction` (income/expense — transfer yo‘q), `create_task`
+`list_goals`, `list_habits`, `search_memory`. Write (faqat pending): `create_transaction` (income/expense — transfer yo‘q), `create_task`, `save_note`
 (+ ixtiyoriy `remind_at`), `complete_task`, `contribute_to_goal`.
 
 **Anthropic sozlamalari** (`config/nova.php` → `ai.anthropic`, `.env`):
@@ -412,6 +419,16 @@ ikki marta tasdiqlash (409), limitlar, provider xatosi; izolyatsiya (har endpoin
 - `Actions/SaveHabit`, `DeleteHabit`, `LogHabit` (odat qatori `FOR UPDATE` bilan qulflanadi; `(habit_id, logged_on)` unique — o‘chirilgan belgi qayta belgilanganda tiklanadi), `SendHabitReminders`.
 - `Support/HabitAccess` — tarif (`plans.features.habits`). REST, AI (`list_habits`, faqat o‘qish) va dashboard bir xil manbadan foydalanadi.
 - Offline: `habits`, `habit_logs` change feed'da bor (o‘qish). Offline belgilash keyingi iteratsiyada (`PUT` mutlaq son bo‘lgani uchun outbox'ga oson qo‘shiladi).
+
+### 7.4. Memory (bosqich 19)
+
+- `Actions/SaveNote`, `DeleteNote`. `Support/MemoryAccess` — tarif (`plans.features.memory`, faqat Pro).
+- `Support/MemorySearch`: so‘z bo‘yicha qidiruv (matn shifrlangani uchun PHP'da, chegaralangan) + ixtiyoriy semantik qidiruv (`VectorStore`, pgvector `<=>`). So‘rov faqat `user_id = ?` bilan ishlaydi.
+- `Embeddings/EmbeddingProvider`: `NullEmbeddings` (standart) yoki `VoyageEmbeddings` (`NOVA_EMBEDDINGS_DRIVER=voyage`, `VOYAGE_API_KEY`). Matn va kalit log'larga yozilmaydi.
+- `Jobs/EmbedNote` — saqlangandan keyin navbatda (`afterCommit`), matn o‘zgarmagan bo‘lsa (`content_hash`) o‘tkazib yuboriladi. `php artisan nova:memory:embed` — eski qaydlarni navbatga qo‘yadi.
+- **Maxfiylik:** provayder yoqilsa, qayd matni embedding uchun tashqi xizmatga yuboriladi. Prod'da yoqishdan oldin bu maxfiylik siyosatida aytilishi kerak.
+- AI: `search_memory` (o‘qish, faqat qisqa parcha qaytaradi) va `save_note` (yozish → `ai_pending_actions`, tasdiqsiz saqlanmaydi).
+- pgvector'ni lokalda yoqish: `docker-compose.yml` da `image: pgvector/pgvector:pg17`, keyin `php artisan migrate:fresh` (yoki ustunni qo‘lda qo‘shish). Semantik yo‘l (`VectorStore`, `EmbedNote`) CI'da pgvector bilan tekshirilishi kerak — lokal `postgres:17-alpine` da extension yo‘q.
 
 ---
 

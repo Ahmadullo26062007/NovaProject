@@ -1279,4 +1279,70 @@ class AppLocalizationsRu extends AppLocalizations {
   String habitsToday(int done, int total) {
     return 'Сегодня $done/$total';
   }
+
+  @override
+  String get memoryTitle => 'Память';
+
+  @override
+  String get memorySearchHint => 'Поиск по заметкам';
+
+  @override
+  String get memoryEmptyTitle => 'Заметок пока нет';
+
+  @override
+  String get memoryEmptyBody => 'Сохраняйте мысли, ссылки и важное — потом поиск или AI найдут.';
+
+  @override
+  String get memoryUpgrade => 'Память доступна в тарифе Pro. Старые заметки можно смотреть, искать и удалять.';
+
+  @override
+  String get memoryNoResults => 'Ничего не найдено';
+
+  @override
+  String get memoryNew => 'Новая заметка';
+
+  @override
+  String get memoryAll => 'Все';
+
+  @override
+  String get noteTitleLabel => 'Заголовок';
+
+  @override
+  String get noteContentLabel => 'Текст';
+
+  @override
+  String get noteUrlLabel => 'Ссылка';
+
+  @override
+  String get noteTagsLabel => 'Добавить тег';
+
+  @override
+  String get noteTagAdd => 'Добавить';
+
+  @override
+  String get noteTypeText => 'Заметка';
+
+  @override
+  String get noteTypeLink => 'Ссылка';
+
+  @override
+  String get notePin => 'Закрепить';
+
+  @override
+  String get noteUnpin => 'Открепить';
+
+  @override
+  String get notePinned => 'Закреплено';
+
+  @override
+  String get noteEmptyError => 'Введите заголовок или текст';
+
+  @override
+  String get noteUrlInvalid => 'Введите корректную ссылку (https://…)';
+
+  @override
+  String get noteDeleteTitle => 'Удалить заметку?';
+
+  @override
+  String get noteDeleteBody => 'Заметка исчезнет из списка и поиска.';
 }

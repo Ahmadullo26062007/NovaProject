@@ -1253,4 +1253,70 @@ class AppLocalizationsUz extends AppLocalizations {
   String habitsToday(int done, int total) {
     return 'Bugun $done/$total';
   }
+
+  @override
+  String get memoryTitle => 'Xotira';
+
+  @override
+  String get memorySearchHint => 'Qaydlardan qidirish';
+
+  @override
+  String get memoryEmptyTitle => 'Hali qayd yo‘q';
+
+  @override
+  String get memoryEmptyBody => 'Fikrlar, havolalar va muhim narsalarni saqlang — keyin qidiruv yoki AI topib beradi.';
+
+  @override
+  String get memoryUpgrade => 'Xotira Pro tarifida. Eski qaydlaringizni ko‘rish, qidirish va o‘chirish mumkin.';
+
+  @override
+  String get memoryNoResults => 'Hech narsa topilmadi';
+
+  @override
+  String get memoryNew => 'Yangi qayd';
+
+  @override
+  String get memoryAll => 'Hammasi';
+
+  @override
+  String get noteTitleLabel => 'Sarlavha';
+
+  @override
+  String get noteContentLabel => 'Matn';
+
+  @override
+  String get noteUrlLabel => 'Havola';
+
+  @override
+  String get noteTagsLabel => 'Teg qo‘shish';
+
+  @override
+  String get noteTagAdd => 'Qo‘shish';
+
+  @override
+  String get noteTypeText => 'Qayd';
+
+  @override
+  String get noteTypeLink => 'Havola';
+
+  @override
+  String get notePin => 'Tepaga qadash';
+
+  @override
+  String get noteUnpin => 'Qadashni olish';
+
+  @override
+  String get notePinned => 'Qadalgan';
+
+  @override
+  String get noteEmptyError => 'Sarlavha yoki matn kiriting';
+
+  @override
+  String get noteUrlInvalid => 'To‘g‘ri havola kiriting (https://…)';
+
+  @override
+  String get noteDeleteTitle => 'Qayd o‘chirilsinmi?';
+
+  @override
+  String get noteDeleteBody => 'Qayd ro‘yxatdan va qidiruvdan olib tashlanadi.';
 }

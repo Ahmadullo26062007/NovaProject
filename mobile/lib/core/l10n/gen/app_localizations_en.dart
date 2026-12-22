@@ -1252,4 +1252,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String habitsToday(int done, int total) {
     return 'Today $done/$total';
   }
+
+  @override
+  String get memoryTitle => 'Memory';
+
+  @override
+  String get memorySearchHint => 'Search notes';
+
+  @override
+  String get memoryEmptyTitle => 'No notes yet';
+
+  @override
+  String get memoryEmptyBody => 'Save thoughts, links and important things — search or AI will find them later.';
+
+  @override
+  String get memoryUpgrade => 'Memory is on the Pro plan. You can still view, search and delete your old notes.';
+
+  @override
+  String get memoryNoResults => 'Nothing found';
+
+  @override
+  String get memoryNew => 'New note';
+
+  @override
+  String get memoryAll => 'All';
+
+  @override
+  String get noteTitleLabel => 'Title';
+
+  @override
+  String get noteContentLabel => 'Text';
+
+  @override
+  String get noteUrlLabel => 'Link';
+
+  @override
+  String get noteTagsLabel => 'Add tag';
+
+  @override
+  String get noteTagAdd => 'Add';
+
+  @override
+  String get noteTypeText => 'Note';
+
+  @override
+  String get noteTypeLink => 'Link';
+
+  @override
+  String get notePin => 'Pin';
+
+  @override
+  String get noteUnpin => 'Unpin';
+
+  @override
+  String get notePinned => 'Pinned';
+
+  @override
+  String get noteEmptyError => 'Enter a title or text';
+
+  @override
+  String get noteUrlInvalid => 'Enter a valid link (https://…)';
+
+  @override
+  String get noteDeleteTitle => 'Delete note?';
+
+  @override
+  String get noteDeleteBody => 'The note will disappear from the list and search.';
 }

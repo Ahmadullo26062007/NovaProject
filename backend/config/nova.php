@@ -115,6 +115,27 @@ return [
         ],
     ],
 
+    /*
+    | Memory (stage 19). Semantic search needs both pgvector in PostgreSQL (the notes.embedding
+    | column exists) and an embeddings provider; otherwise keyword search is used.
+    | Note text is sent to the provider only when it is configured (privacy: docs/DEVELOPMENT.md §7.4).
+    */
+    'memory' => [
+        'embeddings' => [
+            'driver' => env('NOVA_EMBEDDINGS_DRIVER', 'none'), // none | voyage
+            'voyage' => [
+                'api_key' => env('VOYAGE_API_KEY'),
+                'model' => env('VOYAGE_MODEL', 'voyage-3.5'),
+                'url' => 'https://api.voyageai.com/v1/embeddings',
+                'timeout' => 10,
+            ],
+            'dimensions' => 1024,
+        ],
+        'min_similarity' => 0.35,
+        'keyword_scan_limit' => 2000,
+        'max_content' => 20000,
+    ],
+
     'notifications' => [
         // A reminder found later than this (scheduler was down) goes to history without a push.
         'stale_after_minutes' => 360,

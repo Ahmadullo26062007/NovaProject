@@ -409,6 +409,27 @@ Streak qoidalari (`Habits/Support/StreakCalculator`) — foydalanuvchi vaqt zona
 
 Eslatma: `reminder_time` → `nova:habits:remind` (har daqiqa). Bugun rejada bo‘lsa va hali bajarilmagan bo‘lsa yuboriladi; kuniga bitta (`dedup_key habit:{id}:{sana}`). Tarif tushirilsa, eslatmalar to‘xtaydi.
 
+### 2.13. Memory ✅ (bosqich 19)
+
+Pro funksiyasi. Yaratish va tahrirlash Free/Plus'da → **426 `UPGRADE_REQUIRED`** `details:{feature:"memory"}`. Ko‘rish, qidirish va o‘chirish har doim mumkin.
+Hozircha `text` va `link` turlari; `voice` va `document` fayl saqlash bilan keyinroq keladi.
+
+| Metod | Yo‘l | | Izoh |
+|---|---|---|---|
+| GET | `/notes?filter[tag]&filter[pinned]&filter[type]&per_page&cursor` | 🔒 | qadalganlar birinchi, keyin eng yangilari + `meta.plan_allows` |
+| POST | `/notes` | 🔒 | `{id?, type: text\|link, title?, content?, url?, tags?: [≤10], is_pinned?}`. `text` uchun sarlavha yoki matn shart; `link` uchun `url` (faqat http/https). Matn ≤ 20 000 belgi |
+| GET | `/notes/{id}` | 🔒 | |
+| PATCH | `/notes/{id}` | 🔒 | `type` o‘zgarmaydi; `base_revision` → 409 |
+| DELETE | `/notes/{id}` | 🔒 | soft delete |
+| GET | `/notes/search?q&tag&limit` | 🔒 | `[{note, match: keyword\|semantic, snippet}]`, `meta.mode`. 30/daqiqa |
+| GET | `/notes/tags` | 🔒 | `[{tag, count}]`, ko‘pi birinchi |
+
+Qoidalar:
+- Teglar normallanadi: `#` olib tashlanadi, kichik harf, apostrof bitta shaklga (`o‘ o' oʻ` → `o'`), bo‘shliq → `-`, takrorlar olib tashlanadi.
+- `content` bazada **shifrlangan** (Laravel `encrypted`). Shuning uchun so‘z bo‘yicha qidiruv PHP'da, faqat shu foydalanuvchining oxirgi 2000 qaydi ustida ishlaydi. Har bir so‘z mos kelishi shart; vazn: sarlavha 3, teg 2, matn 1.
+- Semantik qidiruv (`meta.mode = semantic`) ikki shart bajarilganda yoqiladi: PostgreSQL'da pgvector bor (`notes.embedding vector(1024)`, HNSW) va embeddings provayderi sozlangan (`NOVA_EMBEDDINGS_DRIVER=voyage`). Natijalar so‘z bo‘yicha topilganlar bilan birlashtiriladi: aniq moslik doim yuqorida. Provayder ishlamasa, so‘z bo‘yicha qidiruv ishlayveradi.
+- Audit'ga matn yozilmaydi, faqat o‘zgargan maydon nomlari.
+
 ### 2.11. Subscription
 
 | Metod | Yo‘l | | Izoh |
