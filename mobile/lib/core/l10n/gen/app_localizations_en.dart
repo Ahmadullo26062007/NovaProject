@@ -1595,4 +1595,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assistantVoiceLanguageMissing => 'Speech recognition for this language is not installed — the device language is used.';
+
+  @override
+  String get assistantSpeak => 'Read aloud';
+
+  @override
+  String get assistantSpeakStop => 'Stop reading';
+
+  @override
+  String get assistantSpeakLanguageMissing => 'No voice for this language is installed — the reply is read with the device voice.';
 }

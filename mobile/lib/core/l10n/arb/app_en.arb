@@ -497,5 +497,8 @@
   "assistantVoiceStop": "Stop",
   "assistantVoiceUpgrade": "The voice assistant is part of the Pro plan.",
   "assistantVoiceUnavailable": "Speech recognition is not available on this device.",
-  "assistantVoiceLanguageMissing": "Speech recognition for this language is not installed — the device language is used."
+  "assistantVoiceLanguageMissing": "Speech recognition for this language is not installed — the device language is used.",
+  "assistantSpeak": "Read aloud",
+  "assistantSpeakStop": "Stop reading",
+  "assistantSpeakLanguageMissing": "No voice for this language is installed — the reply is read with the device voice."
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +15,7 @@ import '../account/data/account_repository.dart';
 import 'data/assistant_models.dart';
 import 'data/assistant_repository.dart';
 import 'data/speech_input.dart';
+import 'data/speech_output.dart';
 import 'presentation/chat_widgets.dart';
 
 /// AI chat. A new chat ([conversationId] null) is created on the server with the first message.
@@ -54,6 +57,13 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   bool? _voiceAllowed;
   late final SpeechInput _speech = ref.read(speechInputProvider);
 
+  /// Read-aloud: the reply being read, and whether the next reply is read by itself (its question
+  /// was dictated).
+  String? _speakingId;
+  bool _replyAloud = false;
+  bool _speakLanguageWarned = false;
+  late final SpeechOutput _voice = ref.read(speechOutputProvider);
+
   @override
   void initState() {
     super.initState();
@@ -70,16 +80,8 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     final l10n = context.l10n;
     final languageCode = Localizations.localeOf(context).languageCode;
     try {
-      // Voice is a Pro feature (plan.features.voice); checked once per screen.
-      _voiceAllowed ??= (await ref.read(accountRepositoryProvider).subscription()).plan.features['voice'] ?? false;
-      if (!mounted) return;
-      if (_voiceAllowed != true) {
-        _snack(
-          l10n.assistantVoiceUpgrade,
-          action: SnackBarAction(label: l10n.plansTitle, onPressed: () => context.push(Routes.plans)),
-        );
-        return;
-      }
+      if (!await _voicePlan()) return;
+      await _stopSpeaking();
       final problem = await speech.prepare();
       if (!mounted) return;
       if (problem != null) {
@@ -91,6 +93,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
       final base = _input.text.trimRight();
       setState(() {
         _listening = true;
+        _replyAloud = true;
         _dictationBase = base.isEmpty ? '' : '$base ';
       });
       await speech.listen(
@@ -115,6 +118,54 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     }
   }
 
+  /// Voice (dictation and read-aloud) is a Pro feature (plan.features.voice); checked once per
+  /// screen. Shows the upgrade hint when it is not in the plan.
+  Future<bool> _voicePlan() async {
+    _voiceAllowed ??= (await ref.read(accountRepositoryProvider).subscription()).plan.features['voice'] ?? false;
+    if (!mounted) return false;
+    if (_voiceAllowed != true) {
+      final l10n = context.l10n;
+      _snack(
+        l10n.assistantVoiceUpgrade,
+        action: SnackBarAction(label: l10n.plansTitle, onPressed: () => context.push(Routes.plans)),
+      );
+      return false;
+    }
+    return true;
+  }
+
+  /// Starts reading [message] aloud, or stops it when it is the one being read.
+  Future<void> _toggleSpeak(ChatMessage message) async {
+    if (_speakingId == message.id) return _stopSpeaking();
+    final languageCode = Localizations.localeOf(context).languageCode;
+    try {
+      if (!await _voicePlan()) return;
+      if (!_speakLanguageWarned && !await _voice.supports(languageCode)) {
+        _speakLanguageWarned = true;
+        if (mounted) _snack(context.l10n.assistantSpeakLanguageMissing);
+      }
+      if (!mounted) return;
+      setState(() => _speakingId = message.id);
+      await _voice.speak(
+        message.content,
+        languageCode: languageCode,
+        onDone: () {
+          if (mounted && _speakingId == message.id) setState(() => _speakingId = null);
+        },
+      );
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _speakingId = null);
+      _snack(NovaErrorState.messageFor(context, e));
+    }
+  }
+
+  Future<void> _stopSpeaking() async {
+    if (_speakingId == null) return;
+    setState(() => _speakingId = null);
+    await _voice.stop();
+  }
+
   void _snack(String message, {SnackBarAction? action}) => ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(message), action: action));
@@ -124,6 +175,10 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     if (_listening) {
       _listening = false;
       _speech.cancel();
+    }
+    if (_speakingId != null) {
+      _speakingId = null;
+      _voice.stop();
     }
     _input.dispose();
     _scroll.dispose();
@@ -174,6 +229,10 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
       _listening = false;
       await _speech.cancel();
     }
+    // A dictated question gets its reply read aloud; a suggestion or typed text does not.
+    final aloud = _replyAloud && preset == null;
+    _replyAloud = false;
+    await _stopSpeaking();
     final repo = ref.read(assistantRepositoryProvider);
     final now = DateTime.now();
     final local = ChatMessage(id: 'local-${now.microsecondsSinceEpoch}', isUser: true, content: text, createdAt: now);
@@ -217,6 +276,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
         _usage = done.usage;
       });
       ref.invalidate(conversationsProvider);
+      if (aloud && _speakOn) unawaited(_toggleSpeak(done.reply));
     } on ApiException catch (e) {
       if (!mounted) return;
       final l10n = context.l10n;
@@ -314,6 +374,8 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     );
   }
 
+  bool get _speakOn => ref.read(speechOutputSupportedProvider);
+
   Widget _body() {
     if (_loading) return const Center(child: CircularProgressIndicator());
     if (_loadError != null) return NovaErrorState(error: _loadError!, onRetry: _load);
@@ -343,7 +405,13 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
           );
         }
         final message = _messages[index];
-        return MessageBubble(key: ValueKey(message.id), message: message, onActionChanged: _updateAction);
+        return MessageBubble(
+          key: ValueKey(message.id),
+          message: message,
+          onActionChanged: _updateAction,
+          speaking: _speakingId == message.id,
+          onSpeak: _speakOn && !message.isUser ? () => _toggleSpeak(message) : null,
+        );
       },
     );
   }

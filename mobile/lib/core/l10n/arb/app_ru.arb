@@ -497,5 +497,8 @@
   "assistantVoiceStop": "Остановить",
   "assistantVoiceUpgrade": "Голосовой помощник доступен в тарифе Pro.",
   "assistantVoiceUnavailable": "На этом устройстве нет распознавания речи.",
-  "assistantVoiceLanguageMissing": "Для этого языка распознавание речи не установлено — используется язык устройства."
+  "assistantVoiceLanguageMissing": "Для этого языка распознавание речи не установлено — используется язык устройства.",
+  "assistantSpeak": "Прочитать вслух",
+  "assistantSpeakStop": "Остановить чтение",
+  "assistantSpeakLanguageMissing": "Для этого языка на телефоне нет голоса — ответ читается голосом устройства."
 }

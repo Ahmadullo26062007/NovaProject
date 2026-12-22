@@ -826,5 +826,8 @@
   "assistantVoiceStop": "To‘xtatish",
   "assistantVoiceUpgrade": "Ovozli yordamchi Pro tarifida.",
   "assistantVoiceUnavailable": "Bu qurilmada nutqni aniqlash xizmati yo‘q.",
-  "assistantVoiceLanguageMissing": "Telefoningizda bu til uchun nutqni aniqlash o‘rnatilmagan — qurilma tili ishlatiladi."
+  "assistantVoiceLanguageMissing": "Telefoningizda bu til uchun nutqni aniqlash o‘rnatilmagan — qurilma tili ishlatiladi.",
+  "assistantSpeak": "Ovoz chiqarib o‘qish",
+  "assistantSpeakStop": "O‘qishni to‘xtatish",
+  "assistantSpeakLanguageMissing": "Telefoningizda bu til uchun ovoz o‘rnatilmagan — javob qurilma ovozida o‘qiladi."
 }

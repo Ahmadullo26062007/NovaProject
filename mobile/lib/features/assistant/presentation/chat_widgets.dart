@@ -9,12 +9,15 @@ import '../../../core/theme/nova_tokens.dart';
 import '../data/assistant_models.dart';
 import 'action_card.dart';
 
-/// One chat message; assistant replies carry their confirmation cards underneath.
+/// One chat message; assistant replies carry their confirmation cards underneath and, when
+/// [onSpeak] is given, a button that reads the reply aloud.
 class MessageBubble extends StatelessWidget {
-  const MessageBubble({super.key, required this.message, required this.onActionChanged});
+  const MessageBubble({super.key, required this.message, required this.onActionChanged, this.onSpeak, this.speaking = false});
 
   final ChatMessage message;
   final ValueChanged<PendingAction> onActionChanged;
+  final VoidCallback? onSpeak;
+  final bool speaking;
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +49,17 @@ class MessageBubble extends StatelessWidget {
         crossAxisAlignment: user ? CrossAxisAlignment.end : CrossAxisAlignment.start,
         children: [
           bubble,
+          if (onSpeak != null && !user && message.content.trim().isNotEmpty)
+            IconButton(
+              visualDensity: VisualDensity.compact,
+              iconSize: 20,
+              tooltip: speaking ? context.l10n.assistantSpeakStop : context.l10n.assistantSpeak,
+              isSelected: speaking,
+              color: c.textSecondary,
+              icon: const Icon(Icons.volume_up_outlined),
+              selectedIcon: const Icon(Icons.stop_circle_outlined, color: NovaBrand.indigo),
+              onPressed: onSpeak,
+            ),
           for (final action in message.actions)
             Padding(
               padding: const EdgeInsets.only(top: NovaSpace.s),

@@ -59,6 +59,7 @@ make help            # barcha buyruqlar
 | 24. AI javoblari oqim bilan (SSE) | ✅ |
 | 25. Ovozli va hujjatli qaydlar | ✅ |
 | 26. AI yordamchiga ovoz bilan yozish | ✅ |
+| 27. Javobni ovoz chiqarib o‘qish | ✅ |
 
 ### Mobil ilovani ishga tushirish
 

@@ -3080,6 +3080,24 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Telefoningizda bu til uchun nutqni aniqlash o‘rnatilmagan — qurilma tili ishlatiladi.'**
   String get assistantVoiceLanguageMissing;
+
+  /// No description provided for @assistantSpeak.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ovoz chiqarib o‘qish'**
+  String get assistantSpeak;
+
+  /// No description provided for @assistantSpeakStop.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘qishni to‘xtatish'**
+  String get assistantSpeakStop;
+
+  /// No description provided for @assistantSpeakLanguageMissing.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telefoningizda bu til uchun ovoz o‘rnatilmagan — javob qurilma ovozida o‘qiladi.'**
+  String get assistantSpeakLanguageMissing;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

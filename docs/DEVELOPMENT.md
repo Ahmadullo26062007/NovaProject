@@ -309,7 +309,16 @@ mobile/lib/
 - Composer'da mic tugmasi bor. Aytilgan so‘zlar maydonga oldin yozilgan matndan keyin qo‘shiladi. **O‘zi yuborilmaydi**: foydalanuvchi matnni ko‘rib, "Yuborish"ni bosadi.
 - Tarif: `plan.features.voice` (Pro). Har ekran uchun bir marta tekshiriladi. Ruxsat bo‘lmasa, "Tariflar" havolasi bilan xabar chiqadi.
 - Web build'da tugma yo‘q (`speechInputSupportedProvider`).
-- Ruxsatlar: Android `<queries>` → `android.speech.RecognitionService`, iOS `NSSpeechRecognitionUsageDescription` (+ mikrofon). Ovozli javob (TTS) hali yo‘q.
+- Ruxsatlar: Android `<queries>` → `android.speech.RecognitionService`, iOS `NSSpeechRecognitionUsageDescription` (+ mikrofon).
+
+### 4.1.15. Bosqich 27 — Javobni ovoz chiqarib o‘qish
+
+- Telefonning o‘z TTS dvigateli ishlatiladi (`flutter_tts`). Matn qurilmadan tashqariga chiqmaydi, backend o‘zgarmadi.
+- `features/assistant/data/speech_output.dart`: `SpeechOutput` interfeysi. `spokenText()` `**` belgilarini olib tashlaydi va Android chegarasi (4000) uchun matnni 3900 belgigacha, gap oxirida qisqartiradi. O‘rnini bosgan o‘qishning kech kelgan "cancel" hodisasi yangi o‘qishni yakunlamaydi.
+- Har bir yordamchi javobi ostida "Ovoz chiqarib o‘qish" / "O‘qishni to‘xtatish" tugmasi bor. Bir vaqtda bitta javob o‘qiladi; yangi xabar yuborilganda, ovoz bilan yozish boshlanganda yoki ekrandan chiqilganda o‘qish to‘xtaydi.
+- Savol ovoz bilan aytilgan bo‘lsa, javob o‘zi o‘qiladi. Yozilgan savol yoki taklif tugmasi uchun — yo‘q.
+- Tarif: `plan.features.voice` (Pro), ovoz bilan yozish bilan bitta tekshiruv. Qurilmada ilova tili uchun ovoz bo‘lmasa, qurilma ovozi ishlatiladi va bir marta ogohlantiriladi.
+- Web build'da tugma yo‘q (`speechOutputSupportedProvider`). Android `<queries>` → `android.intent.action.TTS_SERVICE`; iOS'da ruxsat kerak emas.
 
 ### 4.2. Paketlar
 
@@ -327,6 +336,7 @@ mobile/lib/
 | `file_picker` | Hujjatli qayd uchun fayl tanlash |
 | `record` | Ovozli qayd yozish |
 | `speech_to_text` | AI yordamchiga ovoz bilan yozish (qurilmadagi tanib olish) |
+| `flutter_tts` | Yordamchi javobini ovoz chiqarib o‘qish (qurilmadagi TTS) |
 | `fl_chart` | Grafiklar |
 | `firebase_messaging` | Push (bosqich 16) |
 | `connectivity_plus` | Tarmoq holati |

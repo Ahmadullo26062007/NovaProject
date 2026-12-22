@@ -9,6 +9,7 @@ import 'package:nova/core/storage/token_storage.dart';
 import 'package:nova/features/assistant/assistant_screen.dart';
 import 'package:nova/features/assistant/conversations_screen.dart';
 import 'package:nova/features/assistant/data/speech_input.dart';
+import 'package:nova/features/assistant/data/speech_output.dart';
 import 'package:nova/features/assistant/presentation/chat_widgets.dart';
 
 import '../helpers/assistant_fixture.dart';
@@ -114,6 +115,36 @@ class _FakeSpeech implements SpeechInput {
 
   @override
   Future<void> cancel() async => finish();
+}
+
+class _FakeVoice implements SpeechOutput {
+  bool hasLanguage = true;
+  final spoken = <String>[];
+  String? language;
+  VoidCallback? _onDone;
+  int stops = 0;
+
+  @override
+  Future<bool> supports(String languageCode) async => hasLanguage;
+
+  @override
+  Future<void> speak(String text, {required String languageCode, required VoidCallback onDone}) async {
+    spoken.add(text);
+    language = languageCode;
+    _onDone = onDone;
+  }
+
+  void finish() {
+    final done = _onDone;
+    _onDone = null;
+    done?.call();
+  }
+
+  @override
+  Future<void> stop() async {
+    stops++;
+    finish();
+  }
 }
 
 Future<void> typeAndSend(WidgetTester tester, String text) async {
@@ -488,6 +519,98 @@ void main() {
     testWidgets('no dictation button where it is not supported', (tester) async {
       await pumpAssistant(tester, const {}, extra: [speechInputSupportedProvider.overrideWithValue(false)]);
       expect(find.byTooltip('Ovoz bilan yozish'), findsNothing);
+    });
+  });
+
+  group('read aloud', () {
+    testWidgets('Pro: a reply is read on demand and stopped with the same button', (tester) async {
+      final voice = _FakeVoice()..hasLanguage = false;
+      final backend = await pumpAssistant(
+        tester,
+        {'GET /subscription': (_) => _subscription(voice: true), ...chatWithProposal()},
+        at: Routes.assistantChat('conv-1'),
+        extra: [speechOutputProvider.overrideWithValue(voice)],
+      );
+      expect(find.byTooltip('Ovoz chiqarib o‘qish'), findsOneWidget, reason: 'only under the reply, not the question');
+
+      await tester.tap(find.byTooltip('Ovoz chiqarib o‘qish'));
+      await tester.pumpAndSettle();
+      expect(voice.spoken, ['Tushlik uchun 45 000 so‘mlik xarajatni tayyorladim. Tasdiqlaysizmi?']);
+      expect(voice.language, 'uz');
+      expect(find.textContaining('qurilma ovozida o‘qiladi'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('O‘qishni to‘xtatish'));
+      await tester.pumpAndSettle();
+      expect(voice.stops, 1);
+      expect(find.byTooltip('Ovoz chiqarib o‘qish'), findsOneWidget);
+
+      // Reading to the end gives the button back too.
+      await tester.tap(find.byTooltip('Ovoz chiqarib o‘qish'));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('O‘qishni to‘xtatish'), findsOneWidget);
+      voice.finish();
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Ovoz chiqarib o‘qish'), findsOneWidget);
+      expect(backend.called('GET /subscription'), hasLength(1));
+    });
+
+    testWidgets('without Pro: upgrade message, nothing is read', (tester) async {
+      final voice = _FakeVoice();
+      await pumpAssistant(
+        tester,
+        {'GET /subscription': (_) => _subscription(voice: false), ...chatWithProposal()},
+        at: Routes.assistantChat('conv-1'),
+        extra: [speechOutputProvider.overrideWithValue(voice)],
+      );
+      await tester.tap(find.byTooltip('Ovoz chiqarib o‘qish'));
+      await tester.pumpAndSettle();
+      expect(find.text('Ovozli yordamchi Pro tarifida.'), findsOneWidget);
+      expect(voice.spoken, isEmpty);
+    });
+
+    testWidgets('a dictated question gets its reply read by itself; a typed one does not', (tester) async {
+      final speech = _FakeSpeech();
+      final voice = _FakeVoice();
+      await pumpAssistant(
+        tester,
+        {
+          'GET /subscription': (_) => _subscription(voice: true),
+          send: (_) => (200, streamOk(messageJson('m-2', 'Naqd hamyonda **1 250 000** so‘m bor.'), used: 1)),
+        },
+        extra: [speechInputProvider.overrideWithValue(speech), speechOutputProvider.overrideWithValue(voice)],
+      );
+      await tester.tap(find.byTooltip('Ovoz bilan yozish'));
+      await tester.pumpAndSettle();
+      speech
+        ..say('balansim qancha')
+        ..finish();
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Yuborish'));
+      await tester.pumpAndSettle();
+      expect(voice.spoken, ['Naqd hamyonda **1 250 000** so‘m bor.']);
+      expect(find.byTooltip('O‘qishni to‘xtatish'), findsOneWidget);
+
+      voice.finish();
+      await typeAndSend(tester, 'Rahmat');
+      expect(voice.spoken, hasLength(1));
+    });
+
+    testWidgets('no read-aloud button where it is not supported', (tester) async {
+      await pumpAssistant(
+        tester,
+        chatWithProposal(),
+        at: Routes.assistantChat('conv-1'),
+        extra: [speechOutputSupportedProvider.overrideWithValue(false)],
+      );
+      expect(find.byTooltip('Ovoz chiqarib o‘qish'), findsNothing);
+    });
+
+    test('spoken text drops markup and stays under the engine limit at a sentence end', () {
+      expect(spokenText('Sizda **2** ta   vazifa\nbor.'), 'Sizda 2 ta vazifa bor.');
+      final long = List.filled(400, 'Bu uzun gap.').join(' ');
+      final out = spokenText(long);
+      expect(out.length, lessThanOrEqualTo(speechMaxChars));
+      expect(out, endsWith('gap.'));
     });
   });
 }

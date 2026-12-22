@@ -1622,4 +1622,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get assistantVoiceLanguageMissing => 'Для этого языка распознавание речи не установлено — используется язык устройства.';
+
+  @override
+  String get assistantSpeak => 'Прочитать вслух';
+
+  @override
+  String get assistantSpeakStop => 'Остановить чтение';
+
+  @override
+  String get assistantSpeakLanguageMissing => 'Для этого языка на телефоне нет голоса — ответ читается голосом устройства.';
 }

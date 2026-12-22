@@ -1596,4 +1596,13 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get assistantVoiceLanguageMissing => 'Telefoningizda bu til uchun nutqni aniqlash o‘rnatilmagan — qurilma tili ishlatiladi.';
+
+  @override
+  String get assistantSpeak => 'Ovoz chiqarib o‘qish';
+
+  @override
+  String get assistantSpeakStop => 'O‘qishni to‘xtatish';
+
+  @override
+  String get assistantSpeakLanguageMissing => 'Telefoningizda bu til uchun ovoz o‘rnatilmagan — javob qurilma ovozida o‘qiladi.';
 }
