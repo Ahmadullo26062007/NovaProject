@@ -1578,4 +1578,22 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get voiceEmpty => 'Yozuv bo‘sh chiqdi. Qaytadan urinib ko‘ring.';
+
+  @override
+  String get assistantListening => 'Gapiring…';
+
+  @override
+  String get assistantVoiceStart => 'Ovoz bilan yozish';
+
+  @override
+  String get assistantVoiceStop => 'To‘xtatish';
+
+  @override
+  String get assistantVoiceUpgrade => 'Ovozli yordamchi Pro tarifida.';
+
+  @override
+  String get assistantVoiceUnavailable => 'Bu qurilmada nutqni aniqlash xizmati yo‘q.';
+
+  @override
+  String get assistantVoiceLanguageMissing => 'Telefoningizda bu til uchun nutqni aniqlash o‘rnatilmagan — qurilma tili ishlatiladi.';
 }

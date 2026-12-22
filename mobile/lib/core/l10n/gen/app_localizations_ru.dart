@@ -1604,4 +1604,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get voiceEmpty => 'Запись пустая. Попробуйте ещё раз.';
+
+  @override
+  String get assistantListening => 'Говорите…';
+
+  @override
+  String get assistantVoiceStart => 'Голосовой ввод';
+
+  @override
+  String get assistantVoiceStop => 'Остановить';
+
+  @override
+  String get assistantVoiceUpgrade => 'Голосовой помощник доступен в тарифе Pro.';
+
+  @override
+  String get assistantVoiceUnavailable => 'На этом устройстве нет распознавания речи.';
+
+  @override
+  String get assistantVoiceLanguageMissing => 'Для этого языка распознавание речи не установлено — используется язык устройства.';
 }

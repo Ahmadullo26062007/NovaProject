@@ -491,5 +491,11 @@
   "voiceRecording": "Recording",
   "voiceSave": "Stop and save",
   "voiceMicDenied": "No microphone access. Allow it in your phone settings.",
-  "voiceEmpty": "The recording is empty. Please try again."
+  "voiceEmpty": "The recording is empty. Please try again.",
+  "assistantListening": "Speak now…",
+  "assistantVoiceStart": "Dictate",
+  "assistantVoiceStop": "Stop",
+  "assistantVoiceUpgrade": "The voice assistant is part of the Pro plan.",
+  "assistantVoiceUnavailable": "Speech recognition is not available on this device.",
+  "assistantVoiceLanguageMissing": "Speech recognition for this language is not installed — the device language is used."
 }

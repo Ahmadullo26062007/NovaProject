@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nova/core/network/api_client.dart';
@@ -7,6 +8,7 @@ import 'package:nova/core/router/routes.dart';
 import 'package:nova/core/storage/token_storage.dart';
 import 'package:nova/features/assistant/assistant_screen.dart';
 import 'package:nova/features/assistant/conversations_screen.dart';
+import 'package:nova/features/assistant/data/speech_input.dart';
 import 'package:nova/features/assistant/presentation/chat_widgets.dart';
 
 import '../helpers/assistant_fixture.dart';
@@ -21,6 +23,7 @@ Future<FakeBackend> pumpAssistant(
   Map<String, Handler> routes, {
   String at = Routes.assistant,
   Size size = const Size(420, 900),
+  List<Override> extra = const [],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -55,11 +58,62 @@ Future<FakeBackend> pumpAssistant(
         apiClientProvider.overrideWith(
           (ref) => ApiClient(baseUrl: 'http://api.test', token: tokens.read, locale: () => 'uz', adapter: backend, retryDelays: const []),
         ),
+        ...extra,
       ],
     ),
   );
   await tester.pumpAndSettle();
   return backend;
+}
+
+(int, Map<String, Object?>) _subscription({required bool voice}) => (
+  200,
+  ok({
+    'plan': {
+      'code': voice ? 'pro' : 'plus',
+      'name': voice ? 'Pro' : 'Plus',
+      'price': {'amount': voice ? '99000.00' : '49000.00', 'currency': 'UZS'},
+      'limits': <String, Object?>{},
+      'features': {'voice': voice},
+    },
+    'status': 'active',
+    'current_period_end': null,
+  }),
+);
+
+class _FakeSpeech implements SpeechInput {
+  SpeechUnavailable? problem;
+  bool hasLanguage = true;
+  String? language;
+  void Function(String)? _onText;
+  VoidCallback? _onDone;
+  int stops = 0;
+
+  @override
+  Future<SpeechUnavailable?> prepare() async => problem;
+
+  @override
+  Future<bool> supports(String languageCode) async => hasLanguage;
+
+  @override
+  Future<void> listen({required String languageCode, required void Function(String text) onText, required VoidCallback onDone}) async {
+    language = languageCode;
+    _onText = onText;
+    _onDone = onDone;
+  }
+
+  void say(String words) => _onText!(words);
+
+  void finish() => _onDone?.call();
+
+  @override
+  Future<void> stop() async {
+    stops++;
+    finish();
+  }
+
+  @override
+  Future<void> cancel() async => finish();
 }
 
 Future<void> typeAndSend(WidgetTester tester, String text) async {
@@ -360,5 +414,80 @@ void main() {
     expect((span.children![1] as TextSpan).style!.fontWeight, FontWeight.w700);
     expect(richText('2 ** 3', style).toPlainText(), '2 ** 3');
     expect(richText('a **b** c **d', style).toPlainText(), 'a b c **d');
+  });
+
+  group('dictation', () {
+    testWidgets('Pro: speech fills the input after what was typed; the user still sends it', (tester) async {
+      final speech = _FakeSpeech();
+      final backend = await pumpAssistant(
+        tester,
+        {'GET /subscription': (_) => _subscription(voice: true)},
+        extra: [speechInputProvider.overrideWithValue(speech)],
+      );
+      await tester.enterText(find.byType(TextField), 'Eslatma:');
+      await tester.tap(find.byTooltip('Ovoz bilan yozish'));
+      await tester.pumpAndSettle();
+      expect(speech.language, 'uz');
+      expect(find.byTooltip('To‘xtatish'), findsOneWidget);
+
+      speech.say('ertaga soat');
+      await tester.pump();
+      speech.say('ertaga soat 9 da uchrashuv');
+      await tester.pump();
+      expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, 'Eslatma: ertaga soat 9 da uchrashuv');
+      expect(backend.called('POST /ai/conversations'), isEmpty, reason: 'nothing is sent by itself');
+
+      await tester.tap(find.byTooltip('To‘xtatish'));
+      await tester.pumpAndSettle();
+      expect(speech.stops, 1);
+      expect(find.byTooltip('Ovoz bilan yozish'), findsOneWidget);
+      expect(backend.called('GET /subscription'), hasLength(1));
+
+      await tester.tap(find.byTooltip('Ovoz bilan yozish'));
+      await tester.pumpAndSettle();
+      expect(backend.called('GET /subscription'), hasLength(1), reason: 'plan checked once per screen');
+    });
+
+    testWidgets('without Pro: upgrade message with a link to plans, no listening', (tester) async {
+      final speech = _FakeSpeech();
+      await pumpAssistant(
+        tester,
+        {'GET /subscription': (_) => _subscription(voice: false)},
+        extra: [speechInputProvider.overrideWithValue(speech)],
+      );
+      await tester.tap(find.byTooltip('Ovoz bilan yozish'));
+      await tester.pumpAndSettle();
+      expect(find.text('Ovozli yordamchi Pro tarifida.'), findsOneWidget);
+      expect(find.widgetWithText(SnackBarAction, 'Tariflar'), findsOneWidget);
+      expect(speech.language, isNull);
+    });
+
+    testWidgets('refused microphone and a missing language are explained', (tester) async {
+      final speech = _FakeSpeech()..problem = SpeechUnavailable.denied;
+      await pumpAssistant(
+        tester,
+        {'GET /subscription': (_) => _subscription(voice: true)},
+        extra: [speechInputProvider.overrideWithValue(speech)],
+      );
+      await tester.tap(find.byTooltip('Ovoz bilan yozish'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Mikrofonga ruxsat berilmagan'), findsOneWidget);
+      expect(speech.language, isNull);
+
+      speech
+        ..problem = null
+        ..hasLanguage = false;
+      await tester.pump(const Duration(seconds: 5)); // the snack bar covers the composer until it goes
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Ovoz bilan yozish'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('qurilma tili ishlatiladi'), findsOneWidget);
+      expect(speech.language, 'uz', reason: 'still listens, in the device language');
+    });
+
+    testWidgets('no dictation button where it is not supported', (tester) async {
+      await pumpAssistant(tester, const {}, extra: [speechInputSupportedProvider.overrideWithValue(false)]);
+      expect(find.byTooltip('Ovoz bilan yozish'), findsNothing);
+    });
   });
 }

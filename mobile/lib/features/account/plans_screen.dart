@@ -68,7 +68,7 @@ class PlanCard extends ConsumerWidget {
       (plan.features['habits'] ?? false, l10n.planFeatureHabits),
       (plan.features['advanced_analytics'] ?? false, l10n.planFeatureAnalytics),
       (plan.features['memory'] ?? false, l10n.planFeatureMemory),
-      // Voice is in the Pro plan definition but not built yet — not advertised until it ships.
+      (plan.features['voice'] ?? false, l10n.planFeatureVoice),
     ];
     return NovaCard(
       padding: const EdgeInsets.all(NovaSpace.l),

@@ -217,12 +217,24 @@ class AssistantWelcome extends StatelessWidget {
 
 /// Message field + send button. Enter sends on desktop/web; Shift+Enter adds a line.
 class Composer extends StatelessWidget {
-  const Composer({super.key, required this.controller, required this.maxChars, required this.enabled, required this.onSend});
+  const Composer({
+    super.key,
+    required this.controller,
+    required this.maxChars,
+    required this.enabled,
+    required this.onSend,
+    this.onMic,
+    this.listening = false,
+  });
 
   final TextEditingController controller;
   final int maxChars;
   final bool enabled;
   final VoidCallback onSend;
+
+  /// Dictation button (null = not offered, e.g. on the web).
+  final VoidCallback? onMic;
+  final bool listening;
 
   @override
   Widget build(BuildContext context) {
@@ -248,10 +260,22 @@ class Composer extends StatelessWidget {
                 maxLength: maxChars,
                 textInputAction: TextInputAction.newline,
                 keyboardType: TextInputType.multiline,
-                decoration: InputDecoration(hintText: l10n.assistantInputHint, counterText: '', isDense: true),
+                decoration: InputDecoration(
+                  hintText: listening ? l10n.assistantListening : l10n.assistantInputHint,
+                  counterText: '',
+                  isDense: true,
+                ),
               ),
             ),
           ),
+          if (onMic != null)
+            IconButton(
+              tooltip: listening ? l10n.assistantVoiceStop : l10n.assistantVoiceStart,
+              isSelected: listening,
+              onPressed: enabled ? onMic : null,
+              icon: const Icon(Icons.mic_none_rounded),
+              selectedIcon: Icon(Icons.stop_circle_rounded, color: c.error),
+            ),
           const SizedBox(width: NovaSpace.s),
           ListenableBuilder(
             listenable: controller,

@@ -9,8 +9,10 @@ import '../../core/theme/nova_colors.dart';
 import '../../core/theme/nova_tokens.dart';
 import '../../core/widgets/nova_banner.dart';
 import '../../core/widgets/nova_states.dart';
+import '../account/data/account_repository.dart';
 import 'data/assistant_models.dart';
 import 'data/assistant_repository.dart';
+import 'data/speech_input.dart';
 import 'presentation/chat_widgets.dart';
 
 /// AI chat. A new chat ([conversationId] null) is created on the server with the first message.
@@ -46,6 +48,12 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   bool _usingTools = false;
   AiUsage? _usage;
 
+  /// Dictation: the recognizer is filling the input; [_dictationBase] is the text typed before.
+  bool _listening = false;
+  String _dictationBase = '';
+  bool? _voiceAllowed;
+  late final SpeechInput _speech = ref.read(speechInputProvider);
+
   @override
   void initState() {
     super.initState();
@@ -53,8 +61,70 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     if (_conversationId != null) _load();
   }
 
+  Future<void> _toggleDictation() async {
+    final speech = _speech;
+    if (_listening) {
+      await speech.stop();
+      return;
+    }
+    final l10n = context.l10n;
+    final languageCode = Localizations.localeOf(context).languageCode;
+    try {
+      // Voice is a Pro feature (plan.features.voice); checked once per screen.
+      _voiceAllowed ??= (await ref.read(accountRepositoryProvider).subscription()).plan.features['voice'] ?? false;
+      if (!mounted) return;
+      if (_voiceAllowed != true) {
+        _snack(
+          l10n.assistantVoiceUpgrade,
+          action: SnackBarAction(label: l10n.plansTitle, onPressed: () => context.push(Routes.plans)),
+        );
+        return;
+      }
+      final problem = await speech.prepare();
+      if (!mounted) return;
+      if (problem != null) {
+        _snack(problem == SpeechUnavailable.denied ? l10n.voiceMicDenied : l10n.assistantVoiceUnavailable);
+        return;
+      }
+      if (!await speech.supports(languageCode) && mounted) _snack(l10n.assistantVoiceLanguageMissing);
+      if (!mounted) return;
+      final base = _input.text.trimRight();
+      setState(() {
+        _listening = true;
+        _dictationBase = base.isEmpty ? '' : '$base ';
+      });
+      await speech.listen(
+        languageCode: languageCode,
+        onText: (words) {
+          if (!mounted || !_listening) return;
+          final text = '$_dictationBase$words';
+          _input.value = TextEditingValue(
+            text: text,
+            selection: TextSelection.collapsed(offset: text.length),
+          );
+        },
+        // Only while still listening: send and dispose clear the flag before cancelling.
+        onDone: () {
+          if (mounted && _listening) setState(() => _listening = false);
+        },
+      );
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _listening = false);
+      _snack(NovaErrorState.messageFor(context, e));
+    }
+  }
+
+  void _snack(String message, {SnackBarAction? action}) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(message), action: action));
+
   @override
   void dispose() {
+    if (_listening) {
+      _listening = false;
+      _speech.cancel();
+    }
     _input.dispose();
     _scroll.dispose();
     super.dispose();
@@ -100,6 +170,10 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   Future<void> _send([String? preset]) async {
     final text = (preset ?? _input.text).trim();
     if (text.isEmpty || _sending) return;
+    if (_listening) {
+      _listening = false;
+      await _speech.cancel();
+    }
     final repo = ref.read(assistantRepositoryProvider);
     final now = DateTime.now();
     final local = ChatMessage(id: 'local-${now.microsecondsSinceEpoch}', isUser: true, content: text, createdAt: now);
@@ -226,7 +300,14 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                 padding: const EdgeInsets.fromLTRB(NovaSpace.l, NovaSpace.s, NovaSpace.l, 0),
                 child: NovaBanner(text: _sendError!),
               ),
-            Composer(controller: _input, maxChars: maxChars, enabled: !_sending && !exhausted, onSend: _send),
+            Composer(
+              controller: _input,
+              maxChars: maxChars,
+              enabled: !_sending && !exhausted,
+              onSend: _send,
+              listening: _listening,
+              onMic: ref.watch(speechInputSupportedProvider) ? _toggleDictation : null,
+            ),
           ],
         ),
       ),

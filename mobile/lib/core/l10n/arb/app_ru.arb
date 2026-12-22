@@ -491,5 +491,11 @@
   "voiceRecording": "Идёт запись",
   "voiceSave": "Остановить и сохранить",
   "voiceMicDenied": "Нет доступа к микрофону. Разрешите его в настройках телефона.",
-  "voiceEmpty": "Запись пустая. Попробуйте ещё раз."
+  "voiceEmpty": "Запись пустая. Попробуйте ещё раз.",
+  "assistantListening": "Говорите…",
+  "assistantVoiceStart": "Голосовой ввод",
+  "assistantVoiceStop": "Остановить",
+  "assistantVoiceUpgrade": "Голосовой помощник доступен в тарифе Pro.",
+  "assistantVoiceUnavailable": "На этом устройстве нет распознавания речи.",
+  "assistantVoiceLanguageMissing": "Для этого языка распознавание речи не установлено — используется язык устройства."
 }

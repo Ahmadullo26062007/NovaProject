@@ -3044,6 +3044,42 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Yozuv bo‘sh chiqdi. Qaytadan urinib ko‘ring.'**
   String get voiceEmpty;
+
+  /// No description provided for @assistantListening.
+  ///
+  /// In uz, this message translates to:
+  /// **'Gapiring…'**
+  String get assistantListening;
+
+  /// No description provided for @assistantVoiceStart.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ovoz bilan yozish'**
+  String get assistantVoiceStart;
+
+  /// No description provided for @assistantVoiceStop.
+  ///
+  /// In uz, this message translates to:
+  /// **'To‘xtatish'**
+  String get assistantVoiceStop;
+
+  /// No description provided for @assistantVoiceUpgrade.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ovozli yordamchi Pro tarifida.'**
+  String get assistantVoiceUpgrade;
+
+  /// No description provided for @assistantVoiceUnavailable.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu qurilmada nutqni aniqlash xizmati yo‘q.'**
+  String get assistantVoiceUnavailable;
+
+  /// No description provided for @assistantVoiceLanguageMissing.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telefoningizda bu til uchun nutqni aniqlash o‘rnatilmagan — qurilma tili ishlatiladi.'**
+  String get assistantVoiceLanguageMissing;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

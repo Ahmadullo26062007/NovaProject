@@ -58,6 +58,7 @@ make help            # barcha buyruqlar
 | 23. Odatlarni oflayn belgilash | ✅ |
 | 24. AI javoblari oqim bilan (SSE) | ✅ |
 | 25. Ovozli va hujjatli qaydlar | ✅ |
+| 26. AI yordamchiga ovoz bilan yozish | ✅ |
 
 ### Mobil ilovani ishga tushirish
 

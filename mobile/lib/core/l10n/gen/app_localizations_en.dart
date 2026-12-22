@@ -1577,4 +1577,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voiceEmpty => 'The recording is empty. Please try again.';
+
+  @override
+  String get assistantListening => 'Speak now…';
+
+  @override
+  String get assistantVoiceStart => 'Dictate';
+
+  @override
+  String get assistantVoiceStop => 'Stop';
+
+  @override
+  String get assistantVoiceUpgrade => 'The voice assistant is part of the Pro plan.';
+
+  @override
+  String get assistantVoiceUnavailable => 'Speech recognition is not available on this device.';
+
+  @override
+  String get assistantVoiceLanguageMissing => 'Speech recognition for this language is not installed — the device language is used.';
 }

@@ -302,6 +302,15 @@ mobile/lib/
   - `ApiClient.upload` (multipart). Qayta urinishda `FormData.clone()` ishlatiladi, chunki multipart tanani bir marta yuborish mumkin.
   - Ruxsatlar: Android `RECORD_AUDIO` va `INTERNET` (release build'da yo‘q edi), iOS `NSMicrophoneUsageDescription`.
 
+### 4.1.14. Bosqich 26 — AI yordamchiga ovoz bilan yozish
+
+- Telefonning o‘z nutqni aniqlash xizmati ishlatiladi (`speech_to_text`). NOVA serveriga audio yuborilmaydi, faqat foydalanuvchi yuborgan matn boradi. Shuning uchun backend o‘zgarmadi va server kaliti kerak emas.
+- `features/assistant/data/speech_input.dart`: `SpeechInput` interfeysi (testlarda soxtasi ishlatiladi). Til ilova tiliga moslanadi (`uz/ru/en`); qurilmada bu til bo‘lmasa, qurilma tili ishlatiladi va bu haqda ogohlantiriladi.
+- Composer'da mic tugmasi bor. Aytilgan so‘zlar maydonga oldin yozilgan matndan keyin qo‘shiladi. **O‘zi yuborilmaydi**: foydalanuvchi matnni ko‘rib, "Yuborish"ni bosadi.
+- Tarif: `plan.features.voice` (Pro). Har ekran uchun bir marta tekshiriladi. Ruxsat bo‘lmasa, "Tariflar" havolasi bilan xabar chiqadi.
+- Web build'da tugma yo‘q (`speechInputSupportedProvider`).
+- Ruxsatlar: Android `<queries>` → `android.speech.RecognitionService`, iOS `NSSpeechRecognitionUsageDescription` (+ mikrofon). Ovozli javob (TTS) hali yo‘q.
+
 ### 4.2. Paketlar
 
 | Paket | Maqsad |
@@ -317,6 +326,7 @@ mobile/lib/
 | `url_launcher` | Eksport arxivini va qayd fayllarini tashqi ilovada ochish |
 | `file_picker` | Hujjatli qayd uchun fayl tanlash |
 | `record` | Ovozli qayd yozish |
+| `speech_to_text` | AI yordamchiga ovoz bilan yozish (qurilmadagi tanib olish) |
 | `fl_chart` | Grafiklar |
 | `firebase_messaging` | Push (bosqich 16) |
 | `connectivity_plus` | Tarmoq holati |

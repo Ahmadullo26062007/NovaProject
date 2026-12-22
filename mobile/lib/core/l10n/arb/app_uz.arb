@@ -820,5 +820,11 @@
   "voiceRecording": "Yozilmoqda",
   "voiceSave": "Tugatish va saqlash",
   "voiceMicDenied": "Mikrofonga ruxsat berilmagan. Uni telefon sozlamalaridan yoqing.",
-  "voiceEmpty": "Yozuv bo‘sh chiqdi. Qaytadan urinib ko‘ring."
+  "voiceEmpty": "Yozuv bo‘sh chiqdi. Qaytadan urinib ko‘ring.",
+  "assistantListening": "Gapiring…",
+  "assistantVoiceStart": "Ovoz bilan yozish",
+  "assistantVoiceStop": "To‘xtatish",
+  "assistantVoiceUpgrade": "Ovozli yordamchi Pro tarifida.",
+  "assistantVoiceUnavailable": "Bu qurilmada nutqni aniqlash xizmati yo‘q.",
+  "assistantVoiceLanguageMissing": "Telefoningizda bu til uchun nutqni aniqlash o‘rnatilmagan — qurilma tili ishlatiladi."
 }
