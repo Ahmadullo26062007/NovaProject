@@ -27,7 +27,8 @@ final class OtpCode extends Model
 
     public const UPDATED_AT = null;
 
-    protected $guarded = [];
+    /** Only what OtpService writes on issue; attempts/consumed_at/user_id are never mass-assigned. */
+    protected $fillable = ['identifier_hash', 'purpose', 'code_hash', 'expires_at'];
 
     protected function casts(): array
     {

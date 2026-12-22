@@ -52,7 +52,8 @@ make help            # barcha buyruqlar
 | 17. Offline sync | ✅ |
 | 18. Habits | ✅ |
 | 19. Memory | ✅ (semantik qidiruv: pgvector + provayder kaliti kutilmoqda) |
-| 20. Test va xavfsizlik auditi | ⏳ keyingi |
+| 20. Test va xavfsizlik auditi | ✅ ([hisobot](docs/SECURITY_AUDIT.md)) |
+| 21. Beta release | ⏳ keyingi |
 
 ### Mobil ilovani ishga tushirish
 

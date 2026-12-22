@@ -18,11 +18,15 @@ use Illuminate\Support\Str;
  */
 final class OwnedBinding
 {
+    /** @var array<string, class-string<Model>> parameter => model; read by the API surface test */
+    private static array $registered = [];
+
     /**
      * @param  class-string<Model>  $model
      */
     public static function register(string $parameter, string $model): void
     {
+        self::$registered[$parameter] = $model;
         Route::bind($parameter, static function (string $value) use ($model): Model {
             $user = request()->user();
 
@@ -35,5 +39,13 @@ final class OwnedBinding
                 ->whereKey($value)
                 ->first() ?? throw new ApiException(ErrorCode::NotFound);
         });
+    }
+
+    /**
+     * @return array<string, class-string<Model>>
+     */
+    public static function registered(): array
+    {
+        return self::$registered;
     }
 }

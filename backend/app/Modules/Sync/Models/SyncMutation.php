@@ -32,7 +32,8 @@ final class SyncMutation extends Model
 
     protected $keyType = 'string';
 
-    protected $guarded = [];
+    /** Written with insertOrIgnore (query builder); nothing is mass-assigned through the model. */
+    protected $guarded = ['*'];
 
     protected function casts(): array
     {

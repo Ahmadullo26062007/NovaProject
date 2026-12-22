@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\System;
 
+use App\Modules\System\Console\SecurityCheckCommand;
 use App\Modules\System\Health\DatabaseCheck;
 use App\Modules\System\Health\HealthReporter;
 use App\Modules\System\Health\QueueCheck;
@@ -31,6 +32,10 @@ final class SystemServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([SecurityCheckCommand::class]);
+        }
 
         // Service identification at "/" (no session/cookie middleware: the API is stateless).
         if (! $this->app->routesAreCached()) {
